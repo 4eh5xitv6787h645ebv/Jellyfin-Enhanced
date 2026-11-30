@@ -4138,8 +4138,10 @@
         "Jellyfin.Plugin.JellyfinEnhanced/Services/MdblistService.cs",
         "tests/backend/Integrations/IntegrationMdblistTests.cs"
       ],
-      "status": "pending",
-      "rewriteCommits": []
+      "status": "ported",
+      "rewriteCommits": [],
+      "evidence": "artifacts/restructure-plan/step-logs/upstream-sync-evidence/p123-125.tests.txt",
+      "notes": "Applied as is: upstream's MdblistService hunk at its path here (Features/DetailsProviders/Services/MdblistService.cs). The fetch body inside the new inner try keeps this tree's own lines (the cache cap and expiry sweep, MediaTagsApi.TagCache.PublishSourceRatings in place of upstream's TagCacheService.Instance); only the gate around it changes: a counted TitleGate per title that leaves the map when its last caller is done. Upstream's test IntegrationMdblistGateTests.MdblistNeverHasTwoLookupsForOneTitleInFlight applied as is in tests/backend/Features/DetailsProviders/IntegrationMdblistTests.cs; it failed on the main line (one overlapping lookup) and passes after. Not user-visible (a second request for one title while the first is in flight), so no lab parity run."
     },
     {
       "sha": "9677de5d98dd08cb12291c063df47cfa10c815d5",
