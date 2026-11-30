@@ -356,6 +356,7 @@ export interface BootstrapPublicConfig {
   "SpoilerBlurIntensity": number;
   "SpoilerBlurStrictRefresh": boolean;
   "SpoilerBlurTrickplay": boolean;
+  "SpoilerKeepSeasonPosters": boolean;
   "SpoilerReplaceTitle": boolean;
   "SpoilerStripCast": boolean;
   "SpoilerStripChapters": boolean;
@@ -806,6 +807,7 @@ export interface SpoilerBlurUserPrefs {
   "HideEpisodeDescriptions": boolean | null;
   "HideRatings": boolean | null;
   "HideReviews": boolean | null;
+  "HideSeasonPosters": boolean | null;
   "HideSeriesDescriptions": boolean | null;
   "HideTaglines": boolean | null;
   "HideTags": boolean | null;

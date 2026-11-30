@@ -30,6 +30,7 @@ import { defineAllSections } from './sections';
  *  { id: 'spoilerBlurIntensity', type: 'number' }
  *  { id: 'spoilerBlurArtwork', type: 'toggle' }
  *  { id: 'spoilerKeepMoviePosters', type: 'toggle' }
+ *  { id: 'spoilerKeepSeasonPosters', type: 'toggle' }
  *  { id: 'spoilerBlurTrickplay', type: 'toggle' }
  *  { id: 'spoilerBlurStrictRefresh', type: 'toggle' }
  *  { id: 'spoilerAutoEnableOnFirstPlay', type: 'toggle' }

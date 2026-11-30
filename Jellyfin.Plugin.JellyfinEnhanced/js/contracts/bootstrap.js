@@ -165,6 +165,16 @@
               }
             ]
           },
+          "HideSeasonPosters": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "HideSeriesDescriptions": {
             "anyOf": [
               {
@@ -236,6 +246,7 @@
           "HideEpisodeDescriptions",
           "HideRatings",
           "HideReviews",
+          "HideSeasonPosters",
           "HideSeriesDescriptions",
           "HideTaglines",
           "HideTags",
@@ -2198,6 +2209,9 @@
           "SpoilerBlurTrickplay": {
             "type": "boolean"
           },
+          "SpoilerKeepSeasonPosters": {
+            "type": "boolean"
+          },
           "SpoilerReplaceTitle": {
             "type": "boolean"
           },
@@ -2720,6 +2734,7 @@
           "SpoilerBlurIntensity",
           "SpoilerBlurStrictRefresh",
           "SpoilerBlurTrickplay",
+          "SpoilerKeepSeasonPosters",
           "SpoilerReplaceTitle",
           "SpoilerStripCast",
           "SpoilerStripChapters",

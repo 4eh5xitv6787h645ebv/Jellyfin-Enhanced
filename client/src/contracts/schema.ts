@@ -162,6 +162,16 @@ export const bootstrapSchema = {
             }
           ]
         },
+        "HideSeasonPosters": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
         "HideSeriesDescriptions": {
           "anyOf": [
             {
@@ -233,6 +243,7 @@ export const bootstrapSchema = {
         "HideEpisodeDescriptions",
         "HideRatings",
         "HideReviews",
+        "HideSeasonPosters",
         "HideSeriesDescriptions",
         "HideTaglines",
         "HideTags",
@@ -2195,6 +2206,9 @@ export const bootstrapSchema = {
         "SpoilerBlurTrickplay": {
           "type": "boolean"
         },
+        "SpoilerKeepSeasonPosters": {
+          "type": "boolean"
+        },
         "SpoilerReplaceTitle": {
           "type": "boolean"
         },
@@ -2717,6 +2731,7 @@ export const bootstrapSchema = {
         "SpoilerBlurIntensity",
         "SpoilerBlurStrictRefresh",
         "SpoilerBlurTrickplay",
+        "SpoilerKeepSeasonPosters",
         "SpoilerReplaceTitle",
         "SpoilerStripCast",
         "SpoilerStripChapters",

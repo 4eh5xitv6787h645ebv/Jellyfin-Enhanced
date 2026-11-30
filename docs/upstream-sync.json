@@ -4246,10 +4246,10 @@
       "subject": "feat(spoiler): option to keep season posters visible",
       "class": "feature",
       "features": [
+        "spoiler-guard",
         "admin",
         "platform",
-        "settings",
-        "spoiler-guard"
+        "settings-panel"
       ],
       "issues": [
         "#1110"
@@ -4280,11 +4280,13 @@
         "tests/backend/Privacy/PrivacySeerrRedactionTests.cs",
         "tests/docs/production-inventory.json"
       ],
-      "status": "pending",
+      "status": "ported",
       "rewriteCommits": [],
       "unmappedPaths": [
         "Jellyfin.Plugin.JellyfinEnhanced/Controllers/JellyfinEnhancedController.cs"
-      ]
+      ],
+      "evidence": "artifacts/restructure-plan/step-logs/upstream-sync-evidence/p128.tests.txt",
+      "notes": "Re-implemented; the server side is upstream's code at this tree's paths. Settings: SpoilerKeepSeasonPosters (admin, off) in Configuration/PluginConfiguration.cs and the per-user override SpoilerBlurUserPrefs.HideSeasonPosters in UserConfiguration.cs, upstream's lines; the prefs save in Features/SpoilerGuard/JeSpoilerGuardController.cs copies the new field (upstream's controller hunk), and the admin flag is served in the public bootstrap configuration (Transport/BootstrapConfig.cs, Features/Platform/JePlatformController.Bootstrap.cs, which serve upstream's public-config line). Server: upstream's SpoilerBlurImageFilter hunks as is (Features/SpoilerGuard/Services/): an unstarted season's Primary image passes when the admin keeps season posters or every in-scope candidate opted out, through AnyCandidateStillHides, which TrickplayProtectionApplies now shares; Thumb and the other image types stay protected. Upstream's SpoilerFieldStripFilter hunk (Shared/SpoilerGuard/) adds the season-poster choice to the season's image-tag cache-bust token, so a cached blurred poster is not reused; SpoilerSeerrRedactor (Shared/SpoilerGuard/) keeps an unstarted season's Seerr poster under the same rule, its Policy record gaining SeasonPoster beside this tree's Reviews field. A user's choice can only relax the admin's policy, as upstream. Client: the Season posters row in the Spoiler Guard settings tab (client/src/features/spoiler-guard/settings-tab.ts) after Tags, shown while the admin hides season posters, saved through the existing data-pref wiring; the admin page gains upstream's toggle (sections/display.ts), its load and save lines, its place among Enable Spoiler Guard's children (page/dependencies.ts), the What's New index line and tests/fixtures/admin-config-baseline.json. en.json, api.md, spoiler-guard-features.md and spoiler-guard-settings.md: upstream's hunks as is; config-flag-groups.json regenerated. Tests: upstream's PosterBlurFilterTests (two theories), PrivacySeerrRedactionTests.KeepSeasonPostersLeavesOnlyThePosterOfAnUnstartedSeason and the ApiConfigurationTests prefs round trip applied at their paths here; with only the two model properties added they failed on the main line (three theory cases, the redaction test, both round-trip cases) and pass after. New: features-spoiler-ui 'spoiler settings season-posters row sits after Tags, shows only while the admin hides season posters, and saves the opt-out', failed without the client change."
     },
     {
       "sha": "3e0c238655cff70555473ff981b0e4b7f8e59ca5",
