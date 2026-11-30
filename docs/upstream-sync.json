@@ -4403,8 +4403,9 @@
       "paths": [
         "Jellyfin.Plugin.JellyfinEnhanced/js/locales/tr.json"
       ],
-      "status": "pending",
-      "rewriteCommits": []
+      "status": "ported",
+      "rewriteCommits": [],
+      "notes": "Applied as is (git show 9780164b | git apply --3way, clean): Jellyfin.Plugin.JellyfinEnhanced/js/locales/tr.json is byte for byte upstream's at 9780164b. Sixteen Turkish values change: fifteen are translated where they had the English prefill (the auto-skip strings of b6bc98e0, row 122, and the a66d70c5 strings of row 127) and jellyseerr_select_all_episodes is retranslated. No key is added or removed, and every value keeps the {placeholders} of this tree's en.json."
     },
     {
       "sha": "af1ca7c66262a8e7f49277d4706d9de9407252af",
