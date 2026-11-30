@@ -4351,8 +4351,10 @@
         "Jellyfin.Plugin.JellyfinEnhanced/js/jellyseerr/ui/ui-request-modals.js",
         "tests/frontend/requests/request-submission.test.mjs"
       ],
-      "status": "pending",
-      "rewriteCommits": []
+      "status": "ported",
+      "rewriteCommits": [],
+      "evidence": "artifacts/restructure-plan/step-logs/upstream-sync-evidence/p130.tests.txt",
+      "notes": "Re-implemented in the Seerr feature. client/src/features/seerr/core/status.ts: isRequestable takes upstream's hasActiveDownloads (a DELETED title with downloads is not requestable), resolveDisplayStatus shows DELETED with downloads as PROCESSING, and upstream's resolve4kDisplayStatus (the 4K slot's state; its downloads count only for a deleted title) joins the status facade (and its type in host-details.ts). Callers, as upstream's: the search/card movie button counts only the standard copy's downloads for a deleted title (core/ui/buttons.ts, where upstream has countsDownloads; a 4K download does not block requesting a deleted standard copy); the 4K arrows and popups of the cards (buttons.ts, popover.ts) and of More Info (details/moreinfo/actions-entry.ts, actions-tv-entry.ts) use resolve4kDisplayStatus; More Info's movie and show request checks pass the downloads of their copy (actions-entry.ts, where upstream's drawActions and buildMovieActions do); the collection dialog shows a deleted movie that is downloading as processing (core/ui/request-modals.ts). Chips and badges change through resolveDisplayStatus, as upstream. The More Info status chip nudge (position: relative; top: 0.2rem) is in details/moreinfo/more-info.css. Tests: upstream's three request-submission tests applied as is; the two that need the port failed on the main line and pass. New: pages-seerr-details-moreinfo 'a deleted movie that is downloading again offers no request in More Info; a 4K download does not block it' (upstream has no More Info test), failed on the main line. The rewrite's seerr-core-boundaries 'the status facade keeps every status mapping of the baseline' pinned the old mapping: its DELETED-with-downloads display now reads processing as upstream intends, and its isRequestable map passed the array index as the new second argument, so it now calls isRequestable(v) and states both new cases explicitly."
     },
     {
       "sha": "c82129f09b67cb973611c0767951ad684a7352ef",
