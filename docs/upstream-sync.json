@@ -4362,8 +4362,7 @@
       "subject": "fix(bookmarks): find replacements across the whole library and allow manual picks",
       "class": "fix",
       "features": [
-        "bookmarks",
-        "platform"
+        "bookmarks"
       ],
       "issues": [],
       "release": "12.18.0.0",
@@ -4381,8 +4380,10 @@
         "docs/enhanced/enhanced-features.md",
         "tests/frontend/features/features-bookmarks.test.mjs"
       ],
-      "status": "pending",
-      "rewriteCommits": []
+      "status": "ported",
+      "rewriteCommits": [],
+      "evidence": "artifacts/restructure-plan/step-logs/upstream-sync-evidence/p131.tests.txt",
+      "notes": "Re-implemented in client/src/features/bookmarks/library-replacements.ts. This tree's search already paged through the whole library with ProviderIds (Items?userId=, 500 a page), so it keeps that where upstream asks for every item at once; the rest is upstream's: an episode bookmark (which stores its series' TMDB ID and its own TVDB ID) is matched through its show (series search, then Shows/{id}/Episodes for that season and episode), falling back to an episode with the same TVDB ID at that position (this tree's server-side ParentIndexNumber/IndexNumber filter kept); missing-episode placeholders (LocationType Virtual) are left out; a movie or other item matches on ProviderIds only (the UserData.Key check goes, as upstream). The Find Replacement button shows on every orphaned item (library-items.ts). The modal opens without a match, titled Find Replacement, with a title search (Movie, Series, Episode, Video, MusicVideo; 50 results); choosing a series lists its episodes with the bookmarked one first; only the newest search or list fills the results, as upstream, and nothing is drawn once the view moved on. Migration takes the item details a new bookmark would get (the state's fetchItemDetails, published as itemDetails on the bookmarks API, as upstream's JE.bookmarks.itemDetails), keeping the old TMDB/TVDB ID when the new item has none (null where upstream writes an empty string, as this tree's new bookmarks do). Difference from upstream: a failed ID search or hand search says so in the modal (new en.json key bookmark_search_failed) instead of showing 'No replacement found'. Styles: upstream's hunks in library.css; en.json gains bookmark_search_library; enhanced-features.md takes upstream's paragraph. Tests: upstream's four tests applied to tests/frontend/features/bookmarks/features-bookmarks.test.mjs with its new migrate/offer helpers; the whole-library one checks that a full page asks for the next (StartIndex 0 then 500) instead of upstream's 'no Limit'. New: 'a failed replacement search says so in the modal, and a hand search can still be made'. All failed on the main line (the three migration tests too, as the helpers now answer the item lookup the port makes) and pass. Two rewrite tests of the old search (features-bookmarks-rewrite: paging beyond 500, and the server-side season/episode filter) now drive the show-first flow and the TVDB fallback with the same intent; the dialog-close test in features-bookmarks-boundaries blocks the new item lookup (ApiClient.ajax) instead of getItem."
     },
     {
       "sha": "9780164bfde6a8fb2743c85e059a6ab7368d36d1",

@@ -4,7 +4,7 @@
 
 What the rewrite has taken from [upstream](https://github.com/n00bcodr/Jellyfin-Enhanced) (`main`) since it branched at `2e0f9251bf`. The source of truth is [`upstream-sync.json`](upstream-sync.json); the procedure is [upstream-sync-procedure.md](upstream-sync-procedure.md).
 
-135 upstream commits: 5 pending, 123 ported, 5 already-present, 2 deferred.
+135 upstream commits: 4 pending, 124 ported, 5 already-present, 2 deferred.
 
 | # | Upstream | Date | Class | Features | Subject | Status | Rewrite commit | Note |
 |---|---|---|---|---|---|---|---|---|
@@ -138,7 +138,7 @@ What the rewrite has taken from [upstream](https://github.com/n00bcodr/Jellyfin-
 | 128 | [`5d008a24`](https://github.com/n00bcodr/Jellyfin-Enhanced/commit/5d008a2446eed780a8a186c46d68a8fb3ea58f47) | 2026-11-27 (12.18.0.0) | feature | spoiler-guard, admin, platform, settings-panel | feat(spoiler): option to keep season posters visible | ported |  | artifacts/restructure-plan/step-logs/upstream-sync-evidence/p128.tests.txt |
 | 129 | [`3e0c2386`](https://github.com/n00bcodr/Jellyfin-Enhanced/commit/3e0c238655cff70555473ff981b0e4b7f8e59ca5) | 2026-11-27 (12.18.0.0) | feature | media-tags | feat(tags): more Custom tag icons and a visual icon picker | ported |  | artifacts/restructure-plan/step-logs/upstream-sync-evidence/p129.tests.txt |
 | 130 | [`06a03de3`](https://github.com/n00bcodr/Jellyfin-Enhanced/commit/06a03de3714f8b1d16c8a4623b1af38a734b62fc) | 2026-11-27 (12.18.0.0) | fix | seerr | fix(seerr): show a deleted title that is downloading again as processing | ported |  | artifacts/restructure-plan/step-logs/upstream-sync-evidence/p130.tests.txt |
-| 131 | [`c82129f0`](https://github.com/n00bcodr/Jellyfin-Enhanced/commit/c82129f09b67cb973611c0767951ad684a7352ef) | 2026-11-28 (12.18.0.0) | fix | bookmarks, platform | fix(bookmarks): find replacements across the whole library and allow manual picks | pending |  |  |
+| 131 | [`c82129f0`](https://github.com/n00bcodr/Jellyfin-Enhanced/commit/c82129f09b67cb973611c0767951ad684a7352ef) | 2026-11-28 (12.18.0.0) | fix | bookmarks | fix(bookmarks): find replacements across the whole library and allow manual picks | ported |  | artifacts/restructure-plan/step-logs/upstream-sync-evidence/p131.tests.txt |
 | 132 | [`9780164b`](https://github.com/n00bcodr/Jellyfin-Enhanced/commit/9780164bfde6a8fb2743c85e059a6ab7368d36d1) | 2026-11-28 (12.18.0.0) | translation | platform | Translated using Weblate (Turkish) | pending |  |  |
 | 133 | [`af1ca7c6`](https://github.com/n00bcodr/Jellyfin-Enhanced/commit/af1ca7c66262a8e7f49277d4706d9de9407252af) | 2026-11-28 (12.18.0.0) | translation | platform | Translations update from Hosted Weblate (#1111) | pending |  |  |
 | 134 | [`8a5284ff`](https://github.com/n00bcodr/Jellyfin-Enhanced/commit/8a5284ffd5df0d3f55c93259d031c619ee204993) | 2026-11-28 (12.18.0.0) | release |  | v12.18.0.0 | pending |  |  |
