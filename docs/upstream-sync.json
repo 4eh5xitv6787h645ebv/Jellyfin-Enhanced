@@ -4110,7 +4110,9 @@
         "tests/poster/parity/PosterTagParity/Program.cs"
       ],
       "status": "ported",
-      "rewriteCommits": [],
+      "rewriteCommits": [
+        "d260a61a09b1844cb94fc0f5422da4dbe63959d7"
+      ],
       "unmappedPaths": [
         "Jellyfin.Plugin.JellyfinEnhanced/Controllers/JellyfinEnhancedController.cs"
       ],
@@ -4139,7 +4141,9 @@
         "tests/backend/Integrations/IntegrationMdblistTests.cs"
       ],
       "status": "ported",
-      "rewriteCommits": [],
+      "rewriteCommits": [
+        "e302564d631b95a70e75bc3852b7ffa69e466080"
+      ],
       "evidence": "artifacts/restructure-plan/step-logs/upstream-sync-evidence/p123-125.tests.txt",
       "notes": "Applied as is: upstream's MdblistService hunk at its path here (Features/DetailsProviders/Services/MdblistService.cs). The fetch body inside the new inner try keeps this tree's own lines (the cache cap and expiry sweep, MediaTagsApi.TagCache.PublishSourceRatings in place of upstream's TagCacheService.Instance); only the gate around it changes: a counted TitleGate per title that leaves the map when its last caller is done. Upstream's test IntegrationMdblistGateTests.MdblistNeverHasTwoLookupsForOneTitleInFlight applied as is in tests/backend/Features/DetailsProviders/IntegrationMdblistTests.cs; it failed on the main line (one overlapping lookup) and passes after. Not user-visible (a second request for one title while the first is in flight), so no lab parity run."
     },
@@ -4163,7 +4167,9 @@
         "tests/backend/Integrations/IntegrationDoesTheDogDieTests.cs"
       ],
       "status": "ported",
-      "rewriteCommits": [],
+      "rewriteCommits": [
+        "c73d7c8f6a4621eff3e7403fc9c501e4837326f9"
+      ],
       "evidence": "artifacts/restructure-plan/step-logs/upstream-sync-evidence/p123-125.tests.txt",
       "notes": "Re-implemented in Features/DetailsProviders/Services/DoesTheDogDieService.cs. The cancellation half is upstream's line as is: FetchTitleAsync's catch-all no longer catches once the caller's token is cancelled, so a viewer leaving mid-lookup caches nothing and the cancellation reaches the caller. The gate half differs: upstream keeps every title's gate forever ('as in WikidataAwardsService'), but this tree drops idle per-title gates to keep memory bounded (59d6f63b, its DDD cache is capped too), so the port uses the counted gate upstream gave MdblistService the same day (244f45b1, row 123): a gate leaves the map only when its last holder or waiter is done, so no title has two lookups in flight and idle titles still leave. Tests: upstream's IntegrationDoesTheDogDieTests.ACancelledLookupIsNotCachedForTheNextViewer applied (tests/backend/Features/DetailsProviders/, namespace adjusted); it failed on the main line (nothing thrown, a failure cached). New: DoesTheDogDieNeverHasTwoLookupsForOneTitleInFlight, upstream's MDBList gate test for this service; it failed on the main line with only the cancellation line applied (one overlapping lookup) and passes with the counted gate. This tree's WikidataAwardsService also drops an idle gate and so can repeat a cancelled lookup beside a waiter; that is its documented trade-off (59d6f63b) and not changed here. Not user-visible beyond the warnings no longer missing for an hour after someone left the page mid-lookup, which the test shows; no lab parity run."
     },
@@ -4186,7 +4192,9 @@
         "Jellyfin.Plugin.JellyfinEnhanced/Controllers/JellyfinEnhancedController.cs"
       ],
       "status": "ported",
-      "rewriteCommits": [],
+      "rewriteCommits": [
+        "24750d2cb46e75afe41f0f66ef896a37fb91c980"
+      ],
       "unmappedPaths": [
         "Jellyfin.Plugin.JellyfinEnhanced/Controllers/JellyfinEnhancedController.cs"
       ],
@@ -4212,7 +4220,9 @@
         "tests/browser/helpers/settings-surfaces.cjs"
       ],
       "status": "ported",
-      "rewriteCommits": [],
+      "rewriteCommits": [
+        "d260a61a09b1844cb94fc0f5422da4dbe63959d7"
+      ],
       "with": "b6bc98e001e87b6e864544f428410b69b62a1ac1",
       "notes": "Upstream's follow-up to b6bc98e0: the browser tests' stand-in settings hub (tests/browser/helpers/settings-surfaces.cjs) gains the three new toggle ids, applied with the port of b6bc98e0 in the same commit."
     },
@@ -4237,7 +4247,9 @@
         "Jellyfin.Plugin.JellyfinEnhanced/js/locales/ (32 files)"
       ],
       "status": "ported",
-      "rewriteCommits": [],
+      "rewriteCommits": [
+        "d43377ee631fd5afd7eeded44dd8fdea5f262c77"
+      ],
       "notes": "Applied as is (git show 68e47c69 | git apply --3way, clean): the 32 locale files under Jellyfin.Plugin.JellyfinEnhanced/js/locales other than en.json are byte for byte upstream's at 68e47c69. Each gains Weblate's prefill of the eight auto-skip strings of b6bc98e0 (row 122, ported in this run) and of seven strings of a66d70c5's request dialogs and Requests page (jellyseerr_tags_select, jellyseerr_tags_placeholder, jellyseerr_tags_remove, jellyseerr_auto_approve_notice, jellyseerr_request_as, requests_approve, requests_approve_with_options); a66d70c5 is deferred here (row 120), so those seven keys are not in this tree's en.json and nothing reads them yet, as with earlier keys that arrived before their port. Catalan and Turkish values are translated, the rest Weblate's English prefill. Two Turkish values are retranslated (feature_remove_continue_watching, bookmarks_library_empty_hint); no other value changes and no key goes, and every value keeps the {placeholders} of this tree's en.json."
     },
     {
@@ -4281,7 +4293,9 @@
         "tests/docs/production-inventory.json"
       ],
       "status": "ported",
-      "rewriteCommits": [],
+      "rewriteCommits": [
+        "9b32a432608f2f8fcfe72d1beb560fe48cb24573"
+      ],
       "unmappedPaths": [
         "Jellyfin.Plugin.JellyfinEnhanced/Controllers/JellyfinEnhancedController.cs"
       ],
@@ -4318,7 +4332,9 @@
         "tests/frontend/features/features-custom-tags.test.mjs"
       ],
       "status": "ported",
-      "rewriteCommits": [],
+      "rewriteCommits": [
+        "8fef52624a4ed9c0f2941b86758ee345d6ceb6be"
+      ],
       "unmappedPaths": [
         "Jellyfin.Plugin.JellyfinEnhanced/js/enhanced/admintags/admin-tags.css",
         "Jellyfin.Plugin.JellyfinEnhanced/js/fonts/materialsymbolsoutlined-subset.woff2"
@@ -4352,7 +4368,9 @@
         "tests/frontend/requests/request-submission.test.mjs"
       ],
       "status": "ported",
-      "rewriteCommits": [],
+      "rewriteCommits": [
+        "87fab6250beff3ed6e4f1328df5f17a78cade344"
+      ],
       "evidence": "artifacts/restructure-plan/step-logs/upstream-sync-evidence/p130.tests.txt",
       "notes": "Re-implemented in the Seerr feature. client/src/features/seerr/core/status.ts: isRequestable takes upstream's hasActiveDownloads (a DELETED title with downloads is not requestable), resolveDisplayStatus shows DELETED with downloads as PROCESSING, and upstream's resolve4kDisplayStatus (the 4K slot's state; its downloads count only for a deleted title) joins the status facade (and its type in host-details.ts). Callers, as upstream's: the search/card movie button counts only the standard copy's downloads for a deleted title (core/ui/buttons.ts, where upstream has countsDownloads; a 4K download does not block requesting a deleted standard copy); the 4K arrows and popups of the cards (buttons.ts, popover.ts) and of More Info (details/moreinfo/actions-entry.ts, actions-tv-entry.ts) use resolve4kDisplayStatus; More Info's movie and show request checks pass the downloads of their copy (actions-entry.ts, where upstream's drawActions and buildMovieActions do); the collection dialog shows a deleted movie that is downloading as processing (core/ui/request-modals.ts). Chips and badges change through resolveDisplayStatus, as upstream. The More Info status chip nudge (position: relative; top: 0.2rem) is in details/moreinfo/more-info.css. Tests: upstream's three request-submission tests applied as is; the two that need the port failed on the main line and pass. New: pages-seerr-details-moreinfo 'a deleted movie that is downloading again offers no request in More Info; a 4K download does not block it' (upstream has no More Info test), failed on the main line. The rewrite's seerr-core-boundaries 'the status facade keeps every status mapping of the baseline' pinned the old mapping: its DELETED-with-downloads display now reads processing as upstream intends, and its isRequestable map passed the array index as the new second argument, so it now calls isRequestable(v) and states both new cases explicitly."
     },
@@ -4381,7 +4399,9 @@
         "tests/frontend/features/features-bookmarks.test.mjs"
       ],
       "status": "ported",
-      "rewriteCommits": [],
+      "rewriteCommits": [
+        "32c660e1598e92adcc39e68555cff419d2db20b2"
+      ],
       "evidence": "artifacts/restructure-plan/step-logs/upstream-sync-evidence/p131.tests.txt",
       "notes": "Re-implemented in client/src/features/bookmarks/library-replacements.ts. This tree's search already paged through the whole library with ProviderIds (Items?userId=, 500 a page), so it keeps that where upstream asks for every item at once; the rest is upstream's: an episode bookmark (which stores its series' TMDB ID and its own TVDB ID) is matched through its show (series search, then Shows/{id}/Episodes for that season and episode), falling back to an episode with the same TVDB ID at that position (this tree's server-side ParentIndexNumber/IndexNumber filter kept); missing-episode placeholders (LocationType Virtual) are left out; a movie or other item matches on ProviderIds only (the UserData.Key check goes, as upstream). The Find Replacement button shows on every orphaned item (library-items.ts). The modal opens without a match, titled Find Replacement, with a title search (Movie, Series, Episode, Video, MusicVideo; 50 results); choosing a series lists its episodes with the bookmarked one first; only the newest search or list fills the results, as upstream, and nothing is drawn once the view moved on. Migration takes the item details a new bookmark would get (the state's fetchItemDetails, published as itemDetails on the bookmarks API, as upstream's JE.bookmarks.itemDetails), keeping the old TMDB/TVDB ID when the new item has none (null where upstream writes an empty string, as this tree's new bookmarks do). Difference from upstream: a failed ID search or hand search says so in the modal (new en.json key bookmark_search_failed) instead of showing 'No replacement found'. Styles: upstream's hunks in library.css; en.json gains bookmark_search_library; enhanced-features.md takes upstream's paragraph. Tests: upstream's four tests applied to tests/frontend/features/bookmarks/features-bookmarks.test.mjs with its new migrate/offer helpers; the whole-library one checks that a full page asks for the next (StartIndex 0 then 500) instead of upstream's 'no Limit'. New: 'a failed replacement search says so in the modal, and a hand search can still be made'. All failed on the main line (the three migration tests too, as the helpers now answer the item lookup the port makes) and pass. Two rewrite tests of the old search (features-bookmarks-rewrite: paging beyond 500, and the server-side season/episode filter) now drive the show-first flow and the TVDB fallback with the same intent; the dialog-close test in features-bookmarks-boundaries blocks the new item lookup (ApiClient.ajax) instead of getItem."
     },
@@ -4404,7 +4424,9 @@
         "Jellyfin.Plugin.JellyfinEnhanced/js/locales/tr.json"
       ],
       "status": "ported",
-      "rewriteCommits": [],
+      "rewriteCommits": [
+        "9c3c972be8c6e832e8bec442324a4b7f8968bd77"
+      ],
       "notes": "Applied as is (git show 9780164b | git apply --3way, clean): Jellyfin.Plugin.JellyfinEnhanced/js/locales/tr.json is byte for byte upstream's at 9780164b. Sixteen Turkish values change: fifteen are translated where they had the English prefill (the auto-skip strings of b6bc98e0, row 122, and the a66d70c5 strings of row 127) and jellyseerr_select_all_episodes is retranslated. No key is added or removed, and every value keeps the {placeholders} of this tree's en.json."
     },
     {
@@ -4428,7 +4450,9 @@
         "Jellyfin.Plugin.JellyfinEnhanced/js/locales/ (32 files)"
       ],
       "status": "ported",
-      "rewriteCommits": [],
+      "rewriteCommits": [
+        "63be0f10c0dd5c03774f506410742bed2f18167e"
+      ],
       "notes": "Applied as is (git show af1ca7c6 | git apply --3way, clean): the 32 locale files under Jellyfin.Plugin.JellyfinEnhanced/js/locales other than en.json are byte for byte upstream's at af1ca7c6. Each gains three keys of this run's ports, Weblate's English prefill except Turkish and Catalan: panel_settings_spoiler_guard_override_season_posters and its _desc (5d008a24, row 128) and bookmark_search_library (c82129f0, row 131). No value changes and no key goes; every value keeps the {placeholders} of this tree's en.json. This tree's own bookmark_search_failed (row 131) stays English-only until Weblate has it."
     },
     {
@@ -4448,7 +4472,9 @@
         "Jellyfin.Plugin.JellyfinEnhanced/JellyfinEnhanced.csproj"
       ],
       "status": "ported",
-      "rewriteCommits": [],
+      "rewriteCommits": [
+        "4740a0721a45cd843fdae4e93e68adfa6aa93760"
+      ],
       "notes": "AssemblyVersion and FileVersion 12.18.0.0, as upstream main. docs/advanced/api.md names the same version (upstream's still says 12.14.0.0)."
     },
     {
@@ -4468,7 +4494,9 @@
         "manifest.json"
       ],
       "status": "ported",
-      "rewriteCommits": [],
+      "rewriteCommits": [
+        "4740a0721a45cd843fdae4e93e68adfa6aa93760"
+      ],
       "with": "8a5284ffd5df0d3f55c93259d031c619ee204993",
       "notes": "manifest.json is byte-identical to upstream's at 533279e9: the two catalog entries the release workflow added for 12.18.0.0 (the Jellyfin 12 and the Jellyfin 10.11 build). They are release data about artifacts upstream published, not code; their changelog also lists upstream's a66d70c5 and 3b6825ea, which are deferred here (rows 120 and 121). The rewrite builds for Jellyfin 12 only, and nothing is built or published by this commit."
     }
