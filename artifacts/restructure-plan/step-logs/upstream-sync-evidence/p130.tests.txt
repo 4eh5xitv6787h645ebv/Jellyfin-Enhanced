@@ -1,0 +1,15 @@
+# je12 test --only runs of 2026-11-30 (branch sync/auto-20261130-1826), from je12's test record; one line per test run.
+# A tree is <commit>[+dirty@<content hash>]: +dirty is the working tree at that commit, before the port was committed.
+2026-11-30 19:11:52  FAIL  tests/frontend/requests/request-submission.test.mjs :: a deleted movie that is downloading again reads as processing, not requestable (split=false)  on 8fef52624+dirty@70762aa9  (AssertionError: The expression evaluated to a falsy value:)
+2026-11-30 19:11:52  FAIL  tests/frontend/requests/request-submission.test.mjs :: a deleted movie that is downloading again reads as processing, not requestable (split=true)  on 8fef52624+dirty@70762aa9  (AssertionError: The expression evaluated to a falsy value:)
+2026-11-30 19:11:52  PASS  tests/frontend/requests/request-submission.test.mjs :: a deleted movie with only a 4K download stays requestable (split=false)  on 8fef52624+dirty@70762aa9
+2026-11-30 19:11:52  PASS  tests/frontend/requests/request-submission.test.mjs :: a deleted movie with only a 4K download stays requestable (split=true)  on 8fef52624+dirty@70762aa9
+2026-11-30 19:11:52  FAIL  tests/frontend/requests/request-submission.test.mjs :: only a download turns a deleted status into processing  on 8fef52624+dirty@70762aa9  (AssertionError: Expected values to be strictly equal:)
+2026-11-30 19:11:56  PASS  tests/frontend/requests/request-submission.test.mjs :: a deleted movie that is downloading again reads as processing, not requestable (split=false)  on 8fef52624+dirty@576501e6
+2026-11-30 19:11:56  PASS  tests/frontend/requests/request-submission.test.mjs :: a deleted movie that is downloading again reads as processing, not requestable (split=true)  on 8fef52624+dirty@576501e6
+2026-11-30 19:11:56  PASS  tests/frontend/requests/request-submission.test.mjs :: a deleted movie with only a 4K download stays requestable (split=false)  on 8fef52624+dirty@576501e6
+2026-11-30 19:11:56  PASS  tests/frontend/requests/request-submission.test.mjs :: a deleted movie with only a 4K download stays requestable (split=true)  on 8fef52624+dirty@576501e6
+2026-11-30 19:11:56  PASS  tests/frontend/requests/request-submission.test.mjs :: only a download turns a deleted status into processing  on 8fef52624+dirty@576501e6
+2026-11-30 19:12:18  FAIL  tests/frontend/pages/pages-seerr-details-moreinfo.test.mjs :: a deleted movie that is downloading again offers no request in More Info; a 4K download does not block it (upstream 06a03de3)  on 8fef52624+dirty@32f2627f  (AssertionError: Expected values to be strictly equal:)
+2026-11-30 19:12:21  PASS  tests/frontend/pages/pages-seerr-details-moreinfo.test.mjs :: a deleted movie that is downloading again offers no request in More Info; a 4K download does not block it (upstream 06a03de3)  on 8fef52624+dirty@49cc8016
+2026-11-30 19:14:58  PASS  tests/frontend/requests/seerr-core-boundaries.test.mjs :: the status facade keeps every status mapping of the baseline  on 8fef52624+dirty@f52187b2

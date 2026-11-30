@@ -1,0 +1,6 @@
+# je12 test --only runs of 2026-11-30 (branch sync/auto-20261130-1826), from je12's test record; one line per test run.
+# A tree is <commit>[+dirty@<content hash>]: +dirty is the working tree at that commit, before the port was committed.
+2026-11-30 19:04:14  PASS  tests/frontend/features/media-tags/features-custom-tags.test.mjs :: the icon list covers the genre icons and is the same on the server and the configuration page  on 9b32a4326+dirty@f96b2b5a
+2026-11-30 19:04:14  FAIL  tests/frontend/features/media-tags/features-custom-tags.test.mjs :: the icon picker shows glyphs, saves the one clicked and closes on Escape  on 9b32a4326+dirty@f96b2b5a  (TypeError: Cannot read properties of null (reading 'querySelector'))
+2026-11-30 19:06:22  PASS  tests/frontend/features/media-tags/features-custom-tags.test.mjs :: the icon list covers the genre icons and is the same on the server and the configuration page  on 9b32a4326+dirty@0fc7c10c
+2026-11-30 19:06:22  PASS  tests/frontend/features/media-tags/features-custom-tags.test.mjs :: the icon picker shows glyphs, saves the one clicked and closes on Escape  on 9b32a4326+dirty@0fc7c10c

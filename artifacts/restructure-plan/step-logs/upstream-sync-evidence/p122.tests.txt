@@ -1,0 +1,6 @@
+# je12 test --only runs of 2026-11-30 (branch sync/auto-20261130-1826), from je12's test record; one line per test run.
+# A tree is <commit>[+dirty@<content hash>]: +dirty is the working tree at that commit, before the port was committed.
+2026-11-30 18:32:19  FAIL  tests/frontend/features/player/features-autoskip.test.mjs :: auto-skip skips a recap, preview or commercial only while its own setting is on, and names it (upstream b6bc98e0)  on d56be1273+dirty@6c7434ad  (AssertionError: Expected values to be strictly equal:)
+2026-11-30 18:32:25  FAIL  tests/frontend/features/player/features-osd-playback.test.mjs :: the skip shortcut names a recap, preview or commercial it skipped (upstream b6bc98e0)  on d56be1273+dirty@6c7434ad  (AssertionError: Expected values to be strictly equal:)
+2026-11-30 18:39:34  PASS  tests/frontend/features/player/features-autoskip.test.mjs :: auto-skip skips a recap, preview or commercial only while its own setting is on, and names it (upstream b6bc98e0)  on d56be1273+dirty@9b2203c2
+2026-11-30 18:39:38  PASS  tests/frontend/features/player/features-osd-playback.test.mjs :: the skip shortcut names a recap, preview or commercial it skipped (upstream b6bc98e0)  on d56be1273+dirty@9b2203c2

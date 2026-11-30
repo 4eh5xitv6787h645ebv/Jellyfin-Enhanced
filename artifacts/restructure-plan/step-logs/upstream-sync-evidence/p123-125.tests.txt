@@ -1,0 +1,11 @@
+# je12 test --only runs of 2026-11-30 (branch sync/auto-20261130-1826), from je12's test record; one line per test run.
+# A tree is <commit>[+dirty@<content hash>]: +dirty is the working tree at that commit, before the port was committed.
+2026-11-30 18:41:52  FAIL  JE.Tests.Features.DetailsProviders.ApiAwardsTests.ACancelledLookupIsAnswered499  on d260a61a0+dirty@f88624a5  (Assert.IsType() Failure: Value is not the exact type)
+2026-11-30 18:42:05  FAIL  JE.Tests.Features.DetailsProviders.IntegrationDoesTheDogDieTests.ACancelledLookupIsNotCachedForTheNextViewer  on d260a61a0+dirty@f88624a5  (Assert.ThrowsAny() Failure: No exception was thrown)
+2026-11-30 18:42:20  FAIL  JE.Tests.Features.DetailsProviders.IntegrationMdblistGateTests.MdblistNeverHasTwoLookupsForOneTitleInFlight  on d260a61a0+dirty@f88624a5  (Assert.Equal() Failure: Values differ)
+2026-11-30 18:44:04  PASS  JE.Tests.Features.DetailsProviders.IntegrationDoesTheDogDieTests.ACancelledLookupIsNotCachedForTheNextViewer  on d260a61a0+dirty@28dc2732
+2026-11-30 18:44:04  FAIL  JE.Tests.Features.DetailsProviders.IntegrationDoesTheDogDieTests.DoesTheDogDieNeverHasTwoLookupsForOneTitleInFlight  on d260a61a0+dirty@28dc2732  (Assert.Equal() Failure: Values differ)
+2026-11-30 18:45:08  PASS  JE.Tests.Features.DetailsProviders.IntegrationDoesTheDogDieTests.DoesTheDogDieNeverHasTwoLookupsForOneTitleInFlight  on d260a61a0+dirty@24369cdb
+2026-11-30 18:45:08  PASS  JE.Tests.Features.DetailsProviders.IntegrationDoesTheDogDieTests.ACancelledLookupIsNotCachedForTheNextViewer  on d260a61a0+dirty@24369cdb
+2026-11-30 18:45:33  PASS  JE.Tests.Features.DetailsProviders.IntegrationMdblistGateTests.MdblistNeverHasTwoLookupsForOneTitleInFlight  on d260a61a0+dirty@24369cdb
+2026-11-30 18:45:55  PASS  JE.Tests.Features.DetailsProviders.ApiAwardsTests.ACancelledLookupIsAnswered499  on d260a61a0+dirty@24369cdb

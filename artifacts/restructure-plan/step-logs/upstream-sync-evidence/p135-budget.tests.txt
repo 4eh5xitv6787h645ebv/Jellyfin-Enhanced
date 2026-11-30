@@ -1,0 +1,7 @@
+# je12 test --only runs of 2026-11-30 (branch sync/auto-20261130-1826), from je12's test record; one line per test run.
+# A tree is <commit>[+dirty@<content hash>]: +dirty is the working tree at that commit, before the port was committed.
+2026-11-30 19:30:50  FAIL  JE.Tests.BundleBudgetTests.ServedBundleIsWithinTheCheckedInBudget  on a5054e306  (bundle.js is 762,384 bytes gzip-9, over the 761,032 budget in client/bundle-budget.json. Make it smaller, or raise the budget in a new history entry with a reas)
+2026-11-30 19:31:07  FAIL  JE.Tests.PackedResourcesTests.WhatThePluginAssemblyEmbedsIsWithinTheCheckedInSizeBudget  on a5054e306  (Jellyfin.Plugin.JellyfinEnhanced.dll embeds 12,535,253 bytes, over the 12,459,350 budget in client/assembly-budget.json. Embed less (or pack it), or raise the b)
+2026-11-30 19:31:35  FAIL  JE.Tests.BundleBudgetTests.ServedBundleIsWithinTheCheckedInBudget  on a5054e306+dirty@6cea49a0  (bundle.js is 2,760,915 bytes raw, over the 1 budget in client/bundle-budget.json. Make it smaller, or raise the budget in a new history entry with a reason.)
+2026-11-30 19:32:10  PASS  JE.Tests.BundleBudgetTests.ServedBundleIsWithinTheCheckedInBudget  on a5054e306+dirty@f6255798
+2026-11-30 19:32:23  PASS  JE.Tests.PackedResourcesTests.WhatThePluginAssemblyEmbedsIsWithinTheCheckedInSizeBudget  on a5054e306+dirty@f6255798

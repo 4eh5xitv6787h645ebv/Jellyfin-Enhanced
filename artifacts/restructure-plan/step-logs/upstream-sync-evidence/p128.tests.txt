@@ -1,0 +1,24 @@
+# je12 test --only runs of 2026-11-30 (branch sync/auto-20261130-1826), from je12's test record; one line per test run.
+# A tree is <commit>[+dirty@<content hash>]: +dirty is the working tree at that commit, before the port was committed.
+2026-11-30 18:52:51  FAIL  JE.Tests.Features.SpoilerGuard.PosterBlurFilterTests.Season_poster_user_preference_only_relaxes_the_admin_policy(keep: False, hide: False, replaced: False)  on d43377ee6+dirty@8b1307a7  (Assert.Equal() Failure: Values differ)
+2026-11-30 18:52:51  PASS  JE.Tests.Features.SpoilerGuard.PosterBlurFilterTests.Season_poster_user_preference_only_relaxes_the_admin_policy(keep: False, hide: True, replaced: True)  on d43377ee6+dirty@8b1307a7
+2026-11-30 18:52:51  FAIL  JE.Tests.Features.SpoilerGuard.PosterBlurFilterTests.Keep_season_posters_exempts_only_the_primary_image(keep: True, type: "Primary", replaced: False)  on d43377ee6+dirty@8b1307a7  (Assert.Equal() Failure: Values differ)
+2026-11-30 18:52:51  PASS  JE.Tests.Features.SpoilerGuard.PosterBlurFilterTests.Keep_season_posters_exempts_only_the_primary_image(keep: True, type: "Thumb", replaced: True)  on d43377ee6+dirty@8b1307a7
+2026-11-30 18:52:51  PASS  JE.Tests.Features.SpoilerGuard.PosterBlurFilterTests.Keep_season_posters_exempts_only_the_primary_image(keep: False, type: "Primary", replaced: True)  on d43377ee6+dirty@8b1307a7
+2026-11-30 18:52:51  FAIL  JE.Tests.Features.SpoilerGuard.PosterBlurFilterTests.Season_poster_user_preference_only_relaxes_the_admin_policy(keep: True, hide: True, replaced: False)  on d43377ee6+dirty@8b1307a7  (Assert.Equal() Failure: Values differ)
+2026-11-30 18:53:06  FAIL  JE.Tests.Features.SpoilerGuard.PrivacySeerrRedactionTests.KeepSeasonPostersLeavesOnlyThePosterOfAnUnstartedSeason  on d43377ee6+dirty@8b1307a7  (Assert.Equal() Failure: Strings differ)
+2026-11-30 18:53:23  PASS  JE.Tests.ApiConfigurationTests.SpoilerGuardUserPrefsSaveAndReloadTheTrickplayOverride(hideTrickplay: null)  on d43377ee6+dirty@8b1307a7
+2026-11-30 18:53:23  FAIL  JE.Tests.ApiConfigurationTests.SpoilerGuardUserPrefsSaveAndReloadTheTrickplayOverride(hideTrickplay: False)  on d43377ee6+dirty@8b1307a7  (Assert.Equal() Failure: Values differ)
+2026-11-30 18:53:23  FAIL  JE.Tests.ApiConfigurationTests.SpoilerGuardUserPrefsSaveAndReloadTheTrickplayOverride(hideTrickplay: True)  on d43377ee6+dirty@8b1307a7  (Assert.Equal() Failure: Values differ)
+2026-11-30 18:55:58  FAIL  tests/frontend/features/spoiler-guard/features-spoiler-ui.test.mjs :: spoiler settings season-posters row sits after Tags, shows only while the admin hides season posters, and saves the opt-out (upstream 5d008a24)  on d43377ee6+dirty@32b70591  (AssertionError: Expected values to be strictly equal:)
+2026-11-30 18:56:06  PASS  tests/frontend/features/spoiler-guard/features-spoiler-ui.test.mjs :: spoiler settings season-posters row sits after Tags, shows only while the admin hides season posters, and saves the opt-out (upstream 5d008a24)  on d43377ee6+dirty@1c515657
+2026-11-30 18:57:49  PASS  JE.Tests.Features.SpoilerGuard.PosterBlurFilterTests.Keep_season_posters_exempts_only_the_primary_image(keep: False, type: "Primary", replaced: True)  on d43377ee6+dirty@1c515657
+2026-11-30 18:57:49  PASS  JE.Tests.Features.SpoilerGuard.PosterBlurFilterTests.Season_poster_user_preference_only_relaxes_the_admin_policy(keep: False, hide: False, replaced: False)  on d43377ee6+dirty@1c515657
+2026-11-30 18:57:49  PASS  JE.Tests.Features.SpoilerGuard.PosterBlurFilterTests.Season_poster_user_preference_only_relaxes_the_admin_policy(keep: False, hide: True, replaced: True)  on d43377ee6+dirty@1c515657
+2026-11-30 18:57:49  PASS  JE.Tests.Features.SpoilerGuard.PosterBlurFilterTests.Keep_season_posters_exempts_only_the_primary_image(keep: True, type: "Primary", replaced: False)  on d43377ee6+dirty@1c515657
+2026-11-30 18:57:49  PASS  JE.Tests.Features.SpoilerGuard.PosterBlurFilterTests.Season_poster_user_preference_only_relaxes_the_admin_policy(keep: True, hide: True, replaced: False)  on d43377ee6+dirty@1c515657
+2026-11-30 18:57:49  PASS  JE.Tests.Features.SpoilerGuard.PosterBlurFilterTests.Keep_season_posters_exempts_only_the_primary_image(keep: True, type: "Thumb", replaced: True)  on d43377ee6+dirty@1c515657
+2026-11-30 18:58:17  PASS  JE.Tests.Features.SpoilerGuard.PrivacySeerrRedactionTests.KeepSeasonPostersLeavesOnlyThePosterOfAnUnstartedSeason  on d43377ee6+dirty@1c515657
+2026-11-30 18:58:31  PASS  JE.Tests.ApiConfigurationTests.SpoilerGuardUserPrefsSaveAndReloadTheTrickplayOverride(hideTrickplay: null)  on d43377ee6+dirty@1c515657
+2026-11-30 18:58:31  PASS  JE.Tests.ApiConfigurationTests.SpoilerGuardUserPrefsSaveAndReloadTheTrickplayOverride(hideTrickplay: False)  on d43377ee6+dirty@1c515657
+2026-11-30 18:58:31  PASS  JE.Tests.ApiConfigurationTests.SpoilerGuardUserPrefsSaveAndReloadTheTrickplayOverride(hideTrickplay: True)  on d43377ee6+dirty@1c515657
