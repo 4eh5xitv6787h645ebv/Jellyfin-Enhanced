@@ -4172,7 +4172,9 @@
       "date": "2026-11-26T18:07:29Z",
       "subject": "fix(awards): answer a cancelled lookup with 499 instead of logging an error",
       "class": "fix",
-      "features": [],
+      "features": [
+        "details-providers"
+      ],
       "issues": [],
       "release": "12.18.0.0",
       "size": {
@@ -4183,11 +4185,13 @@
       "paths": [
         "Jellyfin.Plugin.JellyfinEnhanced/Controllers/JellyfinEnhancedController.cs"
       ],
-      "status": "pending",
+      "status": "ported",
       "rewriteCommits": [],
       "unmappedPaths": [
         "Jellyfin.Plugin.JellyfinEnhanced/Controllers/JellyfinEnhancedController.cs"
-      ]
+      ],
+      "evidence": "artifacts/restructure-plan/step-logs/upstream-sync-evidence/p123-125.tests.txt",
+      "notes": "Applied as is: upstream's catch clause in the awards action, here JeDetailsProvidersController.GetAwards (Features/DetailsProviders/JeDetailsProvidersController.cs): a lookup the browser gave up on is answered 499 and logs nothing, as this tree's MDBList ratings action already does. The route, verb and authorization are unchanged. New test ApiAwardsTests.ACancelledLookupIsAnswered499 (upstream's commit has none): failed on the main line (an ObjectResult 500), passes after."
     },
     {
       "sha": "50bbf90cb7fefa9ec867e8fe6b3afd8dd73bd009",
