@@ -4236,8 +4236,9 @@
       "paths": [
         "Jellyfin.Plugin.JellyfinEnhanced/js/locales/ (32 files)"
       ],
-      "status": "pending",
-      "rewriteCommits": []
+      "status": "ported",
+      "rewriteCommits": [],
+      "notes": "Applied as is (git show 68e47c69 | git apply --3way, clean): the 32 locale files under Jellyfin.Plugin.JellyfinEnhanced/js/locales other than en.json are byte for byte upstream's at 68e47c69. Each gains Weblate's prefill of the eight auto-skip strings of b6bc98e0 (row 122, ported in this run) and of seven strings of a66d70c5's request dialogs and Requests page (jellyseerr_tags_select, jellyseerr_tags_placeholder, jellyseerr_tags_remove, jellyseerr_auto_approve_notice, jellyseerr_request_as, requests_approve, requests_approve_with_options); a66d70c5 is deferred here (row 120), so those seven keys are not in this tree's en.json and nothing reads them yet, as with earlier keys that arrived before their port. Catalan and Turkish values are translated, the rest Weblate's English prefill. Two Turkish values are retranslated (feature_remove_continue_watching, bookmarks_library_empty_hint); no other value changes and no key goes, and every value keeps the {placeholders} of this tree's en.json."
     },
     {
       "sha": "5d008a2446eed780a8a186c46d68a8fb3ea58f47",
