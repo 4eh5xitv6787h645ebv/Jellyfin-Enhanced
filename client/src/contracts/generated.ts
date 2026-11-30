@@ -118,8 +118,11 @@ export interface BootstrapPublicConfig {
   "AutoPauseEnabled": boolean;
   "AutoPipEnabled": boolean;
   "AutoResumeEnabled": boolean;
+  "AutoSkipCommercial": boolean;
   "AutoSkipIntro": boolean;
   "AutoSkipOutro": boolean;
+  "AutoSkipPreview": boolean;
+  "AutoSkipRecap": boolean;
   "AwardsTagsCertifiedFresh": boolean;
   "AwardsTagsEmmy": boolean;
   "AwardsTagsEnabled": boolean;
@@ -432,8 +435,11 @@ export interface BootstrapSettings {
   "AutoPauseEnabled": boolean;
   "AutoPipEnabled": boolean;
   "AutoResumeEnabled": boolean;
+  "AutoSkipCommercial": boolean;
   "AutoSkipIntro": boolean;
   "AutoSkipOutro": boolean;
+  "AutoSkipPreview": boolean;
+  "AutoSkipRecap": boolean;
   "AwardsTagsEnabled": boolean;
   "AwardsTagsPosition": string;
   "CalendarDefaultViewMode": string;
@@ -618,8 +624,11 @@ export interface JellyfinEnhancedUserSettings {
   "AutoPauseEnabled": boolean;
   "AutoPipEnabled": boolean;
   "AutoResumeEnabled": boolean;
+  "AutoSkipCommercial": boolean;
   "AutoSkipIntro": boolean;
   "AutoSkipOutro": boolean;
+  "AutoSkipPreview": boolean;
+  "AutoSkipRecap": boolean;
   "AwardsTagsEnabled": boolean;
   "AwardsTagsPosition": string;
   "CalendarDefaultViewMode": string;

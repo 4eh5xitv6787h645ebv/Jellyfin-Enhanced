@@ -29,6 +29,9 @@ public sealed class BootstrapPublicConfig
     public required bool AutoPipEnabled { get; init; }
     public required bool AutoSkipIntro { get; init; }
     public required bool AutoSkipOutro { get; init; }
+    public required bool AutoSkipRecap { get; init; }
+    public required bool AutoSkipPreview { get; init; }
+    public required bool AutoSkipCommercial { get; init; }
     public required bool LongPress2xEnabled { get; init; }
     public required bool SubtitleSyncButtonEnabled { get; init; }
     public required bool RandomButtonEnabled { get; init; }

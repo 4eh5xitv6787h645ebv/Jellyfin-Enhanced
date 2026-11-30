@@ -456,6 +456,9 @@ The table below gives the `UserSettings` **model defaults** used when properties
 | `PauseScreenDelaySeconds` | Integer | `5` |
 | `AutoSkipIntro` | Boolean | `false` |
 | `AutoSkipOutro` | Boolean | `false` |
+| `AutoSkipRecap` | Boolean | `false` |
+| `AutoSkipPreview` | Boolean | `false` |
+| `AutoSkipCommercial` | Boolean | `false` |
 | `DisableCustomSubtitleStyles` | Boolean | `false` |
 | `SelectedStylePresetIndex` | Integer | `0` |
 | `SelectedFontSizePresetIndex` | Integer | `0` |
@@ -1550,7 +1553,7 @@ Neither configuration endpoint exposes provider API keys. `TmdbEnabled` and `Mdb
     | Fields | JSON type |
     |---|---|
     | `TmdbEnabled`, `EnableCustomSplashScreen`, `ElsewhereEnabled`, `ElsewhereSeasonProviders`, `ElsewhereUseSeerrRegion`, `AutoPauseEnabled`, `AutoResumeEnabled`, `AutoPipEnabled`, `AutoSkipIntro` | Boolean |
-    | `AutoSkipOutro`, `LongPress2xEnabled`, `SubtitleSyncButtonEnabled`, `RandomButtonEnabled`, `RandomIncludeMovies`, `RandomIncludeShows`, `RandomUnwatchedOnly`, `RandomScopeCurrentContainer`, `ShowWatchProgress` | Boolean |
+    | `AutoSkipOutro`, `AutoSkipRecap`, `AutoSkipPreview`, `AutoSkipCommercial`, `LongPress2xEnabled`, `SubtitleSyncButtonEnabled`, `RandomButtonEnabled`, `RandomIncludeMovies`, `RandomIncludeShows`, `RandomUnwatchedOnly`, `RandomScopeCurrentContainer`, `ShowWatchProgress` | Boolean |
     | `ShowFileSizes`, `RemoveContinueWatchingEnabled`, `ShowAudioLanguages`, `ShowReviews`, `ShowUserReviews`, `ReviewsExpandedByDefault`, `HideReviewsFromHiddenUsers`, `HideReviewsFromDisabledUsers` | Boolean |
     | `ShowAwards`, `DoesTheDogDieEnabled`, `MdblistEnabled`, `MdblistRatingsEnabled`, `MdblistRatingsShowOnItemDetails`, `MdblistRatingsShowPercentSymbol`, `ShowReleaseDates`, `ShowUserRatingOnPosters`, `ShowUserRatingDash` | Boolean |
     | `PauseScreenEnabled`, `ShowPlaybackRatingBadge`, `NativePosterTagsEnabled`, `TagStyleWebActive`, `QualityTagsEnabled`, `ShowResolutionTag`, `ShowSourceTag`, `ShowEditionTag`, `ShowLowQualitySourceTag`, `ShowDynamicRangeTag` | Boolean |

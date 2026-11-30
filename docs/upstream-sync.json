@@ -4063,6 +4063,394 @@
       "with": "a66d70c52fc9bf14637fcbc0dd99cc9f79edd76b",
       "reason": "Upstream's bot regenerates tests/docs/production-inventory.json for the route a66d70c5 adds (GET arr/requests/{requestId}/options); this tree regenerates its own inventory with that port, which is deferred.",
       "needs": "The port of a66d70c5 (branch sync/contract-a66d70c5), whose commit carries the regenerated inventory."
+    },
+    {
+      "sha": "b6bc98e001e87b6e864544f428410b69b62a1ac1",
+      "date": "2026-11-26T10:16:32Z",
+      "subject": "feat(player): auto-skip recaps, previews and commercials",
+      "class": "feature",
+      "features": [
+        "player",
+        "settings-panel",
+        "settings",
+        "admin",
+        "platform"
+      ],
+      "issues": [
+        "#1105"
+      ],
+      "release": "12.18.0.0",
+      "size": {
+        "files": 28,
+        "insertions": 181,
+        "deletions": 54
+      },
+      "paths": [
+        "Jellyfin.Plugin.JellyfinEnhanced/Configuration/PluginConfiguration.cs",
+        "Jellyfin.Plugin.JellyfinEnhanced/Configuration/UserConfiguration.cs",
+        "Jellyfin.Plugin.JellyfinEnhanced/Configuration/configPage.html",
+        "Jellyfin.Plugin.JellyfinEnhanced/Configuration/admin/per-user.js",
+        "Jellyfin.Plugin.JellyfinEnhanced/Configuration/admin/sections.js",
+        "Jellyfin.Plugin.JellyfinEnhanced/Controllers/JellyfinEnhancedController.cs",
+        "Jellyfin.Plugin.JellyfinEnhanced/js/enhanced/config.js",
+        "Jellyfin.Plugin.JellyfinEnhanced/js/enhanced/player/auto-skip.js",
+        "Jellyfin.Plugin.JellyfinEnhanced/js/enhanced/player/playback.js",
+        "Jellyfin.Plugin.JellyfinEnhanced/js/enhanced/settingspanel/ui-panel-settings.js",
+        "Jellyfin.Plugin.JellyfinEnhanced/js/enhanced/settingspanel/ui-panel-template.js",
+        "Jellyfin.Plugin.JellyfinEnhanced/js/locales/en.json",
+        "docs/advanced/api.md",
+        "docs/advanced/config-flag-groups.json",
+        "docs/advanced/css-customization.md",
+        "docs/enhanced/enhanced-features.md",
+        "docs/enhanced/enhanced-settings.md",
+        "tests/docs/production-inventory.json",
+        "tests/frontend/bootstrap/ (7 files)",
+        "tests/frontend/features/features-osd-playback.test.mjs",
+        "tests/frontend/features/features-tag-styles.test.mjs",
+        "tests/poster/parity/PosterTagParity/Program.cs"
+      ],
+      "status": "ported",
+      "rewriteCommits": [],
+      "unmappedPaths": [
+        "Jellyfin.Plugin.JellyfinEnhanced/Controllers/JellyfinEnhancedController.cs"
+      ],
+      "evidence": "artifacts/restructure-plan/step-logs/upstream-sync-evidence/p122.tests.txt",
+      "notes": "Re-implemented. Settings: AutoSkipRecap, AutoSkipPreview and AutoSkipCommercial (bool, off) in Configuration/PluginConfiguration.cs and UserConfiguration.cs, upstream's lines as is; the administrator defaults reach the page in the public bootstrap configuration (Transport/BootstrapConfig.cs, Features/Platform/JePlatformController.Bootstrap.cs, which serve what upstream's public-config hunk adds) and new users' defaults (Features/Settings/JeSettingsController.cs and Shared/Settings/SettingsDefaults.cs, upstream's two default-settings hunks); the generated contracts, per-user list (client/src/admin/config/per-user-props.ts, scripts/generate_per_user_props.py) and config-flag-groups.json are regenerated. Client: the auto-skip type gate (client/src/features/player/auto-skip.ts) maps each of the five types to its setting, as upstream's SEGMENT_TYPE_SETTINGS, with an own-property check so no other type is skipped. Upstream's skipToast is client/src/features/player/skip-toast.ts, used by the auto-skip engine and both paths of the Skip Intro/Outro shortcut (segment-controls.ts, the <video> and the OSD path); its keys are written out literally rather than built from the segment type, and a type without a name still shows this tree's translated toast_skipped where upstream writes an English 'Skipped'. Settings panel: the five Auto-Skip toggles are drawn from one template and wired in one loop (the panel's file-size ratchet and the escape and CSS guards would not take three more copies; the counts fell, and their baselines are lowered); the first toggle has no top margin and the rest a 16px one, the same spacing as upstream's five boxes. Admin page: upstream's three toggles in client/src/admin/config/sections/playback.ts, their Intro Skipper dependency lines (page/dependencies.ts), the What's New lexical index (sections-entry.ts), the overview card 'Auto-skip segments' (page/overview-cards.ts) and tests/fixtures/admin-config-baseline.json. en.json, css-customization.md, enhanced-features.md and enhanced-settings.md: upstream's hunks as is; api.md also lists the three fields in the user-settings defaults and the public-configuration field table, which upstream's does not. Upstream's api.md lines for GET arr/requests/{requestId}/options and the approve body belong to a66d70c5 (row 120, deferred) and are left out; its production-inventory hunk is regenerated here. Upstream's test changes (the toggle lists of the settings-panel bootstrap tests and of features-tag-styles, here also settings-panel-rewrite.test.mjs; PosterTagParity's defaults) applied; its features-osd-playback change (loading auto-skip.js for skipToast) is not needed, as this tree imports the helper. New tests, failing before the port: features-autoskip 'auto-skip skips a recap, preview or commercial only while its own setting is on, and names it' (drives JE.initializeAutoSkipObserver with real settings and segments) and features-osd-playback 'the skip shortcut names a recap, preview or commercial it skipped'."
+    },
+    {
+      "sha": "244f45b180b74cc2439713fde287f44c653a44e8",
+      "date": "2026-11-26T17:48:18Z",
+      "subject": "fix(mdblist): count title gate users so one title never has two lookups in flight (#1109)",
+      "class": "fix",
+      "features": [
+        "details-providers"
+      ],
+      "issues": [
+        "#1109"
+      ],
+      "release": "12.18.0.0",
+      "size": {
+        "files": 2,
+        "insertions": 99,
+        "deletions": 20
+      },
+      "paths": [
+        "Jellyfin.Plugin.JellyfinEnhanced/Services/MdblistService.cs",
+        "tests/backend/Integrations/IntegrationMdblistTests.cs"
+      ],
+      "status": "pending",
+      "rewriteCommits": []
+    },
+    {
+      "sha": "9677de5d98dd08cb12291c063df47cfa10c815d5",
+      "date": "2026-11-26T18:03:52Z",
+      "subject": "fix(ddd): don't cache a cancelled lookup as a failure",
+      "class": "fix",
+      "features": [
+        "details-providers"
+      ],
+      "issues": [],
+      "release": "12.18.0.0",
+      "size": {
+        "files": 2,
+        "insertions": 35,
+        "deletions": 2
+      },
+      "paths": [
+        "Jellyfin.Plugin.JellyfinEnhanced/Services/DoesTheDogDieService.cs",
+        "tests/backend/Integrations/IntegrationDoesTheDogDieTests.cs"
+      ],
+      "status": "pending",
+      "rewriteCommits": []
+    },
+    {
+      "sha": "e8ddf0982948c9e8d1ad9ccc87b553e29e9bb39d",
+      "date": "2026-11-26T18:07:29Z",
+      "subject": "fix(awards): answer a cancelled lookup with 499 instead of logging an error",
+      "class": "fix",
+      "features": [],
+      "issues": [],
+      "release": "12.18.0.0",
+      "size": {
+        "files": 1,
+        "insertions": 4,
+        "deletions": 0
+      },
+      "paths": [
+        "Jellyfin.Plugin.JellyfinEnhanced/Controllers/JellyfinEnhancedController.cs"
+      ],
+      "status": "pending",
+      "rewriteCommits": [],
+      "unmappedPaths": [
+        "Jellyfin.Plugin.JellyfinEnhanced/Controllers/JellyfinEnhancedController.cs"
+      ]
+    },
+    {
+      "sha": "50bbf90cb7fefa9ec867e8fe6b3afd8dd73bd009",
+      "date": "2026-11-26T18:32:40Z",
+      "subject": "test(browser): add the new auto-skip toggles to the settings hub fixture",
+      "class": "test",
+      "features": [
+        "settings-panel"
+      ],
+      "issues": [],
+      "release": "12.18.0.0",
+      "size": {
+        "files": 1,
+        "insertions": 1,
+        "deletions": 1
+      },
+      "paths": [
+        "tests/browser/helpers/settings-surfaces.cjs"
+      ],
+      "status": "ported",
+      "rewriteCommits": [],
+      "with": "b6bc98e001e87b6e864544f428410b69b62a1ac1",
+      "notes": "Upstream's follow-up to b6bc98e0: the browser tests' stand-in settings hub (tests/browser/helpers/settings-surfaces.cjs) gains the three new toggle ids, applied with the port of b6bc98e0 in the same commit."
+    },
+    {
+      "sha": "68e47c699533c1f58d1330779f23e3f097c1d3a1",
+      "date": "2026-11-27T20:02:40Z",
+      "subject": "Translations update from Hosted Weblate (#1107)",
+      "class": "translation",
+      "features": [
+        "platform"
+      ],
+      "issues": [
+        "#1107"
+      ],
+      "release": "12.18.0.0",
+      "size": {
+        "files": 32,
+        "insertions": 514,
+        "deletions": 34
+      },
+      "paths": [
+        "Jellyfin.Plugin.JellyfinEnhanced/js/locales/ (32 files)"
+      ],
+      "status": "pending",
+      "rewriteCommits": []
+    },
+    {
+      "sha": "5d008a2446eed780a8a186c46d68a8fb3ea58f47",
+      "date": "2026-11-27T20:55:58Z",
+      "subject": "feat(spoiler): option to keep season posters visible",
+      "class": "feature",
+      "features": [
+        "admin",
+        "platform",
+        "settings",
+        "spoiler-guard"
+      ],
+      "issues": [
+        "#1110"
+      ],
+      "release": "12.18.0.0",
+      "size": {
+        "files": 18,
+        "insertions": 115,
+        "deletions": 24
+      },
+      "paths": [
+        "Jellyfin.Plugin.JellyfinEnhanced/Configuration/PluginConfiguration.cs",
+        "Jellyfin.Plugin.JellyfinEnhanced/Configuration/UserConfiguration.cs",
+        "Jellyfin.Plugin.JellyfinEnhanced/Configuration/configPage.html",
+        "Jellyfin.Plugin.JellyfinEnhanced/Configuration/admin/sections.js",
+        "Jellyfin.Plugin.JellyfinEnhanced/Controllers/JellyfinEnhancedController.cs",
+        "Jellyfin.Plugin.JellyfinEnhanced/Services/SpoilerGuard/SpoilerBlurImageFilter.cs",
+        "Jellyfin.Plugin.JellyfinEnhanced/Services/SpoilerGuard/SpoilerFieldStripFilter.cs",
+        "Jellyfin.Plugin.JellyfinEnhanced/Services/SpoilerGuard/SpoilerSeerrRedactor.cs",
+        "Jellyfin.Plugin.JellyfinEnhanced/js/enhanced/spoilerguard/settings-tab.js",
+        "Jellyfin.Plugin.JellyfinEnhanced/js/locales/en.json",
+        "docs/advanced/api.md",
+        "docs/advanced/config-flag-groups.json",
+        "docs/spoiler-guard/spoiler-guard-features.md",
+        "docs/spoiler-guard/spoiler-guard-settings.md",
+        "tests/backend/Api/ApiConfigurationTests.cs",
+        "tests/backend/PosterTags/PosterBlurFilterTests.cs",
+        "tests/backend/Privacy/PrivacySeerrRedactionTests.cs",
+        "tests/docs/production-inventory.json"
+      ],
+      "status": "pending",
+      "rewriteCommits": [],
+      "unmappedPaths": [
+        "Jellyfin.Plugin.JellyfinEnhanced/Controllers/JellyfinEnhancedController.cs"
+      ]
+    },
+    {
+      "sha": "3e0c238655cff70555473ff981b0e4b7f8e59ca5",
+      "date": "2026-11-27T22:40:00Z",
+      "subject": "feat(tags): more Custom tag icons and a visual icon picker",
+      "class": "feature",
+      "features": [
+        "media-tags",
+        "settings"
+      ],
+      "issues": [],
+      "release": "12.18.0.0",
+      "size": {
+        "files": 12,
+        "insertions": 350,
+        "deletions": 33
+      },
+      "paths": [
+        "Jellyfin.Plugin.JellyfinEnhanced/Assets/PosterTags/icons.json",
+        "Jellyfin.Plugin.JellyfinEnhanced/Assets/PosterTags/manifest.json",
+        "Jellyfin.Plugin.JellyfinEnhanced/Configuration/CustomTagRuleSet.cs",
+        "Jellyfin.Plugin.JellyfinEnhanced/js/enhanced/admintags/admin-tags.css",
+        "Jellyfin.Plugin.JellyfinEnhanced/js/enhanced/admintags/custom-rules-editor.js",
+        "Jellyfin.Plugin.JellyfinEnhanced/js/enhanced/admintags/sections/custom.js",
+        "Jellyfin.Plugin.JellyfinEnhanced/js/fonts/materialsymbolsoutlined-subset.woff2",
+        "Jellyfin.Plugin.JellyfinEnhanced/js/tags/customtags.js",
+        "docs/enhanced/tags-groups.md",
+        "scripts/build_poster_assets.py",
+        "scripts/material-symbols/subset.py",
+        "tests/frontend/features/features-custom-tags.test.mjs"
+      ],
+      "status": "pending",
+      "rewriteCommits": [],
+      "unmappedPaths": [
+        "Jellyfin.Plugin.JellyfinEnhanced/js/enhanced/admintags/admin-tags.css",
+        "Jellyfin.Plugin.JellyfinEnhanced/js/fonts/materialsymbolsoutlined-subset.woff2"
+      ]
+    },
+    {
+      "sha": "06a03de3714f8b1d16c8a4623b1af38a734b62fc",
+      "date": "2026-11-27T22:54:36Z",
+      "subject": "fix(seerr): show a deleted title that is downloading again as processing",
+      "class": "fix",
+      "features": [
+        "seerr"
+      ],
+      "issues": [],
+      "release": "12.18.0.0",
+      "size": {
+        "files": 8,
+        "insertions": 67,
+        "deletions": 23
+      },
+      "paths": [
+        "Jellyfin.Plugin.JellyfinEnhanced/js/jellyseerr/moreinfo/more-info-modal-actions-tv.js",
+        "Jellyfin.Plugin.JellyfinEnhanced/js/jellyseerr/moreinfo/more-info-modal-actions.js",
+        "Jellyfin.Plugin.JellyfinEnhanced/js/jellyseerr/moreinfo/more-info-modal-styles.js",
+        "Jellyfin.Plugin.JellyfinEnhanced/js/jellyseerr/seerr-status.js",
+        "Jellyfin.Plugin.JellyfinEnhanced/js/jellyseerr/ui/ui-buttons.js",
+        "Jellyfin.Plugin.JellyfinEnhanced/js/jellyseerr/ui/ui-popover.js",
+        "Jellyfin.Plugin.JellyfinEnhanced/js/jellyseerr/ui/ui-request-modals.js",
+        "tests/frontend/requests/request-submission.test.mjs"
+      ],
+      "status": "pending",
+      "rewriteCommits": []
+    },
+    {
+      "sha": "c82129f09b67cb973611c0767951ad684a7352ef",
+      "date": "2026-11-28T13:04:07Z",
+      "subject": "fix(bookmarks): find replacements across the whole library and allow manual picks",
+      "class": "fix",
+      "features": [
+        "bookmarks",
+        "platform"
+      ],
+      "issues": [],
+      "release": "12.18.0.0",
+      "size": {
+        "files": 7,
+        "insertions": 234,
+        "deletions": 141
+      },
+      "paths": [
+        "Jellyfin.Plugin.JellyfinEnhanced/js/enhanced/bookmarks/bookmarks-library-items.js",
+        "Jellyfin.Plugin.JellyfinEnhanced/js/enhanced/bookmarks/bookmarks-library-replacements.js",
+        "Jellyfin.Plugin.JellyfinEnhanced/js/enhanced/bookmarks/bookmarks-library-styles.js",
+        "Jellyfin.Plugin.JellyfinEnhanced/js/enhanced/bookmarks/bookmarks.js",
+        "Jellyfin.Plugin.JellyfinEnhanced/js/locales/en.json",
+        "docs/enhanced/enhanced-features.md",
+        "tests/frontend/features/features-bookmarks.test.mjs"
+      ],
+      "status": "pending",
+      "rewriteCommits": []
+    },
+    {
+      "sha": "9780164bfde6a8fb2743c85e059a6ab7368d36d1",
+      "date": "2026-11-28T13:15:08Z",
+      "subject": "Translated using Weblate (Turkish)",
+      "class": "translation",
+      "features": [
+        "platform"
+      ],
+      "issues": [],
+      "release": "12.18.0.0",
+      "size": {
+        "files": 1,
+        "insertions": 16,
+        "deletions": 16
+      },
+      "paths": [
+        "Jellyfin.Plugin.JellyfinEnhanced/js/locales/tr.json"
+      ],
+      "status": "pending",
+      "rewriteCommits": []
+    },
+    {
+      "sha": "af1ca7c66262a8e7f49277d4706d9de9407252af",
+      "date": "2026-11-28T13:22:40Z",
+      "subject": "Translations update from Hosted Weblate (#1111)",
+      "class": "translation",
+      "features": [
+        "platform"
+      ],
+      "issues": [
+        "#1111"
+      ],
+      "release": "12.18.0.0",
+      "size": {
+        "files": 32,
+        "insertions": 128,
+        "deletions": 32
+      },
+      "paths": [
+        "Jellyfin.Plugin.JellyfinEnhanced/js/locales/ (32 files)"
+      ],
+      "status": "pending",
+      "rewriteCommits": []
+    },
+    {
+      "sha": "8a5284ffd5df0d3f55c93259d031c619ee204993",
+      "date": "2026-11-28T16:50:50Z",
+      "subject": "v12.18.0.0",
+      "class": "release",
+      "features": [],
+      "issues": [],
+      "release": "12.18.0.0",
+      "size": {
+        "files": 1,
+        "insertions": 2,
+        "deletions": 2
+      },
+      "paths": [
+        "Jellyfin.Plugin.JellyfinEnhanced/JellyfinEnhanced.csproj"
+      ],
+      "status": "pending",
+      "rewriteCommits": []
+    },
+    {
+      "sha": "533279e9d6a7fbb6f53e13ae565354e9003ebc05",
+      "date": "2026-11-30T10:20:47Z",
+      "subject": "v12.18.0.0 - Jellyfin Enhanced (synced from jellyfin-plugins)",
+      "class": "release",
+      "features": [],
+      "issues": [],
+      "release": null,
+      "size": {
+        "files": 1,
+        "insertions": 16,
+        "deletions": 0
+      },
+      "paths": [
+        "manifest.json"
+      ],
+      "status": "pending",
+      "rewriteCommits": []
     }
   ]
 }

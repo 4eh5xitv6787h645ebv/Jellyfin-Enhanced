@@ -1458,10 +1458,19 @@ export const bootstrapSchema = {
         "AutoResumeEnabled": {
           "type": "boolean"
         },
+        "AutoSkipCommercial": {
+          "type": "boolean"
+        },
         "AutoSkipIntro": {
           "type": "boolean"
         },
         "AutoSkipOutro": {
+          "type": "boolean"
+        },
+        "AutoSkipPreview": {
+          "type": "boolean"
+        },
+        "AutoSkipRecap": {
           "type": "boolean"
         },
         "AwardsTagsCertifiedFresh": {
@@ -2470,8 +2479,11 @@ export const bootstrapSchema = {
         "AutoPauseEnabled",
         "AutoPipEnabled",
         "AutoResumeEnabled",
+        "AutoSkipCommercial",
         "AutoSkipIntro",
         "AutoSkipOutro",
+        "AutoSkipPreview",
+        "AutoSkipRecap",
         "AwardsTagsCertifiedFresh",
         "AwardsTagsEmmy",
         "AwardsTagsEnabled",
@@ -3205,10 +3217,19 @@ export const bootstrapSchema = {
         "AutoResumeEnabled": {
           "type": "boolean"
         },
+        "AutoSkipCommercial": {
+          "type": "boolean"
+        },
         "AutoSkipIntro": {
           "type": "boolean"
         },
         "AutoSkipOutro": {
+          "type": "boolean"
+        },
+        "AutoSkipPreview": {
+          "type": "boolean"
+        },
+        "AutoSkipRecap": {
           "type": "boolean"
         },
         "AwardsTagsEnabled": {
@@ -3880,8 +3901,11 @@ export const bootstrapSchema = {
         "AutoPauseEnabled",
         "AutoPipEnabled",
         "AutoResumeEnabled",
+        "AutoSkipCommercial",
         "AutoSkipIntro",
         "AutoSkipOutro",
+        "AutoSkipPreview",
+        "AutoSkipRecap",
         "AwardsTagsEnabled",
         "AwardsTagsPosition",
         "CalendarDefaultViewMode",
@@ -4236,10 +4260,19 @@ export const bootstrapSchema = {
         "AutoResumeEnabled": {
           "type": "boolean"
         },
+        "AutoSkipCommercial": {
+          "type": "boolean"
+        },
         "AutoSkipIntro": {
           "type": "boolean"
         },
         "AutoSkipOutro": {
+          "type": "boolean"
+        },
+        "AutoSkipPreview": {
+          "type": "boolean"
+        },
+        "AutoSkipRecap": {
           "type": "boolean"
         },
         "AwardsTagsEnabled": {
@@ -4908,8 +4941,11 @@ export const bootstrapSchema = {
         "AutoPauseEnabled",
         "AutoPipEnabled",
         "AutoResumeEnabled",
+        "AutoSkipCommercial",
         "AutoSkipIntro",
         "AutoSkipOutro",
+        "AutoSkipPreview",
+        "AutoSkipRecap",
         "AwardsTagsEnabled",
         "AwardsTagsPosition",
         "CalendarDefaultViewMode",

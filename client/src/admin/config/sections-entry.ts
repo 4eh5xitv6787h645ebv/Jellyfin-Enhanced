@@ -97,6 +97,9 @@ import { defineAllSections } from './sections';
  *  { id: 'pauseScreenEnabled', type: 'toggle' }
  *  { id: 'autoSkipIntro', type: 'toggle' }
  *  { id: 'autoSkipOutro', type: 'toggle' }
+ *  { id: 'autoSkipRecap', type: 'toggle' }
+ *  { id: 'autoSkipPreview', type: 'toggle' }
+ *  { id: 'autoSkipCommercial', type: 'toggle' }
  *  { id: 'disableCustomSubtitleStyles', type: 'toggle' }
  *  { id: 'subtitleSyncButtonEnabled', type: 'toggle' }
  *  { id: 'DefaultSubtitleStyle', type: 'select' }

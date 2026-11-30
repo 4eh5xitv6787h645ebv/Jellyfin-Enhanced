@@ -1491,10 +1491,19 @@
           "AutoResumeEnabled": {
             "type": "boolean"
           },
+          "AutoSkipCommercial": {
+            "type": "boolean"
+          },
           "AutoSkipIntro": {
             "type": "boolean"
           },
           "AutoSkipOutro": {
+            "type": "boolean"
+          },
+          "AutoSkipPreview": {
+            "type": "boolean"
+          },
+          "AutoSkipRecap": {
             "type": "boolean"
           },
           "AwardsTagsCertifiedFresh": {
@@ -2503,8 +2512,11 @@
           "AutoPauseEnabled",
           "AutoPipEnabled",
           "AutoResumeEnabled",
+          "AutoSkipCommercial",
           "AutoSkipIntro",
           "AutoSkipOutro",
+          "AutoSkipPreview",
+          "AutoSkipRecap",
           "AwardsTagsCertifiedFresh",
           "AwardsTagsEmmy",
           "AwardsTagsEnabled",
@@ -3238,10 +3250,19 @@
           "AutoResumeEnabled": {
             "type": "boolean"
           },
+          "AutoSkipCommercial": {
+            "type": "boolean"
+          },
           "AutoSkipIntro": {
             "type": "boolean"
           },
           "AutoSkipOutro": {
+            "type": "boolean"
+          },
+          "AutoSkipPreview": {
+            "type": "boolean"
+          },
+          "AutoSkipRecap": {
             "type": "boolean"
           },
           "AwardsTagsEnabled": {
@@ -3913,8 +3934,11 @@
           "AutoPauseEnabled",
           "AutoPipEnabled",
           "AutoResumeEnabled",
+          "AutoSkipCommercial",
           "AutoSkipIntro",
           "AutoSkipOutro",
+          "AutoSkipPreview",
+          "AutoSkipRecap",
           "AwardsTagsEnabled",
           "AwardsTagsPosition",
           "CalendarDefaultViewMode",
@@ -4269,10 +4293,19 @@
           "AutoResumeEnabled": {
             "type": "boolean"
           },
+          "AutoSkipCommercial": {
+            "type": "boolean"
+          },
           "AutoSkipIntro": {
             "type": "boolean"
           },
           "AutoSkipOutro": {
+            "type": "boolean"
+          },
+          "AutoSkipPreview": {
+            "type": "boolean"
+          },
+          "AutoSkipRecap": {
             "type": "boolean"
           },
           "AwardsTagsEnabled": {
@@ -4941,8 +4974,11 @@
           "AutoPauseEnabled",
           "AutoPipEnabled",
           "AutoResumeEnabled",
+          "AutoSkipCommercial",
           "AutoSkipIntro",
           "AutoSkipOutro",
+          "AutoSkipPreview",
+          "AutoSkipRecap",
           "AwardsTagsEnabled",
           "AwardsTagsPosition",
           "CalendarDefaultViewMode",
@@ -5373,6 +5409,9 @@
       autoPipEnabled: false,
       autoSkipIntro: false,
       autoSkipOutro: false,
+      autoSkipRecap: false,
+      autoSkipPreview: false,
+      autoSkipCommercial: false,
       selectedStylePresetIndex: 0,
       selectedFontSizePresetIndex: 2,
       selectedFontFamilyPresetIndex: 0,

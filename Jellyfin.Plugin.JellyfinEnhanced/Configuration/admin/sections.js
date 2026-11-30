@@ -702,6 +702,30 @@
             perUser: true,
             label: "Auto-skip Outro",
             desc: "Automatically skip detected outros (end credits). Requires the Intro Skipper plugin."
+          },
+          {
+            id: "autoSkipRecap",
+            prop: "AutoSkipRecap",
+            type: "toggle",
+            perUser: true,
+            label: "Auto-skip Recap",
+            desc: 'Automatically skip detected recaps ("previously on"). Requires a media segment provider such as Intro Skipper.'
+          },
+          {
+            id: "autoSkipPreview",
+            prop: "AutoSkipPreview",
+            type: "toggle",
+            perUser: true,
+            label: "Auto-skip Preview",
+            desc: "Automatically skip detected previews of what comes next. Requires a media segment provider such as Intro Skipper."
+          },
+          {
+            id: "autoSkipCommercial",
+            prop: "AutoSkipCommercial",
+            type: "toggle",
+            perUser: true,
+            label: "Auto-skip Commercial",
+            desc: "Automatically skip detected commercials. Requires a media segment provider such as Intro Skipper."
           }
         ]
       },
@@ -2766,6 +2790,9 @@
    *  { id: 'pauseScreenEnabled', type: 'toggle' }
    *  { id: 'autoSkipIntro', type: 'toggle' }
    *  { id: 'autoSkipOutro', type: 'toggle' }
+   *  { id: 'autoSkipRecap', type: 'toggle' }
+   *  { id: 'autoSkipPreview', type: 'toggle' }
+   *  { id: 'autoSkipCommercial', type: 'toggle' }
    *  { id: 'disableCustomSubtitleStyles', type: 'toggle' }
    *  { id: 'subtitleSyncButtonEnabled', type: 'toggle' }
    *  { id: 'DefaultSubtitleStyle', type: 'select' }
