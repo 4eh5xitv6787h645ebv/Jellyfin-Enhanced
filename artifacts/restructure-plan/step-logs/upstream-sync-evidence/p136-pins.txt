@@ -1,0 +1,23 @@
+# upstream 0b7039fc9d (#1118): action pins on sync/auto-20261130-2150 after 7666b500
+
+$ git show 0b7039fc9d | git apply --3way   (run on 81329384)
+Applied patch to '.github/workflows/codeql.yml' cleanly.
+Applied patch to '.github/workflows/scorecards.yml' cleanly.
+Applied patch to '.github/workflows/security-scan.yml' cleanly.
+
+$ git grep -n <old pin> -- .github   (old: codeql-action 33d7b85d, trufflehog d232362a)
+(no match)
+
+$ git grep -n <new pin> -- .github   (new: codeql-action 4.39.5 915412ff, trufflehog 3.100.1 4ef51f69)
+.github/workflows/codeql.yml:51:      uses: github/codeql-action/init@915412ff23e8b7659517e607487dbeae018f2934
+.github/workflows/codeql.yml:80:      uses: github/codeql-action/analyze@915412ff23e8b7659517e607487dbeae018f2934
+.github/workflows/scorecards.yml:43:        uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934
+.github/workflows/security-scan.yml:34:        uses: trufflesecurity/trufflehog@4ef51f69ca6347aaa76a5e64a87eac9c0c909f71
+
+$ for f in codeql scorecards security-scan: compare `git diff 0b7039fc9d~1 81329384` with `git diff 0b7039fc9d 7666b500` (index lines dropped)
+codeql: same difference from upstream before and after = yes
+scorecards: same difference from upstream before and after = yes (byte-identical to upstream)
+security-scan: same difference from upstream before and after = yes
+
+$ grep -n -e codeql -e trufflehog rewrite-only workflows
+(no match)
