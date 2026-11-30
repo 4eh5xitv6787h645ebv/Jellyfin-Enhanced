@@ -4294,8 +4294,7 @@
       "subject": "feat(tags): more Custom tag icons and a visual icon picker",
       "class": "feature",
       "features": [
-        "media-tags",
-        "settings"
+        "media-tags"
       ],
       "issues": [],
       "release": "12.18.0.0",
@@ -4318,12 +4317,14 @@
         "scripts/material-symbols/subset.py",
         "tests/frontend/features/features-custom-tags.test.mjs"
       ],
-      "status": "pending",
+      "status": "ported",
       "rewriteCommits": [],
       "unmappedPaths": [
         "Jellyfin.Plugin.JellyfinEnhanced/js/enhanced/admintags/admin-tags.css",
         "Jellyfin.Plugin.JellyfinEnhanced/js/fonts/materialsymbolsoutlined-subset.woff2"
-      ]
+      ],
+      "evidence": "artifacts/restructure-plan/step-logs/upstream-sync-evidence/p129.tests.txt",
+      "notes": "Re-implemented. The 63 new icons (89 in all) join the three lists that must agree: CustomTagRuleSet.Icons (upstream's hunk as is), the runtime's ICONS in client/src/features/media-tags/types/custom/customtags.ts and the editor's in admin/custom-rules-model.ts. The icon dropdown becomes upstream's glyph grid in client/src/features/media-tags/admin/custom-rules-editor.ts: a button showing the chosen glyph opens a grid of every icon under the row (one grid open at a time, the chosen one pressed and focused), a click saves it and closes the grid, Escape closes it; labels and tooltips are upstream's. admin-tags.css (hand-written here too) takes upstream's hunk as is, and the Custom card's description is drawn once (admin/sections/custom.ts, upstream's je-ct-sr change). Assets: Assets/PosterTags/icons.json is upstream's byte for byte, regenerated here with the ported `scripts/build_poster_assets.py --icons-only` (fonttools 4.69.1 in a scratch venv); existing glyphs are unchanged, so no cached-output version moves. manifest.json gains upstream's customIcons list and the new icons.json record over this tree's own manifest. js/fonts/materialsymbolsoutlined-subset.woff2 is upstream's binary: the ported subset.py, run here, gives the same 128 glyphs, 4 bytes larger from a different compressor build. Both scripts read the icon list from the typed customtags.ts rather than the built js/tags/customtags.js, whose esbuild output uses double quotes their pattern would not match (the way this tree's build_poster_assets.py already reads its other tables); --check passes. docs/enhanced/tags-groups.md: upstream's hunk. Tests: upstream's features-custom-tags changes applied at tests/frontend/features/media-tags/; 'the icon picker shows glyphs, saves the one clicked and closes on Escape' failed on the main line and passes, and the list test now also checks native glyphs for every icon."
     },
     {
       "sha": "06a03de3714f8b1d16c8a4623b1af38a734b62fc",
