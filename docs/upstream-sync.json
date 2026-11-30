@@ -4427,8 +4427,9 @@
       "paths": [
         "Jellyfin.Plugin.JellyfinEnhanced/js/locales/ (32 files)"
       ],
-      "status": "pending",
-      "rewriteCommits": []
+      "status": "ported",
+      "rewriteCommits": [],
+      "notes": "Applied as is (git show af1ca7c6 | git apply --3way, clean): the 32 locale files under Jellyfin.Plugin.JellyfinEnhanced/js/locales other than en.json are byte for byte upstream's at af1ca7c6. Each gains three keys of this run's ports, Weblate's English prefill except Turkish and Catalan: panel_settings_spoiler_guard_override_season_posters and its _desc (5d008a24, row 128) and bookmark_search_library (c82129f0, row 131). No value changes and no key goes; every value keeps the {placeholders} of this tree's en.json. This tree's own bookmark_search_failed (row 131) stays English-only until Weblate has it."
     },
     {
       "sha": "8a5284ffd5df0d3f55c93259d031c619ee204993",
