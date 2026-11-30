@@ -4162,8 +4162,10 @@
         "Jellyfin.Plugin.JellyfinEnhanced/Services/DoesTheDogDieService.cs",
         "tests/backend/Integrations/IntegrationDoesTheDogDieTests.cs"
       ],
-      "status": "pending",
-      "rewriteCommits": []
+      "status": "ported",
+      "rewriteCommits": [],
+      "evidence": "artifacts/restructure-plan/step-logs/upstream-sync-evidence/p123-125.tests.txt",
+      "notes": "Re-implemented in Features/DetailsProviders/Services/DoesTheDogDieService.cs. The cancellation half is upstream's line as is: FetchTitleAsync's catch-all no longer catches once the caller's token is cancelled, so a viewer leaving mid-lookup caches nothing and the cancellation reaches the caller. The gate half differs: upstream keeps every title's gate forever ('as in WikidataAwardsService'), but this tree drops idle per-title gates to keep memory bounded (59d6f63b, its DDD cache is capped too), so the port uses the counted gate upstream gave MdblistService the same day (244f45b1, row 123): a gate leaves the map only when its last holder or waiter is done, so no title has two lookups in flight and idle titles still leave. Tests: upstream's IntegrationDoesTheDogDieTests.ACancelledLookupIsNotCachedForTheNextViewer applied (tests/backend/Features/DetailsProviders/, namespace adjusted); it failed on the main line (nothing thrown, a failure cached). New: DoesTheDogDieNeverHasTwoLookupsForOneTitleInFlight, upstream's MDBList gate test for this service; it failed on the main line with only the cancellation line applied (one overlapping lookup) and passes with the counted gate. This tree's WikidataAwardsService also drops an idle gate and so can repeat a cancelled lookup beside a waiter; that is its documented trade-off (59d6f63b) and not changed here. Not user-visible beyond the warnings no longer missing for an hour after someone left the page mid-lookup, which the test shows; no lab parity run."
     },
     {
       "sha": "e8ddf0982948c9e8d1ad9ccc87b553e29e9bb39d",

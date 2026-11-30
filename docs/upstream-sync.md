@@ -4,7 +4,7 @@
 
 What the rewrite has taken from [upstream](https://github.com/n00bcodr/Jellyfin-Enhanced) (`main`) since it branched at `2e0f9251bf`. The source of truth is [`upstream-sync.json`](upstream-sync.json); the procedure is [upstream-sync-procedure.md](upstream-sync-procedure.md).
 
-135 upstream commits: 11 pending, 117 ported, 5 already-present, 2 deferred.
+135 upstream commits: 10 pending, 118 ported, 5 already-present, 2 deferred.
 
 | # | Upstream | Date | Class | Features | Subject | Status | Rewrite commit | Note |
 |---|---|---|---|---|---|---|---|---|
@@ -131,7 +131,7 @@ What the rewrite has taken from [upstream](https://github.com/n00bcodr/Jellyfin-
 | 121 | [`3b6825ea`](https://github.com/n00bcodr/Jellyfin-Enhanced/commit/3b6825ea8c32ddac6eea9264bcdb4c66072c0ebc) | 2026-11-25 | test | downloads | chore(tests): regenerate production inventory | deferred |  | With `a66d70c5`. Upstream's bot regenerates tests/docs/production-inventory.json for the route a66d70c5 adds (GET arr/requests/{requestId}/options); this tree regenerates its own inventory with that port, which is deferred. Needs: The port of a66d70c5 (branch sync/contract-a66d70c5), whose commit carries the regenerated inventory. |
 | 122 | [`b6bc98e0`](https://github.com/n00bcodr/Jellyfin-Enhanced/commit/b6bc98e001e87b6e864544f428410b69b62a1ac1) | 2026-11-26 (12.18.0.0) | feature | player, settings-panel, settings, admin, platform | feat(player): auto-skip recaps, previews and commercials | ported |  | artifacts/restructure-plan/step-logs/upstream-sync-evidence/p122.tests.txt |
 | 123 | [`244f45b1`](https://github.com/n00bcodr/Jellyfin-Enhanced/commit/244f45b180b74cc2439713fde287f44c653a44e8) | 2026-11-26 (12.18.0.0) | fix | details-providers | fix(mdblist): count title gate users so one title never has two lookups in flight (#1109) | ported |  | artifacts/restructure-plan/step-logs/upstream-sync-evidence/p123-125.tests.txt |
-| 124 | [`9677de5d`](https://github.com/n00bcodr/Jellyfin-Enhanced/commit/9677de5d98dd08cb12291c063df47cfa10c815d5) | 2026-11-26 (12.18.0.0) | fix | details-providers | fix(ddd): don't cache a cancelled lookup as a failure | pending |  |  |
+| 124 | [`9677de5d`](https://github.com/n00bcodr/Jellyfin-Enhanced/commit/9677de5d98dd08cb12291c063df47cfa10c815d5) | 2026-11-26 (12.18.0.0) | fix | details-providers | fix(ddd): don't cache a cancelled lookup as a failure | ported |  | artifacts/restructure-plan/step-logs/upstream-sync-evidence/p123-125.tests.txt |
 | 125 | [`e8ddf098`](https://github.com/n00bcodr/Jellyfin-Enhanced/commit/e8ddf0982948c9e8d1ad9ccc87b553e29e9bb39d) | 2026-11-26 (12.18.0.0) | fix |  | fix(awards): answer a cancelled lookup with 499 instead of logging an error | pending |  |  |
 | 126 | [`50bbf90c`](https://github.com/n00bcodr/Jellyfin-Enhanced/commit/50bbf90cb7fefa9ec867e8fe6b3afd8dd73bd009) | 2026-11-26 (12.18.0.0) | test | settings-panel | test(browser): add the new auto-skip toggles to the settings hub fixture | ported |  | With `b6bc98e0`. Upstream's follow-up to b6bc98e0: the browser tests' stand-in settings hub (tests/browser/helpers/settings-surfaces.cjs) gains the three new toggle ids, applied with the port of b6bc98e0 in the same commit. |
 | 127 | [`68e47c69`](https://github.com/n00bcodr/Jellyfin-Enhanced/commit/68e47c699533c1f58d1330779f23e3f097c1d3a1) | 2026-11-27 (12.18.0.0) | translation | platform | Translations update from Hosted Weblate (#1107) | pending |  |  |
