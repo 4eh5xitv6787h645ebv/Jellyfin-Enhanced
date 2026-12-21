@@ -4913,8 +4913,9 @@
       "paths": [
         "Jellyfin.Plugin.JellyfinEnhanced/Configuration/configPage.html"
       ],
-      "status": "pending",
-      "rewriteCommits": []
+      "status": "ported",
+      "rewriteCommits": [],
+      "notes": "Ported by hand to client/src/admin/config/page/dirty.ts, where the page's unsaved-changes indicator lives in this tree; same logic as upstream: until a trusted input, change or key other than Tab, a difference from the saved snapshot re-baselines it instead of showing the badge, and the three listeners run in the capture phase. Upstream added no test; the new tests/frontend/admin/config/admin-config-dirty-on-open.test.mjs (a late fill announced by a script, a late fill the one-second poll finds, and a real click that still counts) failed on the old dirty.ts and passes now. The browser test that edits, sees the badge and saves passes in all three projects. As upstream, a row added or removed with a button before any other edit is taken into the snapshot by the poll (a click is not an edit); upstream's autosave (7d80e3b2) later replaces this indicator."
     },
     {
       "sha": "d9a7fc72072a16c06c9424da6764d46b5776bb7f",
