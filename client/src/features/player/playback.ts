@@ -1,6 +1,6 @@
 import { playerHost } from './host';
 import { createPlayerLifetime } from './lifetime';
-import { getCurrentVideoItemId } from './identity';
+import { getActiveMediaSourceId, getCurrentVideoItemId } from './identity';
 import { installFrameSeek } from './frame-seek';
 import { installSegmentControls } from './segment-controls';
 import { createTrackMenu } from './native-track-menu';
@@ -124,4 +124,7 @@ installPlaybackInfo(context, tracks.probeOwnSession, tracks.trackDisplayName, me
 installLongPress(context);
 // Shared with the sibling player modules (auto-skip.ts, subtitle-sync/) so the video-element lookup, the
 // video-page item-id parse and the own-session probe live in exactly one place.
-ctx.own.player = Object.assign(ctx.own.player || {}, { getVideo, getCurrentVideoItemId, probeOwnSession: tracks.probeOwnSession });
+ctx.own.player = Object.assign(ctx.own.player || {}, {
+    getVideo, getCurrentVideoItemId, probeOwnSession: tracks.probeOwnSession,
+    readActiveSubtitleIndex: menu.readActiveSubtitleIndex, getActiveMediaSourceId,
+});

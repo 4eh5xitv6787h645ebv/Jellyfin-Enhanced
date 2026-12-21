@@ -55,7 +55,12 @@ export interface PlayerBridge {
     IconName: { FAST_FORWARD: string; PLAY: string };
     isVideoPage(): boolean;
     internals: {
-        player?: { getVideo(): HTMLVideoElement | null; getCurrentVideoItemId(): string | null; probeOwnSession?(): Promise<PlayingSession | null> };
+        player?: {
+            getVideo(): HTMLVideoElement | null; getCurrentVideoItemId(): string | null; probeOwnSession?(): Promise<PlayingSession | null>;
+            /** The subtitle stream index jellyfin-web's own menu shows checked (-1: off; null: unreadable). */
+            readActiveSubtitleIndex?(): Promise<number | null>;
+            getActiveMediaSourceId?(video: HTMLVideoElement | null): string | null;
+        };
         nowPlaying: NowPlaying;
         autoSkip?: { TICKS_PER_SECOND: number; MIN_SEGMENT_TICKS: number; createAutoSkipEngine(deps: AutoSkipDependencies): SkipEngine; createSessionItemResolver(options: ResolverOptions): (video: HTMLVideoElement) => string | null; parseTranscodeOffsetTicksFromSrc(src: string): number; parseItemIdFromVideosSrc(src: string): string | null; segmentTypeEnabled(type: string | undefined): boolean };
         /** jellyfin-web's OSD read and driven for a player without a `<video>` (shared/osd-playback.ts). */

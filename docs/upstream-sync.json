@@ -5058,8 +5058,9 @@
         "Jellyfin.Plugin.JellyfinEnhanced/js/enhanced/player/subtitle-sync.js",
         "tests/frontend/features/features-subtitle-sync.test.mjs"
       ],
-      "status": "pending",
-      "rewriteCommits": []
+      "status": "ported",
+      "rewriteCommits": [],
+      "notes": "Ported by hand to this tree's split player modules. readActiveSubtitleIndex (upstream's, reading the checked row of jellyfin-web's subtitle menu opened invisibly) is in client/src/features/player/native-track-menu.ts beside the menu helpers it uses, sharing their one-menu-at-a-time guard. getActiveMediaSourceId moved from frame-seek.ts to identity.ts so frame stepping and subtitle sync share it. Both go on the player slot (playback.ts, typed in host.ts). subtitle-sync/track.ts gains upstream's resolveFromPage and describeTrack: with no session of this page's own, the item comes from the page's URLs or the OSD favorite button and the track from that menu. Upstream's tests apply unchanged to tests/frontend/features/player/features-subtitle-sync.test.mjs; the two new ones failed before the port and all 57 pass now."
     },
     {
       "sha": "e9f24edd0dfaa8636eae77e63292d4a803b88ddd",

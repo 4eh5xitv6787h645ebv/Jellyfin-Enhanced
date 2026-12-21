@@ -182,6 +182,17 @@
       return null;
     }
   }
+  function getActiveMediaSourceId(video) {
+    try {
+      const src = video?.currentSrc || video?.src || "";
+      const q = src.indexOf("?");
+      if (q === -1) return null;
+      return new URLSearchParams(src.substring(q + 1)).get("MediaSourceId") || null;
+    } catch (err) {
+      console.warn("🪼 Jellyfin Enhanced: MediaSourceId parse failed", err);
+      return null;
+    }
+  }
   function normalizeItemId(value) {
     const v = (value || "").replace(/-/g, "").toLowerCase();
     return v || null;
@@ -212,17 +223,6 @@
         if (Number.isFinite(n) && n >= 1 && n < 1e3) return n;
       }
       return null;
-    }
-    function getActiveMediaSourceId(video) {
-      try {
-        const src = video?.currentSrc || video?.src || "";
-        const q = src.indexOf("?");
-        if (q === -1) return null;
-        return new URLSearchParams(src.substring(q + 1)).get("MediaSourceId") || null;
-      } catch (err) {
-        console.warn("🪼 Jellyfin Enhanced: frame-step MediaSourceId parse failed", err);
-        return null;
-      }
     }
     async function fetchFpsForItem(itemId, activeMediaSourceId) {
       if (!itemId || !ApiClient2) return null;
@@ -787,11 +787,41 @@
       });
       pendingMenuOpen = pending;
     }
+    async function readActiveSubtitleIndex() {
+      if (!JE2.isVideoPage?.() || pendingMenuOpen) return null;
+      const selector = "button.btnSubtitles";
+      const title = osdButtonTitle(selector);
+      const style = document.createElement("style");
+      style.textContent = ".dialogContainer, .dialogBackdrop, .actionSheet { opacity:0 !important; transition:none !important; }";
+      document.head.appendChild(style);
+      const opening = (async () => {
+        closeActionSheet();
+        const container = await openOsdMenu(selector, title);
+        if (!container) return null;
+        const checked = Array.from(container.querySelectorAll(".actionSheetMenuItem")).filter((item) => /^-?\d+$/.test(item.getAttribute("data-id") || "")).find((item) => {
+          const check = item.querySelector(".listItemIcon.check");
+          return check && getComputedStyle(check).visibility !== "hidden";
+        });
+        closeActionSheet(container);
+        return checked ? Number(checked.getAttribute("data-id")) : null;
+      })();
+      const pending = opening.then(() => void 0, () => void 0);
+      pendingMenuOpen = pending;
+      try {
+        return await opening;
+      } catch (err) {
+        console.warn("🪼 Jellyfin Enhanced: reading the subtitle menu failed", err);
+        return null;
+      } finally {
+        if (pendingMenuOpen === pending) pendingMenuOpen = null;
+        setTimeout(() => style.remove(), 400);
+      }
+    }
     lifetime2.onReset(() => {
       lastCycled.subtitle = lastCycled.audio = null;
       pendingMenuOpen = null;
     });
-    return { cycleTrackMenu, openOsdMenu, activate, closeActionSheet };
+    return { cycleTrackMenu, openOsdMenu, activate, closeActionSheet, readActiveSubtitleIndex };
   }
 
   // client/src/features/player/track-controls.ts
@@ -1858,7 +1888,13 @@
   installAspect(context, osdMenu.cycleAspect);
   installPlaybackInfo(context, tracks.probeOwnSession, tracks.trackDisplayName, menu);
   installLongPress(context);
-  ctx.own.player = Object.assign(ctx.own.player || {}, { getVideo, getCurrentVideoItemId, probeOwnSession: tracks.probeOwnSession });
+  ctx.own.player = Object.assign(ctx.own.player || {}, {
+    getVideo,
+    getCurrentVideoItemId,
+    probeOwnSession: tracks.probeOwnSession,
+    readActiveSubtitleIndex: menu.readActiveSubtitleIndex,
+    getActiveMediaSourceId
+  });
 })();
 })();
 //# sourceMappingURL=playback.js.map
