@@ -5880,11 +5880,13 @@
         "docs/advanced/api.md",
         "tests/backend/Api/ApiLeavingSoonItemsTests.cs"
       ],
-      "status": "pending",
+      "status": "deferred",
       "rewriteCommits": [],
       "unmappedPaths": [
         "Jellyfin.Plugin.JellyfinEnhanced/Controllers/LeavingSoonController.cs"
-      ]
+      ],
+      "reason": "leaving-soon/items (GetLeavingSoonItems) gains a userId query parameter and resolves the target through UserHelper.GetUserId, which changes that route's existing lines in route-auth.snapshot.json (its parameters) and auth-reads-by-route.base.json (its auth reads). This sync may only add contract lines.",
+      "needs": "A maintainer's review of a side branch from the landed main that ports it together with 8328c6d4 (same action) and changes those two contract lines; port upstream's ApiLeavingSoonItemsTests cases with it."
     },
     {
       "sha": "4a44e223e45467aac460935dff863d8016adc886",
