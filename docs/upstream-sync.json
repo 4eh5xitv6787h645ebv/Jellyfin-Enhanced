@@ -5136,8 +5136,9 @@
         "Jellyfin.Plugin.JellyfinEnhanced/js/enhanced/header-actions.js",
         "tests/frontend/bootstrap/bootstrap-header.test.mjs"
       ],
-      "status": "pending",
-      "rewriteCommits": []
+      "status": "ported",
+      "rewriteCommits": [],
+      "notes": "Same filter in client/src/features/chrome/header-actions.ts availableWidth; upstream test applied unchanged."
     },
     {
       "sha": "5530abd79d83ec00c906cdedb9586b2d066a72ec",
