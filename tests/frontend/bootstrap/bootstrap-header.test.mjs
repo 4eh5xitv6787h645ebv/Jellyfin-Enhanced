@@ -338,3 +338,17 @@ test('a full-width item wrapped under the toolbar row takes no room from header 
   assert.equal(h.tray.querySelectorAll('.je-header-overflowed').length, 0);
   assert.equal(h.document.querySelectorAll('.je-launcher-action').length, 0);
 });
+
+test('issue type icons are 20px and spaced from their labels (upstream e7182591)', t => {
+  const h = createHarness({ html: '<label class="jellyseerr-radio-option" id="option"><svg id="svg"></svg><span id="icon" class="material-icons" style="font-size: 1em">bug_report</span>Video</label>',
+    JE: { cdn: { font: name => `/JellyfinEnhanced/fonts/${name}` } } });
+  t.after(() => h.close()); h.load('enhanced/ui-styles.js'); h.JE.injectGlobalStyles();
+  const style = id => h.window.getComputedStyle(h.document.getElementById(id));
+  assert.equal(style('option').gap, '8px');
+  assert.equal(style('svg').width, '20px');
+  assert.equal(style('svg').height, '20px');
+  // jsdom lets an inline style win over !important, so the rule itself is checked: 20px, important.
+  const rule = [...h.document.getElementById('jellyfin-enhanced-styles').sheet.cssRules].find(r => r.selectorText === '.jellyseerr-radio-option > .material-icons');
+  assert.equal(rule?.style.getPropertyValue('font-size'), '20px');
+  assert.equal(rule?.style.getPropertyPriority('font-size'), 'important', 'beats the icon helper\'s inline 1em');
+});

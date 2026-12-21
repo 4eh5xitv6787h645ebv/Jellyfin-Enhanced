@@ -5583,8 +5583,9 @@
       "paths": [
         "Jellyfin.Plugin.JellyfinEnhanced/js/enhanced/ui-styles.js"
       ],
-      "status": "pending",
-      "rewriteCommits": []
+      "status": "ported",
+      "rewriteCommits": [],
+      "notes": "Upstream's rules added to client/src/features/settings-panel/ui-styles.ts (the injected global stylesheet). Upstream has no test; a new one in tests/frontend/bootstrap/bootstrap-header.test.mjs checks the gap, the SVG size and the important 20px icon rule (jsdom lets an inline style win over !important, so the rule's priority is read)."
     },
     {
       "sha": "d329406c1e59f90a2a9b6a5ce672fd2a3774a743",
