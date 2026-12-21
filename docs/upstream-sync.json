@@ -6006,8 +6006,10 @@
       "paths": [
         "tests/backend/PosterTags/TagCacheIdleTests.cs"
       ],
-      "status": "pending",
-      "rewriteCommits": []
+      "status": "deferred",
+      "rewriteCommits": [],
+      "reason": "Changes only tests/backend/PosterTags/TagCacheIdleTests.cs, which upstream adds in 1764418f together with the tag cache's idle mode (Services/TagCacheIdle.cs, IdleGrace) that it tests. 1764418f is deferred, so neither the file nor IdleGrace exists in this tree and there is nothing to apply it to.",
+      "needs": "1764418f ported (its TagCacheIdle service and TagCacheIdleTests); then apply this test-only fix at the moved test path in the same run."
     },
     {
       "sha": "66c5eacdfa60c08897abe38d7daf3dfd0df89227",
