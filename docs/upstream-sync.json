@@ -7248,8 +7248,9 @@
         "tests/frontend/bootstrap/bootstrap-native-tabs.test.mjs",
         "tests/frontend/features/features-hidden-save.test.mjs"
       ],
-      "status": "pending",
-      "rewriteCommits": []
+      "status": "ported",
+      "rewriteCommits": [],
+      "notes": "Re-implemented: client/src/features/chrome/native-tabs.ts gets upstream's backWithinJe (More Info through history, the open category page by its back arrow, Home from our tabs, nothing when the router can go back), used by the Android NavigationHelper wrapper and by a TV keydown listener (onTvBack: TV layout and a TV Back key, not default-prevented, no window that takes Back open, then swallowTvBack). The listener's AbortController is tracked with its own core lifetime 'native-tabs-tv-back' (observeTabContainers tears the 'native-tabs' one down), so teardownAll() removes it and the leak guard's count stays. hidden-content-dialogs.ts and catchup-activity.ts take core/ui/tv-back.ts isTvBackKey, preventDefault and JE.core.ui.swallowTvBack as upstream (host types gain the optional ui members). Upstream's 'trim core under its budget' half is about its own core file and has no counterpart. Tests: upstream's three bootstrap-native-tabs tests and the features-hidden-save test, with the setup options tv and nav added beside the rewrite's appBack (all four failed before, pass after); the rewrite's own test 'the Android app's Back closes an open category page or More Info modal through history' is restated for upstream's new behaviour (the category page closes by its back arrow). Coverage-matrix sentence as upstream."
     },
     {
       "sha": "79b9f61198dbfb4b66edc54f0fff7d8cc35dce02",
