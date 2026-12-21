@@ -7401,7 +7401,7 @@
       ],
       "status": "ported",
       "rewriteCommits": [],
-      "notes": "Applied as is (git show deb535d6 | git apply, clean): the 32 locale files under Jellyfin.Plugin.JellyfinEnhanced/js/locales/ are byte-identical to upstream's at deb535d6. No key goes. Of the 16 new keys only arr_progress_warning is missing from this tree's en.json: it belongs to upstream's item-menu arr search (05e8b337, deferred here) and waits unused like that port's other keys. Among the 530 changed values, the Danish status_tag_new_episode, status_tag_leaving_days and the compact leaving-days, remux and new-episode labels are captions the server also draws on posters (StatusRules reads js/locales); as in upstream, no resolver version changes for a translation, so a Danish poster already in the tag cache keeps its old caption until it is drawn again."
+      "notes": "Applied as is (git show deb535d6 | git apply, clean): the 32 locale files under Jellyfin.Plugin.JellyfinEnhanced/js/locales/ are byte-identical to upstream's at deb535d6. No key goes. Of the 16 new keys only arr_progress_warning is missing from this tree's en.json: it belongs to upstream's item-menu arr search (05e8b337, deferred here) and waits unused like that port's other keys. Difference from upstream: among the 530 changed values, the Danish status_tag_new_episode, status_tag_leaving_days and the compact leaving-days, remux and new-episode labels are captions the server also draws on posters (StatusRules reads js/locales), so PosterTagSettings.ResolverVersion goes from 43 to 44 (the four tests that pin it follow), as the genre-icon data change did; without it a Danish poster already composited, and its URL, would keep the old caption. Upstream does not bump it for translations (filed with je12 found-bug)."
     },
     {
       "sha": "db385955bcf93bfc80521f4ee429bede4f0b4137",
@@ -7556,8 +7556,9 @@
         "tests/frontend/features/features-subtitle-off-shortcut.test.mjs",
         "tests/frontend/fixtures/plugin-configuration.json"
       ],
-      "status": "pending",
-      "rewriteCommits": []
+      "status": "not-applicable",
+      "rewriteCommits": [],
+      "reason": "Upstream removed it again about six hours later, with no release between: 21b6666a (the 4K request popup fix, 2026-12-13 07:10 UTC) drops every line 9b4b9c2e (01:34 UTC) added: the TurnSubtitlesOff shortcut, its playback and events code, its en.json key, its admin and settings-panel entries, its docs line and its tests. Upstream main still has no subtitle-off action, so porting it would give this tree a shortcut upstream does not have. If upstream restores it, that commit is ported then."
     },
     {
       "sha": "21b6666a2f897a191f19ef9e85f53c5344240bd0",
