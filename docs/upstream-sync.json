@@ -7007,8 +7007,9 @@
       "paths": [
         "Jellyfin.Plugin.JellyfinEnhanced/Configuration/page/20-connections-plugins.js"
       ],
-      "status": "pending",
-      "rewriteCommits": []
+      "status": "already-present",
+      "rewriteCommits": [],
+      "evidence": "The rewrite's Custom Tabs plan (client/src/admin/config/domain/custom-tabs.ts:79) already reads else if (index !== -1 && isOwned): the else branch only runs when shouldExist is false, so the dropped condition was never there."
     },
     {
       "sha": "cc8c2837cefe5b52ecd24fff5b95d74a9ad991f5",
