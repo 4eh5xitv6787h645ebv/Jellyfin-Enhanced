@@ -53,7 +53,40 @@ namespace Jellyfin.Plugin.JellyfinEnhanced.Features.MediaTags
         [Authorize]
         [Produces("application/json")]
         public Task<IActionResult> MarkForReclaimerrRemoval([FromBody] ReclaimerrItemRequest request, [FromServices] ReclaimerrActions reclaimerr, CancellationToken token)
-            => RunReclaimerrAction(request, (item, config) => reclaimerr.MarkAsync(item, config, request.Date, request.MediaSourceId, CallerName(), token, CallerUser()?.Id));
+            => RunReclaimerrAction(request, (item, config) => reclaimerr.MarkAsync(item, config, request.Date, request.MediaSourceId, CallerName(), token, CallerUser()?.Id, request.CopyIds, request.AllCopies));
+
+        /// <summary>The Sonarr copies Reclaimerr holds for a series or season, and which one this item is when that can be shown. Admin only.</summary>
+        /// <param name="itemId">The series or season.</param>
+        /// <param name="reclaimerr">The Reclaimerr actions.</param>
+        /// <param name="token">The request's cancellation.</param>
+        /// <returns><c>copies</c> ({id, name, path}) and <c>guess</c> (a copy id, or null).</returns>
+        [HttpGet("reclaimerr/item/{itemId}/copies")]
+        [Authorize]
+        [Produces("application/json")]
+        public async Task<IActionResult> GetReclaimerrItemCopies([FromRoute] Guid itemId, [FromServices] ReclaimerrActions reclaimerr, CancellationToken token)
+        {
+            if (!IsAdminUser()) return Forbid();
+            var config = JellyfinEnhanced.Instance?.Configuration;
+            if (!ReclaimerrActions.Enabled(config)) return NotFound();
+            var item = FindMaintainerrItem(itemId);
+            if (item == null) return NotFound();
+            try
+            {
+                return Ok(await reclaimerr.CopiesAsync(item, config!, token).ConfigureAwait(false));
+            }
+            catch (MaintainerrActions.ActionException ex)
+            {
+                return BadRequest(new { error = ex.Message });
+            }
+            catch (OperationCanceledException) when (HttpContext.RequestAborted.IsCancellationRequested)
+            {
+                throw;
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(502, new { error = "Reclaimerr: " + MaintainerrHttp.Describe(ex) });
+            }
+        }
 
         /// <summary>Keep the item: protect its cleanup candidate, or cancel its scheduled deletion. Admin only.</summary>
         /// <param name="request">The item.</param>

@@ -170,7 +170,7 @@
   }
 
   // client/src/features/media-tags/editor/maintainerr-item-menu.css
-  var maintainerr_item_menu_default = ".je-mt-backdrop{position:fixed;inset:0;z-index:100001;background:rgba(0,0,0,.6);backdrop-filter:blur(3px);display:flex;align-items:center;justify-content:center;padding:16px;animation:je-mt-fade .15s ease}\n@keyframes je-mt-fade{from{opacity:0}to{opacity:1}}\n.je-mt-dialog{--je-mt-accent:#00a4dc;background:linear-gradient(180deg,#252a2f,#1b1f23);color:#fff;border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:20px 22px 18px;max-width:460px;width:100%;box-shadow:0 18px 60px rgba(0,0,0,.65);font-size:15px;animation:je-mt-pop .18s ease}\n@keyframes je-mt-pop{from{transform:translateY(8px) scale(.98);opacity:0}to{transform:none;opacity:1}}\n.je-mt-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}\n.je-mt-title{margin:0;font-size:1.3em;font-weight:600;display:flex;align-items:center;gap:12px}\n.je-mt-logo{width:34px;height:34px;object-fit:contain;flex:none}\n.je-mt-x{background:none;border:none;color:inherit;opacity:.65;cursor:pointer;border-radius:50%;width:34px;height:34px;display:flex;align-items:center;justify-content:center;padding:0}\n.je-mt-x:hover,.je-mt-x:focus-visible{opacity:1;background:rgba(255,255,255,.1);outline:none}\n.je-mt-current{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:12px;background:rgba(255,255,255,.06);margin-bottom:16px}\n.je-mt-current .material-icons{color:var(--je-mt-accent);font-size:26px}\n.je-mt-hint{margin:0;font-weight:600}\n.je-mt-when{opacity:.7;font-size:.9em;margin-top:2px}\n.je-mt-section{margin-bottom:16px}\n.je-mt-quick{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}\n.je-mt-button{border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.07);color:inherit;border-radius:10px;padding:9px 12px;cursor:pointer;font:inherit;display:inline-flex;align-items:center;justify-content:center;gap:6px;transition:background .15s,border-color .15s,transform .1s}\n.je-mt-button:hover,.je-mt-button:focus-visible{background:rgba(255,255,255,.16);outline:none}\n.je-mt-button:active{transform:scale(.97)}\n.je-mt-day{border-radius:999px;padding:9px 6px;font-weight:600;background:color-mix(in srgb,var(--je-mt-accent) 18%,transparent);border-color:color-mix(in srgb,var(--je-mt-accent) 45%,transparent)}\n.je-mt-day:hover,.je-mt-day:focus-visible{background:color-mix(in srgb,var(--je-mt-accent) 38%,transparent)}\n.je-mt-primary{background:var(--je-mt-accent);border-color:transparent;color:var(--je-mt-on-accent,#fff);font-weight:600;padding:9px 16px}\n.je-mt-primary:hover,.je-mt-primary:focus-visible{filter:brightness(1.12);background:var(--je-mt-accent)}\n.je-mt-custom{display:flex;align-items:flex-end;gap:10px}\n.je-mt-custom label{display:flex;flex-direction:column;gap:5px;flex:1}\n.je-mt-label,.je-mt-datelabel{font-size:.8em;opacity:.7;text-transform:uppercase;letter-spacing:.04em}\n.je-mt-input,.je-mt-date{background:rgba(0,0,0,.28);color:inherit;border:1px solid rgba(255,255,255,.14);border-radius:10px;padding:9px 11px;font:inherit;width:100%;box-sizing:border-box;color-scheme:dark}\n.je-mt-input:focus,.je-mt-date:focus{border-color:var(--je-mt-accent);outline:none}\n.je-mt-preview{min-height:1.4em;margin:-4px 0 12px;text-align:center;font-size:.9em;color:var(--je-mt-accent);font-weight:600}\n@media (max-width:420px){.je-mt-quick{grid-template-columns:repeat(2,1fr)}}\n";
+  var maintainerr_item_menu_default = ".je-mt-backdrop{position:fixed;inset:0;z-index:100001;background:rgba(0,0,0,.6);backdrop-filter:blur(3px);display:flex;align-items:center;justify-content:center;padding:16px;animation:je-mt-fade .15s ease}\n@keyframes je-mt-fade{from{opacity:0}to{opacity:1}}\n.je-mt-dialog{--je-mt-accent:#00a4dc;background:linear-gradient(180deg,#252a2f,#1b1f23);color:#fff;border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:20px 22px 18px;max-width:460px;width:100%;box-shadow:0 18px 60px rgba(0,0,0,.65);font-size:15px;animation:je-mt-pop .18s ease}\n@keyframes je-mt-pop{from{transform:translateY(8px) scale(.98);opacity:0}to{transform:none;opacity:1}}\n.je-mt-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}\n.je-mt-title{margin:0;font-size:1.3em;font-weight:600;display:flex;align-items:center;gap:12px}\n.je-mt-logo{width:34px;height:34px;object-fit:contain;flex:none}\n.je-mt-x{background:none;border:none;color:inherit;opacity:.65;cursor:pointer;border-radius:50%;width:34px;height:34px;display:flex;align-items:center;justify-content:center;padding:0}\n.je-mt-x:hover,.je-mt-x:focus-visible{opacity:1;background:rgba(255,255,255,.1);outline:none}\n.je-mt-current{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:12px;background:rgba(255,255,255,.06);margin-bottom:16px}\n.je-mt-current .material-icons{color:var(--je-mt-accent);font-size:26px}\n.je-mt-hint{margin:0;font-weight:600}\n.je-mt-when{opacity:.7;font-size:.9em;margin-top:2px}\n.je-mt-section{margin-bottom:16px}\n.je-mt-quick{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}\n.je-mt-button{border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.07);color:inherit;border-radius:10px;padding:9px 12px;cursor:pointer;font:inherit;display:inline-flex;align-items:center;justify-content:center;gap:6px;transition:background .15s,border-color .15s,transform .1s}\n.je-mt-button:hover,.je-mt-button:focus-visible{background:rgba(255,255,255,.16);outline:none}\n.je-mt-button:active{transform:scale(.97)}\n.je-mt-day{border-radius:999px;padding:9px 6px;font-weight:600;background:color-mix(in srgb,var(--je-mt-accent) 18%,transparent);border-color:color-mix(in srgb,var(--je-mt-accent) 45%,transparent)}\n.je-mt-day:hover,.je-mt-day:focus-visible{background:color-mix(in srgb,var(--je-mt-accent) 38%,transparent)}\n.je-mt-primary{background:var(--je-mt-accent);border-color:transparent;color:var(--je-mt-on-accent,#fff);font-weight:600;padding:9px 16px}\n.je-mt-primary:hover,.je-mt-primary:focus-visible{filter:brightness(1.12);background:var(--je-mt-accent)}\n.je-mt-custom{display:flex;align-items:flex-end;gap:10px}\n.je-mt-custom label,.je-mt-copylabel{display:flex;flex-direction:column;gap:5px;flex:1}\n.je-mt-label,.je-mt-datelabel,.je-mt-copytext{font-size:.8em;opacity:.7;text-transform:uppercase;letter-spacing:.04em}\n.je-mt-input,.je-mt-date,.je-mt-copy{background:rgba(0,0,0,.28);color:inherit;border:1px solid rgba(255,255,255,.14);border-radius:10px;padding:9px 11px;font:inherit;width:100%;box-sizing:border-box;color-scheme:dark}\n.je-mt-input:focus,.je-mt-date:focus,.je-mt-copy:focus{border-color:var(--je-mt-accent);outline:none}\n.je-mt-preview{min-height:1.4em;margin:-4px 0 12px;text-align:center;font-size:.9em;color:var(--je-mt-accent);font-weight:600}\n@media (max-width:420px){.je-mt-quick{grid-template-columns:repeat(2,1fr)}}\n";
 
   // client/src/features/media-tags/editor/maintainerr-item-menu.ts
   var RequestError = class extends Error {
@@ -312,6 +312,11 @@
     function stateOf(value) {
       return export4(value) ? value : null;
     }
+    function copiesOf(value) {
+      if (!export4(value) || !Array.isArray(value.copies)) return null;
+      const copies = value.copies.flatMap((c) => export4(c) && typeof c.id === "number" && typeof c.name === "string" ? [{ id: c.id, name: c.name }] : []);
+      return { copies, guess: typeof value.guess === "number" ? value.guess : null };
+    }
     function daysLeft(deleteAt) {
       if (typeof deleteAt !== "number" || !Number.isFinite(deleteAt)) return null;
       const day = (ms) => {
@@ -364,7 +369,7 @@
       const [r = 0, g = 0, b = 0] = rgb;
       return (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255 > 0.55 ? "#10151a" : "#fff";
     }
-    function postpone(itemId, state, opener, mode = "postpone", mediaSourceId) {
+    function postpone(itemId, state, opener, mode = "postpone", mediaSourceId, copyInfo = null) {
       document.getElementById("je-mt-dialog")?.remove();
       JE.core.ui?.injectCss?.("je-maintainerr-menu", maintainerr_item_menu_default);
       const backdrop = document.createElement("div");
@@ -378,7 +383,7 @@
       const days = daysLeft(state.DeleteAt);
       const exact = exactDates();
       const tool = exact ? "reclaimerr" : "maintainerr";
-      dialog.innerHTML = `<div class="je-mt-head"><h2 id="je-mt-title" class="je-mt-title"><img class="je-mt-logo" alt="" width="34" height="34" /><span class="je-mt-titletext"></span></h2><button type="button" class="je-mt-x" aria-label="Close"><i class="material-icons" aria-hidden="true">close</i></button></div><div class="je-mt-current"><i class="material-icons" aria-hidden="true">event</i><div><p class="je-mt-hint"></p><div class="je-mt-when"></div></div></div><div class="je-mt-section"><div class="je-mt-quick"></div></div><div class="je-mt-section"><div class="je-mt-custom"><label><span class="je-mt-label"></span><input type="number" min="1" max="${MAX_DAYS}" step="1" inputmode="numeric" class="je-mt-input" /></label><button type="button" class="je-mt-button je-mt-primary je-mt-apply"></button></div></div>` + (exact ? '<div class="je-mt-section"><div class="je-mt-custom"><label><span class="je-mt-datelabel"></span><input type="date" class="je-mt-date" /></label><button type="button" class="je-mt-button je-mt-primary je-mt-applydate"></button></div></div>' : "") + '<div class="je-mt-preview" aria-live="polite"></div>';
+      dialog.innerHTML = '<div class="je-mt-head"><h2 id="je-mt-title" class="je-mt-title"><img class="je-mt-logo" alt="" width="34" height="34" /><span class="je-mt-titletext"></span></h2><button type="button" class="je-mt-x" aria-label="Close"><i class="material-icons" aria-hidden="true">close</i></button></div>' + (mode === "mark" && (copyInfo?.copies.length ?? 0) > 1 ? '<div class="je-mt-section"><label class="je-mt-copylabel"><span class="je-mt-copytext"></span><select class="je-mt-copy"></select></label></div>' : "") + `<div class="je-mt-current"><i class="material-icons" aria-hidden="true">event</i><div><p class="je-mt-hint"></p><div class="je-mt-when"></div></div></div><div class="je-mt-section"><div class="je-mt-quick"></div></div><div class="je-mt-section"><div class="je-mt-custom"><label><span class="je-mt-label"></span><input type="number" min="1" max="${MAX_DAYS}" step="1" inputmode="numeric" class="je-mt-input" /></label><button type="button" class="je-mt-button je-mt-primary je-mt-apply"></button></div></div>` + (exact ? '<div class="je-mt-section"><div class="je-mt-custom"><label><span class="je-mt-datelabel"></span><input type="date" class="je-mt-date" /></label><button type="button" class="je-mt-button je-mt-primary je-mt-applydate"></button></div></div>' : "") + '<div class="je-mt-preview" aria-live="polite"></div>';
       const setText = (selector, value) => {
         const el = dialog.querySelector(selector);
         if (el) el.textContent = value;
@@ -408,6 +413,28 @@
         }
       } catch {
       }
+      const copySelect = dialog.querySelector(".je-mt-copy");
+      if (copySelect && copyInfo) {
+        setText(".je-mt-copytext", JE.t("reclaimerr_copy_label"));
+        const add = (value, label) => {
+          const o = document.createElement("option");
+          o.value = value;
+          o.textContent = label;
+          copySelect.appendChild(o);
+        };
+        if (copyInfo.guess == null) add("", JE.t("reclaimerr_copy_choose"));
+        for (const c of copyInfo.copies) add(String(c.id), c.name);
+        add("all", JE.t("reclaimerr_copy_all"));
+        copySelect.value = copyInfo.guess == null ? "" : String(copyInfo.guess);
+      }
+      const copyPart = () => !copySelect ? {} : copySelect.value === "all" ? { allCopies: true } : { copyIds: [Number(copySelect.value)] };
+      const copyMissing = () => {
+        if (copySelect && copySelect.value === "") {
+          copySelect.focus();
+          return true;
+        }
+        return false;
+      };
       const quick = dialog.querySelector(".je-mt-quick");
       const input = dialog.querySelector(".je-mt-input");
       const shortDate2 = (ms) => new Date(ms).toLocaleDateString(void 0, { day: "numeric", month: "short", year: "numeric" });
@@ -440,10 +467,11 @@
       const markUndo = { path: "unmark", body: { itemId }, doneKey: "maintainerr_kept" };
       const version = mediaSourceId ? { mediaSourceId } : {};
       const run = (count) => {
+        if (mode === "mark" && copyMissing()) return;
         close();
         if (mode === "mark") {
           const at = new Date(Date.now() + (count ?? 30) * DAY_MS2).toISOString();
-          void act("mark", exact ? { itemId, date: at, ...version } : { itemId, ...version }, "maintainerr_marked", markUndo);
+          void act("mark", exact ? { itemId, date: at, ...version, ...copyPart() } : { itemId, ...version }, "maintainerr_marked", markUndo);
           return;
         }
         void act("postpone", count === null ? { itemId } : { itemId, days: count }, count === null ? "maintainerr_reset" : "maintainerr_postponed", null);
@@ -451,8 +479,9 @@
       const runDate = (day) => {
         const iso = dayToIso(day);
         if (!iso) return;
+        if (mode === "mark" && copyMissing()) return;
         close();
-        if (mode === "mark") void act("mark", { itemId, date: iso, ...version }, "maintainerr_marked", markUndo);
+        if (mode === "mark") void act("mark", { itemId, date: iso, ...version, ...copyPart() }, "maintainerr_marked", markUndo);
         else void act("postpone", { itemId, date: iso }, "maintainerr_postponed", null);
       };
       for (const count of QUICK_DAYS) {
@@ -580,9 +609,19 @@
         const mark = buildRow(scroller, ROWS.mark, "auto_delete", JE.t("maintainerr_mark"));
         mark.addEventListener("click", () => {
           setTimeout(() => {
-            const version = pickedVersion(opener);
-            if (exact) postpone(itemId, current, opener, "mark", version.mediaSourceId);
-            else void act("mark", { itemId, ...version }, "maintainerr_marked", { path: "unmark", body: { itemId }, doneKey: "maintainerr_kept" });
+            void (async () => {
+              const version = pickedVersion(opener);
+              let copyInfo = null;
+              if (exact && (type === "Series" || type === "Season")) {
+                try {
+                  copyInfo = copiesOf(await request("GET", `item/${itemId}/copies`));
+                } catch (err) {
+                  console.warn(LOG2, "could not read the copies:", err);
+                }
+              }
+              if (exact) postpone(itemId, current, opener, "mark", version.mediaSourceId, copyInfo);
+              else void act("mark", { itemId, ...version }, "maintainerr_marked", { path: "unmark", body: { itemId }, doneKey: "maintainerr_kept" });
+            })();
           }, 0);
         });
         rows.push(mark);

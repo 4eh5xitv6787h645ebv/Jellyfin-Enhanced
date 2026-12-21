@@ -3166,6 +3166,16 @@
       ]
     },
     {
+      "verb": "GET",
+      "path": "/JellyfinEnhanced/reclaimerr/item/{itemId}/copies",
+      "method": "GetReclaimerrItemCopies",
+      "file": "Jellyfin.Plugin.JellyfinEnhanced/Features/MediaTags/JeMediaTagsController.Reclaimerr.cs",
+      "following_attributes": [
+        "Authorize",
+        "Produces(\"application/json\")"
+      ]
+    },
+    {
       "verb": "POST",
       "path": "/JellyfinEnhanced/reclaimerr/unmark",
       "method": "KeepFromReclaimerrRemoval",
@@ -11559,7 +11569,7 @@
   "counts": {
     "build_targets": 1,
     "files": 573,
-    "routes": 230,
+    "routes": 231,
     "configuration_properties": 813,
     "storage_references": 101,
     "scheduled_tasks": 17,

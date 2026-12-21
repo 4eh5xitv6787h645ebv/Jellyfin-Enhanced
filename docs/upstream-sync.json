@@ -6529,12 +6529,13 @@
         "Jellyfin.Plugin.JellyfinEnhanced/js/tags/maintainerr-item-menu.js",
         "tests/backend/Integrations/IntegrationReclaimerrTests.cs"
       ],
-      "status": "pending",
+      "status": "ported",
       "rewriteCommits": [],
       "unmappedPaths": [
         "Jellyfin.Plugin.JellyfinEnhanced/Controllers/LeavingSoonController.cs",
         "Jellyfin.Plugin.JellyfinEnhanced/Controllers/ReclaimerrController.cs"
-      ]
+      ],
+      "notes": "Services applied at the moved paths (Features/MediaTags/Services); the copies route is GetReclaimerrItemCopies in JeMediaTagsController.Reclaimerr.cs and IsOneCopy is in JeMediaTagsController.LeavingSoon.cs; CopyIds and AllCopies on Models/ReclaimerrRequests.cs. The route's snapshot lines are in this sync's contract commit. Extra test: features-maintainerr-menu.test.mjs covers the copy choice."
     },
     {
       "sha": "f5d17040455643824a1cc503e272a021f8b0ae4c",
@@ -6552,8 +6553,10 @@
       "paths": [
         "tests/docs/production-inventory.json"
       ],
-      "status": "pending",
-      "rewriteCommits": []
+      "status": "ported",
+      "rewriteCommits": [],
+      "with": "253bdf78dae18220243d3930c34bc98077077612",
+      "notes": "Upstream's bot regenerating its production inventory for 253bdf78 (routes 239 to 240). This tree's tests/docs/production-inventory.json is generated (je12 regen) in that entry's commit, with the same GET JellyfinEnhanced/reclaimerr/item/{itemId}/copies route at its file here (Features/MediaTags/JeMediaTagsController.Reclaimerr.cs, action GetReclaimerrItemCopies) and this tree's count (230 to 231)."
     },
     {
       "sha": "8b257e753f4e5ae8bd45f5d2ccb610d2bf8d6694",
