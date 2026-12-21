@@ -4796,8 +4796,10 @@
         "tests/docs/coverage-matrix.md",
         "tests/frontend/requests/seerr-anime-defaults.test.mjs"
       ],
-      "status": "pending",
-      "rewriteCommits": []
+      "status": "deferred",
+      "rewriteCommits": [],
+      "reason": "Upstream's Sonarr anime defaults build on a66d70c5 (Approve with options, tags, Request As), which is deferred for a contract review. Half of this commit changes code that exists only in that port: the tag defaults (activeTags and activeAnimeTags read from each server's details), the preset tags and the Requests page's Approve with options dialog, which its test file seerr-anime-defaults.test.mjs also covers. The other half (the anime quality profile, root folder and notice when TMDB lists the anime keyword) edits populateAdvancedOptions, which branch sync/contract-a66d70c5 rewrites, so porting it here alone would force that branch to be redone.",
+      "needs": "The maintainer's review of branch sync/contract-a66d70c5 (entry a66d70c5). Once it lands, port this commit on top of it with upstream's seerr-anime-defaults.test.mjs, and add the en.json key jellyseerr_anime_series_notice that the other locales already carry (95ba301f)."
     },
     {
       "sha": "fe683d8702aa7fbd0e0f94d1f56385ac236d153b",
