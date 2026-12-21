@@ -8625,11 +8625,12 @@
       "paths": [
         "Jellyfin.Plugin.JellyfinEnhanced/js/enhanced/admintags/admin-tags.css"
       ],
-      "status": "pending",
+      "status": "ported",
       "rewriteCommits": [],
       "unmappedPaths": [
         "Jellyfin.Plugin.JellyfinEnhanced/js/enhanced/admintags/admin-tags.css"
-      ]
+      ],
+      "notes": "Applied as is to Jellyfin.Plugin.JellyfinEnhanced/js/enhanced/admintags/admin-tags.css (hand-written in this tree, same path as upstream): the @supports block that derives --je-ta-accent-text, --je-ta-selected-bg, --je-ta-accent (light) and --je-ta-on-light from --primary-accent-color at fixed lightness, and the link, checked tile, icon picker and light editor rules that now draw from those tokens. Upstream added no test: features-admin-tags-page-colours-status.test.mjs gains one that checks the derived tokens, their place after the fixed ones and the rules that use them; recorded failing before the change. The existing contrast test still checks the fallback blues."
     },
     {
       "sha": "9481d91825ed2a138d548af66c6c6c714afc7276",
