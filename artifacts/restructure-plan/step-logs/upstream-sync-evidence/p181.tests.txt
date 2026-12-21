@@ -1,0 +1,12 @@
+# je12 test --only runs of 2026-12-21 (branch sync/auto-20261221-1056) for feat(tags): add Dutch genre icons and TMDB combined TV genres (#1138) (c92d5b77d), from je12's test record; one line per test run.
+# A tree is <commit>[+dirty@<content hash>]: +dirty is the working tree at that commit, before the port was committed.
+2026-12-21 13:55:27  FAIL  tests/frontend/features/media-tags/features-genre-styles.test.mjs :: every genre chip carries its canonical genre, aliases and translations included  on 98b3d89a0+dirty@1431d669  (AssertionError: Animatie)
+2026-12-21 13:55:27  FAIL  tests/frontend/features/media-tags/features-genre-styles.test.mjs :: the stylesheet colours each genre by its label, over the group colour and the built-in one  on 98b3d89a0+dirty@1431d669  (AssertionError: Animatie background)
+2026-12-21 13:55:47  FAIL  JE.Tests.Features.MediaTags.GenreStyleTests.The_fixture_genres_resolve_to_their_label_glyph_and_drawn_colours  on 98b3d89a0+dirty@1431d669  (Assert.Equal() Failure: Strings differ)
+2026-12-21 13:55:47  FAIL  JE.Tests.Features.MediaTags.GenreStyleTests.Every_name_of_the_table_in_every_language_resolves_to_the_label_of_its_glyph  on 98b3d89a0+dirty@1431d669  (Assert.Equal() Failure: Values differ)
+2026-12-21 13:55:47  FAIL  JE.Tests.Features.MediaTags.GenreStyleTests.Native_posters_draw_each_genre_in_its_own_colours_and_redraw_when_one_changes  on 98b3d89a0+dirty@1431d669  (Animatie: no #ff1e88e5 circle)
+2026-12-21 13:56:17  PASS  JE.Tests.Features.MediaTags.GenreStyleTests.Every_name_of_the_table_in_every_language_resolves_to_the_label_of_its_glyph  on 98b3d89a0+dirty@5f9f50bc
+2026-12-21 13:56:17  PASS  JE.Tests.Features.MediaTags.GenreStyleTests.The_fixture_genres_resolve_to_their_label_glyph_and_drawn_colours  on 98b3d89a0+dirty@5f9f50bc
+2026-12-21 13:56:17  PASS  JE.Tests.Features.MediaTags.GenreStyleTests.Native_posters_draw_each_genre_in_its_own_colours_and_redraw_when_one_changes  on 98b3d89a0+dirty@5f9f50bc
+2026-12-21 13:56:22  PASS  tests/frontend/features/media-tags/features-genre-styles.test.mjs :: every genre chip carries its canonical genre, aliases and translations included  on 98b3d89a0+dirty@5f9f50bc
+2026-12-21 13:56:22  PASS  tests/frontend/features/media-tags/features-genre-styles.test.mjs :: the stylesheet colours each genre by its label, over the group colour and the built-in one  on 98b3d89a0+dirty@5f9f50bc

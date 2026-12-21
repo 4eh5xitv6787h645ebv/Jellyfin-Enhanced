@@ -1,0 +1,8 @@
+# je12 test --only runs of 2026-12-21 (branch sync/auto-20261221-1056) for feat(details): show bitrate on movie and episode pages (#1108) (955b7c558), from je12's test record; one line per test run.
+# A tree is <commit>[+dirty@<content hash>]: +dirty is the working tree at that commit, before the port was committed.
+2026-12-21 13:21:29  FAIL  tests/frontend/features/details-providers/features-media-info.test.mjs :: bitrate chip shows the selected version's video bitrate and cycles to total on click  on ee062128f+dirty@5d06cf5e  (TypeError: h.api.displayItemBitrate is not a function)
+2026-12-21 13:21:29  FAIL  tests/frontend/features/details-providers/features-media-info.test.mjs :: bitrate chip stays hidden when Jellyfin knows no bitrate  on ee062128f+dirty@5d06cf5e  (TypeError: h.api.displayItemBitrate is not a function)
+2026-12-21 13:21:47  FAIL  tests/frontend/bootstrap/bootstrap-media-tags-hub.test.mjs :: audio detail languages stay in UI Settings after file sizes, outside Media Tags and its search provider  on ee062128f+dirty@5d06cf5e  (AssertionError: Expected values to be strictly equal:)
+2026-12-21 13:36:49  PASS  tests/frontend/features/details-providers/features-media-info.test.mjs :: bitrate chip shows the selected version's video bitrate and cycles to total on click  on 44e65def1+dirty@a8626cb7
+2026-12-21 13:36:49  PASS  tests/frontend/features/details-providers/features-media-info.test.mjs :: bitrate chip stays hidden when Jellyfin knows no bitrate  on 44e65def1+dirty@a8626cb7
+2026-12-21 13:37:07  PASS  tests/frontend/bootstrap/bootstrap-media-tags-hub.test.mjs :: audio detail languages stay in UI Settings after file sizes, outside Media Tags and its search provider  on 44e65def1+dirty@a8626cb7

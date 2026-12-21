@@ -1,0 +1,8 @@
+# je12 test --only runs of 2026-12-21 (branch sync/auto-20261221-1056) for fix(shortcuts): make disabling Jump to % stop the number keys (e6c9c51f2), from je12's test record; one line per test run.
+# A tree is <commit>[+dirty@<content hash>]: +dirty is the working tree at that commit, before the port was committed.
+2026-12-21 12:46:51  FAIL  tests/frontend/features/player/features-playback.test.mjs :: the percentage shortcut only shows its message and the last-position tracker is consumed once  on 6c281177d+dirty@a6fd3b3a  (AssertionError: jellyfin-web does the seek)
+2026-12-21 12:46:51  FAIL  tests/frontend/features/player/features-playback.test.mjs :: disabling Jump to % keeps number keys from jellyfin-web; enabled, they pass through  on 6c281177d+dirty@a6fd3b3a  (AssertionError: Expected values to be strictly deep-equal:)
+2026-12-21 12:47:00  FAIL  tests/frontend/features/player/features-osd-playback.test.mjs :: without a <video>, the percentage shortcut leaves the seek to jellyfin-web; frame step is not available  on 6c281177d+dirty@a6fd3b3a  (AssertionError: Expected values to be strictly equal:)
+2026-12-21 12:47:42  PASS  tests/frontend/features/player/features-playback.test.mjs :: the percentage shortcut only shows its message and the last-position tracker is consumed once  on 6c281177d+dirty@c620f6d5
+2026-12-21 12:47:42  PASS  tests/frontend/features/player/features-playback.test.mjs :: disabling Jump to % keeps number keys from jellyfin-web; enabled, they pass through  on 6c281177d+dirty@c620f6d5
+2026-12-21 12:47:52  PASS  tests/frontend/features/player/features-osd-playback.test.mjs :: without a <video>, the percentage shortcut leaves the seek to jellyfin-web; frame step is not available  on 6c281177d+dirty@c620f6d5

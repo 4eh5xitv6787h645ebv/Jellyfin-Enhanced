@@ -1,0 +1,6 @@
+# je12 test --only runs of 2026-12-21 (branch sync/auto-20261221-1056) for fix(calendar): support Shoko Server 6 calendar API (#1135) (09d4062b3), from je12's test record; one line per test run.
+# A tree is <commit>[+dirty@<content hash>]: +dirty is the working tree at that commit, before the port was committed.
+2026-12-21 13:48:50  FAIL  JE.Tests.Features.Calendar.IntegrationCalendarTests.Shoko6CalendarDaysAreMappedFromTheAiringScheduleRoute  on 6784a0631+dirty@9f4a88ed  (Assert.Contains() Failure: Sub-string not found)
+2026-12-21 13:48:50  FAIL  JE.Tests.Features.Calendar.IntegrationCalendarTests.ThreeSourcesMergeAndMalformedDatesAreSkipped  on 6784a0631+dirty@9f4a88ed  (Assert.Equal() Failure: Values differ)
+2026-12-21 13:49:47  PASS  JE.Tests.Features.Calendar.IntegrationCalendarTests.Shoko6CalendarDaysAreMappedFromTheAiringScheduleRoute  on 6784a0631+dirty@e0cfa6ab
+2026-12-21 13:49:47  PASS  JE.Tests.Features.Calendar.IntegrationCalendarTests.ThreeSourcesMergeAndMalformedDatesAreSkipped  on 6784a0631+dirty@e0cfa6ab

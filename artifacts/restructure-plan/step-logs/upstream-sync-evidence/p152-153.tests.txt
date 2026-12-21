@@ -1,0 +1,5 @@
+# je12 test --only runs of 2026-12-21 (branch sync/auto-20261221-1056) for fix(leavingsoon): read the leaving facts once at start (87a773981), from je12's test record; one line per test run.
+# A tree is <commit>[+dirty@<content hash>]: +dirty is the working tree at that commit, before the port was committed.
+2026-12-21 11:52:04  FAIL  JE.Tests.Features.MediaTags.IntegrationMaintainerrActionsTests.The_leaving_facts_are_read_once_after_start_and_not_again_while_they_are_current  on e53482b7a+dirty@948f3746  (Assert.Single() Failure: The collection was empty)
+2026-12-21 11:52:34  PASS  JE.Tests.Features.MediaTags.IntegrationMaintainerrActionsTests.The_leaving_facts_are_read_once_after_start_and_not_again_while_they_are_current  on e53482b7a+dirty@36bb4353
+2026-12-21 11:52:42  FAIL  JE.Tests.Architecture.ServiceRegistrationSnapshotTests.RegistrationsPerTypeOrderAndMvcFiltersMatchTheSnapshot  on e53482b7a+dirty@36bb4353  (service-registrations.snapshot.json differs from the checked-in snapshot. Snapshots are never regenerated to pass a refactor step.)

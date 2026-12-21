@@ -1,0 +1,4 @@
+# je12 test --only runs of 2026-12-21 (branch sync/auto-20261221-1056) for fix(header): ignore wrapped rows when fitting header actions (504b5065e), from je12's test record; one line per test run.
+# A tree is <commit>[+dirty@<content hash>]: +dirty is the working tree at that commit, before the port was committed.
+2026-12-21 12:15:53  FAIL  tests/frontend/bootstrap/bootstrap-header.test.mjs :: a full-width item wrapped under the toolbar row takes no room from header actions  on 608f20f0f+dirty@2801c6c5  (AssertionError: Expected values to be strictly equal:)
+2026-12-21 12:16:01  PASS  tests/frontend/bootstrap/bootstrap-header.test.mjs :: a full-width item wrapped under the toolbar row takes no room from header actions  on 608f20f0f+dirty@03afda5b

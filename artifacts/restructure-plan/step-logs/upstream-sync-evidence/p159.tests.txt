@@ -1,0 +1,6 @@
+# je12 test --only runs of 2026-12-21 (branch sync/auto-20261221-1056) for feat(shortcuts): add an unassigned Audio Menu player shortcut (a25101a5f), from je12's test record; one line per test run.
+# A tree is <commit>[+dirty@<content hash>]: +dirty is the working tree at that commit, before the port was committed.
+2026-12-21 12:18:01  FAIL  tests/frontend/features/player/features-playback.test.mjs :: the Audio Menu shortcut does nothing until assigned, then opens the audio menu once  on 504b5065e+dirty@34c63293  (AssertionError: Expected values to be strictly equal:)
+2026-12-21 12:18:20  FAIL  JE.Tests.CoreShortcutBackfillTests.A_shortcut_that_ships_without_a_key_is_kept_as_stored_and_nothing_is_saved  on 504b5065e+dirty@34c63293  (Assert.Equal() Failure: Values differ)
+2026-12-21 12:19:04  PASS  tests/frontend/features/player/features-playback.test.mjs :: the Audio Menu shortcut does nothing until assigned, then opens the audio menu once  on 504b5065e+dirty@095148a7
+2026-12-21 12:19:23  PASS  JE.Tests.CoreShortcutBackfillTests.A_shortcut_that_ships_without_a_key_is_kept_as_stored_and_nothing_is_saved  on 504b5065e+dirty@095148a7

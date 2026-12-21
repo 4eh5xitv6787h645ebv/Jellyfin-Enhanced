@@ -1,0 +1,6 @@
+# je12 test --only runs of 2026-12-21 (branch sync/auto-20261221-1056) for feat(mdblist): apply rating scales to poster tags (e270be024), from je12's test record; one line per test run.
+# A tree is <commit>[+dirty@<content hash>]: +dirty is the working tree at that commit, before the port was committed.
+2026-12-21 12:57:30  FAIL  JE.Tests.Features.MediaTags.ScoreNumbersTests.MdblistScalesReachPosterChipsAndDigestsOnlyWhenSwitchedOn  on 838b68c70+dirty@4ce4e58d  (Assert.Equal() Failure: Collections differ)
+2026-12-21 12:57:34  FAIL  tests/frontend/features/media-tags/features-rating-sources.test.mjs :: MDBList scales reach poster chips only when switched on for posters  on 838b68c70+dirty@4ce4e58d  (AssertionError: Expected values to be strictly deep-equal:)
+2026-12-21 12:58:38  PASS  JE.Tests.Features.MediaTags.ScoreNumbersTests.MdblistScalesReachPosterChipsAndDigestsOnlyWhenSwitchedOn  on 838b68c70+dirty@cf05f1e6
+2026-12-21 13:00:01  PASS  tests/frontend/features/media-tags/features-rating-sources.test.mjs :: MDBList scales reach poster chips only when switched on for posters  on 838b68c70+dirty@e74e676e

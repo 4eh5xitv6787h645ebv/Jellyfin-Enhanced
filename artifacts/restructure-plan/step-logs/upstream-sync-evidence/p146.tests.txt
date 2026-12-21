@@ -1,0 +1,12 @@
+# je12 test --only runs of 2026-12-21 (branch sync/auto-20261221-1056) for fix(leavingsoon): skip Maintainerr collections that delete nothing (0dbe9d431), from je12's test record; one line per test run.
+# A tree is <commit>[+dirty@<content hash>]: +dirty is the working tree at that commit, before the port was committed.
+2026-12-21 11:38:36  FAIL  JE.Tests.Features.MediaTags.LeavingSoonTests.Only_collections_whose_action_deletes_are_leaving(action: 7, leaving: False)  on 117db5e38+dirty@1418431d  (Assert.Equal() Failure: Values differ)
+2026-12-21 11:38:36  FAIL  JE.Tests.Features.MediaTags.LeavingSoonTests.Only_collections_whose_action_deletes_are_leaving(action: 6, leaving: False)  on 117db5e38+dirty@1418431d  (Assert.Equal() Failure: Values differ)
+2026-12-21 11:38:36  FAIL  JE.Tests.Features.MediaTags.LeavingSoonTests.Only_collections_whose_action_deletes_are_leaving(action: 3, leaving: False)  on 117db5e38+dirty@1418431d  (Assert.Equal() Failure: Values differ)
+2026-12-21 11:38:36  FAIL  JE.Tests.Features.MediaTags.LeavingSoonTests.Only_collections_whose_action_deletes_are_leaving(action: 4, leaving: False)  on 117db5e38+dirty@1418431d  (Assert.Equal() Failure: Values differ)
+2026-12-21 11:38:47  FAIL  JE.Tests.Features.MediaTags.IntegrationMaintainerrActionsTests.A_collection_that_only_unmonitors_is_neither_read_nor_marked_into  on 117db5e38+dirty@1418431d  (Assert.Single() Failure: The collection contained 2 items)
+2026-12-21 11:39:43  PASS  JE.Tests.Features.MediaTags.LeavingSoonTests.Only_collections_whose_action_deletes_are_leaving(action: 3, leaving: False)  on 117db5e38+dirty@f1e4d195
+2026-12-21 11:39:43  PASS  JE.Tests.Features.MediaTags.LeavingSoonTests.Only_collections_whose_action_deletes_are_leaving(action: 6, leaving: False)  on 117db5e38+dirty@f1e4d195
+2026-12-21 11:39:43  PASS  JE.Tests.Features.MediaTags.LeavingSoonTests.Only_collections_whose_action_deletes_are_leaving(action: 4, leaving: False)  on 117db5e38+dirty@f1e4d195
+2026-12-21 11:39:43  PASS  JE.Tests.Features.MediaTags.LeavingSoonTests.Only_collections_whose_action_deletes_are_leaving(action: 7, leaving: False)  on 117db5e38+dirty@f1e4d195
+2026-12-21 11:39:55  PASS  JE.Tests.Features.MediaTags.IntegrationMaintainerrActionsTests.A_collection_that_only_unmonitors_is_neither_read_nor_marked_into  on 117db5e38+dirty@f1e4d195

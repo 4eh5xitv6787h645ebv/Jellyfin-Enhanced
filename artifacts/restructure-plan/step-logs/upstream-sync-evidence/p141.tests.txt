@@ -1,0 +1,6 @@
+# je12 test --only runs of 2026-12-21 (branch sync/auto-20261221-1056) for feat(admin): accept TheIntroDB as a segment provider for Auto-Skip (#1121) (84fe26b31), from je12's test record; one line per test run.
+# A tree is <commit>[+dirty@<content hash>]: +dirty is the working tree at that commit, before the port was committed.
+2026-12-21 11:12:42  FAIL  tests/frontend/admin/config/admin-config-segment-providers.test.mjs :: TheIntroDB alone unlocks the Auto-Skip toggles  on 58bc64f0f+dirty@2d914aea  (AssertionError: autoSkipIntro is unlocked)
+2026-12-21 11:12:42  FAIL  tests/frontend/admin/config/admin-config-segment-providers.test.mjs :: with neither segment provider the Auto-Skip toggles stay locked, and the hint names both plugins  on 58bc64f0f+dirty@2d914aea  (AssertionError: The input did not match the regular expression /Install Intro Skipper or TheIntroDB plugin to enable/. Input:)
+2026-12-21 11:13:10  PASS  tests/frontend/admin/config/admin-config-segment-providers.test.mjs :: TheIntroDB alone unlocks the Auto-Skip toggles  on 58bc64f0f+dirty@cfec4ab3
+2026-12-21 11:13:10  PASS  tests/frontend/admin/config/admin-config-segment-providers.test.mjs :: with neither segment provider the Auto-Skip toggles stay locked, and the hint names both plugins  on 58bc64f0f+dirty@cfec4ab3

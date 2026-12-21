@@ -1,0 +1,18 @@
+# je12 test --only runs of 2026-12-21 (branch sync/auto-20261221-1056) for fix(posters): keep a wide flush top-centre tag on the edge beside badges (6784a0631), from je12's test record; one line per test run.
+# A tree is <commit>[+dirty@<content hash>]: +dirty is the working tree at that commit, before the port was committed.
+2026-12-21 13:44:44  FAIL  JE.Tests.Features.MediaTags.PosterEdgeSpacingTests.Flush_top_center_keeps_a_wide_chip_on_the_edge_whatever_the_indicator(indicator: True)  on 147259065+dirty@7569b4d4  (Assert.Equal() Failure: Values differ)
+2026-12-21 13:44:56  FAIL  JE.Tests.Features.MediaTags.PosterTokenTests.TextLogoMetricsRetireAlreadyFittedPixelTokens  on 147259065+dirty@7569b4d4  (Assert.Equal() Failure: Strings differ)
+2026-12-21 13:44:56  FAIL  JE.Tests.Features.MediaTags.PosterTokenTests.AudioResolverTenToElevenRetiresTokensAtTheSamePixelIdentity  on 147259065+dirty@7569b4d4  (Assert.Equal() Failure: Strings differ)
+2026-12-21 13:44:56  FAIL  JE.Tests.Features.MediaTags.PosterTokenTests.TierTwoPixelsRejectTierOneAndRoundOneTokens(historicalVersion: "4.1")  on 147259065+dirty@7569b4d4  (Assert.Equal() Failure: Strings differ)
+2026-12-21 13:44:56  FAIL  JE.Tests.Features.MediaTags.PosterTokenTests.TierTwoPixelsRejectTierOneAndRoundOneTokens(historicalVersion: "5.1")  on 147259065+dirty@7569b4d4  (Assert.Equal() Failure: Strings differ)
+2026-12-21 13:44:56  FAIL  JE.Tests.Features.MediaTags.PosterTokenTests.FlatGenreChipsAndDefaultColoursRetireRoundChipTokens  on 147259065+dirty@7569b4d4  (Assert.Equal() Failure: Strings differ)
+2026-12-21 13:44:56  FAIL  JE.Tests.Features.MediaTags.PosterTokenTests.CompactCornersRetireFullLabelPixelTokens  on 147259065+dirty@7569b4d4  (Assert.Equal() Failure: Strings differ)
+2026-12-21 13:44:56  FAIL  JE.Tests.Features.MediaTags.PosterTokenTests.SharedLanguageChipPixelsRetireOutlinedChipTokens  on 147259065+dirty@7569b4d4  (Assert.Equal() Failure: Strings differ)
+2026-12-21 13:45:27  PASS  JE.Tests.Features.MediaTags.PosterEdgeSpacingTests.Flush_top_center_keeps_a_wide_chip_on_the_edge_whatever_the_indicator(indicator: True)  on 147259065+dirty@cc22b7db
+2026-12-21 13:45:39  PASS  JE.Tests.Features.MediaTags.PosterTokenTests.TierTwoPixelsRejectTierOneAndRoundOneTokens(historicalVersion: "5.1")  on 147259065+dirty@cc22b7db
+2026-12-21 13:45:39  PASS  JE.Tests.Features.MediaTags.PosterTokenTests.TextLogoMetricsRetireAlreadyFittedPixelTokens  on 147259065+dirty@cc22b7db
+2026-12-21 13:45:39  PASS  JE.Tests.Features.MediaTags.PosterTokenTests.FlatGenreChipsAndDefaultColoursRetireRoundChipTokens  on 147259065+dirty@cc22b7db
+2026-12-21 13:45:39  PASS  JE.Tests.Features.MediaTags.PosterTokenTests.CompactCornersRetireFullLabelPixelTokens  on 147259065+dirty@cc22b7db
+2026-12-21 13:45:39  PASS  JE.Tests.Features.MediaTags.PosterTokenTests.SharedLanguageChipPixelsRetireOutlinedChipTokens  on 147259065+dirty@cc22b7db
+2026-12-21 13:45:39  PASS  JE.Tests.Features.MediaTags.PosterTokenTests.AudioResolverTenToElevenRetiresTokensAtTheSamePixelIdentity  on 147259065+dirty@cc22b7db
+2026-12-21 13:45:39  PASS  JE.Tests.Features.MediaTags.PosterTokenTests.TierTwoPixelsRejectTierOneAndRoundOneTokens(historicalVersion: "4.1")  on 147259065+dirty@cc22b7db
