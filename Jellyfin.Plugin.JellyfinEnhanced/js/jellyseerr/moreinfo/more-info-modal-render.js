@@ -96,13 +96,15 @@
   }
 
   // client/src/features/seerr/details/domain/links.ts
-  function safeHttpUrl(value) {
-    if (typeof value !== "string" || value.length === 0) return null;
+  function isExternalTrailerUrl(value) {
+    if (typeof value !== "string" || !/^https?:\/\/[^/?#]+/i.test(value) || /[\s\x00-\x1f\x7f\\<>"`]|%(?![\da-f]{2})/i.test(value)) return false;
+    const authority = value.split(/[/?#]/)[2] ?? "";
+    if (/[@%]|:$/.test(authority)) return false;
     try {
-      const { protocol } = new URL(value);
-      return protocol === "http:" || protocol === "https:" ? value : null;
+      const { hostname } = new URL(value);
+      return hostname.length <= 253 && !/\.(?:localhost|local|internal|lan|\d+)$/.test(hostname) && hostname.includes(".") && hostname.split(".").every((label2) => /^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/i.test(label2));
     } catch {
-      return null;
+      return false;
     }
   }
   function urlSafePath(path) {
@@ -308,8 +310,8 @@
   function buildTrailerCard(trailer, href) {
     const name = escapeHtml(str(trailer.name));
     const youtube = trailer.site === "YouTube";
-    const key = filled(trailer.key);
-    const thumbnail = youtube && key ? `https://img.youtube.com/vi/${encodeURIComponent(key)}/mqdefault.jpg` : "";
+    const key = str(trailer.key);
+    const thumbnail = youtube && key && /^[A-Za-z0-9_-]{11}$/.test(key) ? `https://img.youtube.com/vi/${key}/mqdefault.jpg` : "";
     const icon = youtube ? `<img src="${escapeHtml(JE.cdn?.selfhst("png/youtube.png"))}" alt="YouTube" class="trailer-youtube-icon" />` : "";
     return `
                         <a is="emby-linkbutton" ${externalLinkAttrs(href, escapeHtml, JE.core?.ui?.isTvLayout?.() === true)} title="${name}" class="trailer-item">
@@ -330,10 +332,7 @@
                     `;
   }
   function buildTrailersSection(rawDetails) {
-    const cards = records(record(rawDetails)?.relatedVideos).filter((video) => video.type === "Trailer" || video.type === "Teaser").slice(0, 6).flatMap((video) => {
-      const href = safeHttpUrl(video.url);
-      return href ? [buildTrailerCard(video, href)] : [];
-    });
+    const cards = records(record(rawDetails)?.relatedVideos).filter((video) => video.type === "Trailer" || video.type === "Teaser").slice(0, 6).map((video) => isExternalTrailerUrl(video.url) ? buildTrailerCard(video, video.url) : `<span class="je-clip-unavailable">${escapeHtml(str(video.name) ?? "")} — ${label("tv_clip_unavailable")}</span>`);
     if (!cards.length) return "";
     return `
         <div class="trailers-section">

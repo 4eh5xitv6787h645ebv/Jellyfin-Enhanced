@@ -1,7 +1,7 @@
 import { bridge, escaper, moreInfoRegistry, seerrDetailsContext, sibling, translator, type MediaType, type TmdbId } from '../../host-details';
 import { longDate } from '../domain/dates';
 import { filled, idText, isRecord, record, records, str, type JsonRecord } from '../domain/json';
-import { externalLinkAttrs, safeHttpUrl, tmdbImage } from '../domain/links';
+import { externalLinkAttrs, isExternalTrailerUrl, tmdbImage } from '../domain/links';
 import { crewSummary, headerYear, runtimeText, streamingProviders, titleOf } from '../domain/media';
 
 const JE = bridge();
@@ -170,8 +170,8 @@ function buildCrewSection(rawDetails: unknown, mediaType: MediaType): string {
 function buildTrailerCard(trailer: JsonRecord, href: string): string {
     const name = escapeHtml(str(trailer.name));
     const youtube = trailer.site === 'YouTube';
-    const key = filled(trailer.key);
-    const thumbnail = youtube && key ? `https://img.youtube.com/vi/${encodeURIComponent(key)}/mqdefault.jpg` : '';
+    const key = str(trailer.key);
+    const thumbnail = youtube && key && /^[A-Za-z0-9_-]{11}$/.test(key) ? `https://img.youtube.com/vi/${key}/mqdefault.jpg` : '';
     const icon = youtube ? `<img src="${escapeHtml(JE.cdn?.selfhst('png/youtube.png'))}" alt="YouTube" class="trailer-youtube-icon" />` : '';
     return `
                         <a is="emby-linkbutton" ${externalLinkAttrs(href, escapeHtml, JE.core?.ui?.isTvLayout?.() === true)} title="${name}" class="trailer-item">
@@ -196,10 +196,9 @@ function buildTrailersSection(rawDetails: unknown): string {
     const cards = records(record(rawDetails)?.relatedVideos)
         .filter(video => video.type === 'Trailer' || video.type === 'Teaser')
         .slice(0, 6)
-        .flatMap(video => {
-            const href = safeHttpUrl(video.url);
-            return href ? [buildTrailerCard(video, href)] : [];
-        });
+        .map(video => isExternalTrailerUrl(video.url)
+            ? buildTrailerCard(video, video.url)
+            : `<span class="je-clip-unavailable">${escapeHtml(str(video.name) ?? '')} — ${label('tv_clip_unavailable')}</span>`);
     if (!cards.length) return '';
     return `
         <div class="trailers-section">

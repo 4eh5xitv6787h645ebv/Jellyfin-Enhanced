@@ -8057,7 +8057,7 @@
       "sha": "412f7c725a6d2b5f803d1e37200e976260636621",
       "date": "2026-12-19T11:07:28+07:00",
       "subject": "Feature/tv trailers qr links (#1171)",
-      "class": "unclassified",
+      "class": "feature",
       "features": [
         "platform",
         "seerr",
@@ -8089,12 +8089,15 @@
         "tests/frontend/pages/pages-tv-qr.test.mjs",
         "tests/frontend/pages/pages-tv-trailer.test.mjs"
       ],
-      "status": "pending",
+      "status": "deferred",
       "rewriteCommits": [],
       "unmappedPaths": [
         "Jellyfin.Plugin.JellyfinEnhanced/js/component-groups.json",
         "Jellyfin.Plugin.JellyfinEnhanced/js/component-scripts.json"
-      ]
+      ],
+      "reason": "Part of it waits: the TV trailer player loads YouTube's iframe API (https://www.youtube.com/iframe_api) as a runtime <script>. CONTRIBUTING's R6 forbids remote scripts at runtime, and the performance-rules guard's baseline may not grow (the guard does not see upstream's code shape, a script variable declared first and created later, but the rule applies all the same). The rest of the commit, the TV phone links with their QR encoder and the stricter desktop trailer and IMDb links, landed in this run; notes list what landed and what did not.",
+      "needs": "A maintainer decision on the TV trailer player's remote script: an R6 exception for YouTube's iframe API (upstream reuses the script tag when Jellyfin web has already loaded it for its own trailers), or a player that does without it. Then port the rest: openClip in more-info-modal-init.js (the local YouTube player with Previous/Next, the per-user Auto next preference, the ENDED inference monitor, error and busy states, and Back handling through the shared child-dialog slot in details/moreinfo/phone-qr.ts), the TV trailer buttons (button.trailer-item[data-video] for an 11-character YouTube key whose URL is absent or canonical, otherwise the unavailable label), the player's CSS and its ten other tv_clip_* strings, tests/frontend/pages/pages-tv-trailer.test.mjs, upstream's \"TV candidates are ordered, canonical, limited to six and need no library ID\" test, tests/browser/tv-trailer-controls.spec.cjs, and the docs sentence on TV trailers. Its setInterval readiness poll calls mount(), which queries the DOM (R5): use a setTimeout chain there.",
+      "notes": "Landed in this run (the commit with this entry's Upstream trailer): on the TV layout the rating badges and the facts row's IMDb, TMDB, TheTVDB, Rotten Tomatoes, Trakt, Letterboxd and SIMKL links are buttons that show the page as a QR code, with upstream's route list, canonical-URL and label checks, dialog, Back/Enter handling and focus return; other external links (Seerr) are text. Differences: (1) Upstream vendors the encoder as a new output, js/jellyseerr/moreinfo/more-info-qr.js, with component-scripts.json and component-groups.json entries. Here it is a typed port, details/moreinfo/qr-code.ts, bundled into more-info-modal-init.js, which sets the same JE.internals.moreInfoModal.qrcode slot: no new output and no load-order change. tests/frontend/pages/pages-tv-qr-encoder.test.mjs (new) compares it with 30 matrices recorded from upstream's file (tests/frontend/fixtures/qr-upstream-matrices.json). (2) The dialog and its single child-dialog slot live in details/moreinfo/phone-qr.ts. focusFirstAction yields to an open QR code through the DOM, because the actions bundle has its own copy of focus.ts. (3) If a popstate arrives while a QR code is open, the code closes and the modal pushes its own tokened history entry back; upstream pushes a null-state entry, which the rewrite's history handling would not recognise. (4) Upstream's late Rotten Tomatoes upgrade (a span.rt that becomes a button when ratings arrive) is not needed: the rewrite leaves the RT fact out until its page is known, and redraws the facts row when ratings arrive. (5) The TV link helpers return the element and its attributes, so each template has one interpolation site (escape guard X1). Desktop: trailers use upstream's isExternalTrailerUrl (in details/domain/links.ts) instead of a plain http(s) check, and a trailer that fails it is listed as \"This clip is unavailable.\" instead of being dropped; the YouTube thumbnail needs an 11-character key; the IMDb badge links only to an IMDb title page; TheTVDB links use https; the IMDb fact needs a tt ID; the TMDB gradient id keeps digits only. Not landed (see needs): the TV trailer player and everything that belongs to it. On TV a trailer stays an inert tile, as before this commit. Tests: pages-tv-qr.test.mjs is as upstream's, except that the more-info-qr.js load is gone. In features-seerr-spoiler-guard.test.mjs, upstream's TV test is narrowed to the phone links, keeps the inert trailer, and takes the IMDb data-qr check from the deferred candidates test; the three desktop tests are as upstream's. tests/browser/tv-qr.spec.cjs leaves core.ui to ui-kit, because the rewrite's ui-kit keeps a core.ui it finds instead of extending it, and a stubbed isTvLayout would hide injectCss. en.json takes the four tv_phone_* strings and tv_clip_unavailable. The docs sentence describes the QR links only."
     },
     {
       "sha": "63998f19e7f5cc9d1fcc3c8477d647cb3884dc3f",
