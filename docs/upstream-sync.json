@@ -6259,8 +6259,9 @@
       "paths": [
         "tests/frontend/core/core-tag-pipeline.test.mjs"
       ],
-      "status": "pending",
-      "rewriteCommits": []
+      "status": "ported",
+      "rewriteCommits": [],
+      "notes": "Applied as is at the moved path tests/frontend/features/media-tags/core-tag-pipeline.test.mjs (git apply, clean): the free-scan test fixes performance.now() at 0, so the slices the scan sizes from measured card time stay zero-cost on a slow runner. The rewrite's scan (client/src/features/media-tags/pipeline/scan.ts) reads the same global clock; checked that the stub reaches it (a throwing stub fails the test). scripts/test-under-load.py --starve did not reproduce the original failure in 6 runs either way, so there is no failing record; the change only removes the dependence on real time. No difference from upstream."
     },
     {
       "sha": "d069c38269ccfdc751f5f594bc53108e061ac363",
