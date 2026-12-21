@@ -1,5 +1,55 @@
-// A TV remote's ways through a grouped menu (the Filters) beyond a list's plain Up and Down, used by the menu's key
-// handler (menu.ts). Upstream keeps them inside that handler in discovery-menu.js.
+// What the TV layout needs of a grouped menu (the Filters) beyond a list's plain Up and Down: rows of controls side by
+// side, fields its on-screen keyboard opens for only on OK, and what is held in sight kept from Jellyfin's focus scroll.
+// Used by menu.ts (and the fields' builders); upstream keeps this code inside discovery-menu.js.
+
+/**
+ * On a TV Jellyfin scrolls every element that takes focus into place a moment later (a focus listener of its own on
+ * the window, then a timer), by where it stands among the rows: what is held over the list would have the list
+ * scrolled back to its start. While the keys are on what is held in sight, the list takes no scroll to a place (a
+ * row's focus is still Jellyfin's to bring into sight; the menu itself scrolls by scrollTop and scrollBy).
+ */
+export function holdInSight(scroller: HTMLElement, heldInSight: (target: Element | null) => boolean): void {
+    if (typeof scroller.scrollTo !== 'function') return;
+    const scrollTo = scroller.scrollTo.bind(scroller);
+    Object.defineProperty(scroller, 'scrollTo', {
+        configurable: true, writable: true,
+        value: (first?: ScrollToOptions | number, y?: number): void => {
+            if (heldInSight(document.activeElement)) return;
+            if (typeof first === 'number') scrollTo(first, y ?? 0); else scrollTo(first);
+        }
+    });
+}
+
+/** Whether new fields of the menu start closed to typing: on a TV they are typed in once OK is pressed on them (unlock). */
+export const fieldsStartLocked = (): boolean => document.documentElement.classList.contains('layout-tv');
+
+/** Whether a key or a click is on one of the menu's fields still closed to typing (a TV's, until OK). */
+export const isLockedField = (target: EventTarget | null): target is HTMLInputElement =>
+    target instanceof HTMLInputElement && target.readOnly && target.classList.contains('jellyseerr-menu-input');
+
+/**
+ * On a TV a field is made to type in by OK on it (focus alone would bring up the TV's keyboard on the way past
+ * it): read-only until then, and again once focus leaves it (not when the window loses focus, as it may to the
+ * keyboard). It is focused again once editable, which is what brings up the keyboard.
+ */
+export function unlock(field: HTMLInputElement, focus: (field: HTMLInputElement) => void): void {
+    field.blur();
+    field.readOnly = false;
+    const lock = (): void => {
+        if (document.activeElement === field) field.addEventListener('blur', lock, { once: true });
+        else field.readOnly = true;
+    };
+    field.addEventListener('blur', lock, { once: true });
+    focus(field);
+}
+
+/** OK on a field closed to typing opens it and does nothing else: it neither applies nor searches nor saves. Whether the key was taken. */
+export function takeFieldKey(event: KeyboardEvent, active: HTMLElement | null, focus: (field: HTMLInputElement) => void): boolean {
+    if (event.key !== 'Enter' || !isLockedField(active)) return false;
+    event.preventDefault(); event.stopImmediatePropagation();
+    unlock(active, focus);
+    return true;
+}
 
 /** On a TV, the row of controls side by side (From and To, a saved filter's name and Save) an item is in. */
 export const rowOf = (tv: boolean, item: Element | null | undefined): Element | null =>
@@ -13,7 +63,7 @@ export function alongRow(tv: boolean, key: string, towardsEnd: string, active: H
     const row = rowOf(tv, active);
     if (!row || !active || (key !== 'ArrowLeft' && key !== 'ArrowRight')) return undefined;
     const forward = key === towardsEnd;
-    const typing = active instanceof HTMLInputElement;
+    const typing = active instanceof HTMLInputElement && !active.readOnly;
     const atEdge = !typing || (forward ? active.selectionEnd === active.value.length : active.selectionStart === 0);
     if (!atEdge) return undefined;
     const controls = list.filter(item => row.contains(item));

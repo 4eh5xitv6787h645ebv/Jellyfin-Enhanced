@@ -16,7 +16,7 @@
 // Published as JE.discoveryMenu { openMenu, menuRow, groupedMenuRoom }.
 import type { SeerrDiscoveryHost } from '../host-discovery';
 import { choiceRow, groupedMenuRoom, isBackKey, menuRow, showValue, watchOutcome } from './menu-parts';
-import { alongRow, nextStop } from './menu-remote';
+import { alongRow, holdInSight, isLockedField, nextStop, takeFieldKey, unlock } from './menu-remote';
 import type { DiscoveryMenuFacade, MenuChoice, MenuGroup, MenuOptions, MenuRow } from './types';
 
 /** The least height under its anchor a grouped menu is hung there with, where there is more room above (px). */
@@ -286,20 +286,8 @@ export function createDiscoveryMenu(JE: SeerrDiscoveryHost): DiscoveryMenuFacade
             const box = target.getBoundingClientRect();
             return box.top >= view.top - 1 && box.bottom <= view.bottom + 1;
         }
-        // On a TV Jellyfin scrolls every element that takes focus into place a moment later (a focus listener of its own on
-        // the window, then a timer), by where it stands among the rows: what is held over the list would have the list
-        // scrolled back to its start. While the keys are on what is held in sight, the list takes no scroll to a place (a
-        // row's focus is still Jellyfin's to bring into sight; the menu itself scrolls by scrollTop and scrollBy).
-        if (tv && typeof scroller.scrollTo === 'function') {
-            const scrollTo = scroller.scrollTo.bind(scroller);
-            Object.defineProperty(scroller, 'scrollTo', {
-                configurable: true, writable: true,
-                value: (first?: ScrollToOptions | number, y?: number): void => {
-                    if (heldInSight(document.activeElement)) return;
-                    if (typeof first === 'number') scrollTo(first, y ?? 0); else scrollTo(first);
-                }
-            });
-        }
+        // On a TV, what is held in sight is not scrolled back by Jellyfin's focus scroll.
+        if (tv) holdInSight(scroller, heldInSight);
         /** The keys (and a remote's) while the menu is open. */
         function onKey(event: KeyboardEvent): void {
             const list = items(event.key === 'Tab');
@@ -315,6 +303,8 @@ export function createDiscoveryMenu(JE: SeerrDiscoveryHost): DiscoveryMenuFacade
             // In a field, Home and End are the field's own.
             if (focused instanceof HTMLInputElement && (event.key === 'Home' || event.key === 'End')) return;
             const active = focused instanceof HTMLElement ? focused : null;
+            // (OK on a field closed to typing only opens it.)
+            if (takeFieldKey(event, active, focusInPlace)) return;
             const body = active?.closest('.jellyseerr-menu-choices');
             const previous = body?.previousElementSibling;
             const head = previous instanceof HTMLElement ? previous
@@ -344,7 +334,7 @@ export function createDiscoveryMenu(JE: SeerrDiscoveryHost): DiscoveryMenuFacade
                 return;
             }
             const stop = (from: number, step: number): number => nextStop(tv, list, from, step, active);
-            if (event.key === out && body && head && !(active instanceof HTMLInputElement && (active.selectionStart ?? 0) > 0)) {
+            if (event.key === out && body && head && !(active instanceof HTMLInputElement && !active.readOnly && (active.selectionStart ?? 0) > 0)) {
                 event.preventDefault(); event.stopPropagation(); keyed = true; keyWay = -1; focusInPlace(head); cutAgain();
                 return;
             }
@@ -377,6 +367,8 @@ export function createDiscoveryMenu(JE: SeerrDiscoveryHost): DiscoveryMenuFacade
             weighClear();
         };
         content.addEventListener('click', event => {
+            // (A TV's pointer, as its OK.)
+            if (isLockedField(event.target)) { unlock(event.target, focusInPlace); return; }
             const item = event.target instanceof Element ? event.target.closest<HTMLElement>('.actionSheetMenuItem') : null;
             if (!item) return;
             if (item.dataset.toggle !== undefined) {

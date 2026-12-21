@@ -7193,8 +7193,9 @@
         "tests/docs/coverage-matrix.md",
         "tests/frontend/features/features-discovery-filters.test.mjs"
       ],
-      "status": "pending",
-      "rewriteCommits": []
+      "status": "ported",
+      "rewriteCommits": [],
+      "notes": "Re-implemented in client/src/features/seerr/discovery: the fields built by filter-groups.ts (upstream's discovery-filter-panel.js field) and profiles.ts (the saved filter's name) start read-only on the TV layout (menu-remote.ts fieldsStartLocked); upstream's unlock, its OK-only-opens check and the pointer click are menu-remote.ts unlock, takeFieldKey and isLockedField, called from menu.ts's key and click handlers, with upstream's two readOnly conditions in alongRow and the out-of-group check. To keep menu.ts within the 800-line cap its TV scroll hold moved unchanged to menu-remote.ts (holdInSight). Upstream's test changes merged into tests/frontend/pages/pages-discovery-filters.test.mjs (its load of discovery-address.js dropped: bundled here); both failed before and pass after. Coverage-matrix sentence as upstream."
     },
     {
       "sha": "d6076e88179af21931a2f085cf8fea3e5c5f7ab1",

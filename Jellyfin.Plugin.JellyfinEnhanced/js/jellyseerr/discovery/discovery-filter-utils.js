@@ -1314,6 +1314,58 @@ html:not(.layout-tv) .jellyseerr-sort-menu .jellyseerr-menu-clear { flex: 1 1 au
     };
   }
 
+  // client/src/features/seerr/discovery/menu-remote.ts
+  function holdInSight(scroller, heldInSight) {
+    if (typeof scroller.scrollTo !== "function") return;
+    const scrollTo = scroller.scrollTo.bind(scroller);
+    Object.defineProperty(scroller, "scrollTo", {
+      configurable: true,
+      writable: true,
+      value: (first, y) => {
+        if (heldInSight(document.activeElement)) return;
+        if (typeof first === "number") scrollTo(first, y ?? 0);
+        else scrollTo(first);
+      }
+    });
+  }
+  var fieldsStartLocked = () => document.documentElement.classList.contains("layout-tv");
+  var isLockedField = (target) => target instanceof HTMLInputElement && target.readOnly && target.classList.contains("jellyseerr-menu-input");
+  function unlock(field, focus) {
+    field.blur();
+    field.readOnly = false;
+    const lock = () => {
+      if (document.activeElement === field) field.addEventListener("blur", lock, { once: true });
+      else field.readOnly = true;
+    };
+    field.addEventListener("blur", lock, { once: true });
+    focus(field);
+  }
+  function takeFieldKey(event, active, focus) {
+    if (event.key !== "Enter" || !isLockedField(active)) return false;
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    unlock(active, focus);
+    return true;
+  }
+  var rowOf = (tv, item) => tv ? item?.closest(".jellyseerr-menu-range") ?? null : null;
+  function alongRow(tv, key, towardsEnd, active, list) {
+    const row = rowOf(tv, active);
+    if (!row || !active || key !== "ArrowLeft" && key !== "ArrowRight") return void 0;
+    const forward = key === towardsEnd;
+    const typing = active instanceof HTMLInputElement && !active.readOnly;
+    const atEdge = !typing || (forward ? active.selectionEnd === active.value.length : active.selectionStart === 0);
+    if (!atEdge) return void 0;
+    const controls = list.filter((item) => row.contains(item));
+    return controls[controls.indexOf(active) + (forward ? 1 : -1)];
+  }
+  function nextStop(tv, list, from, step, active) {
+    const row = rowOf(tv, active);
+    let to = from + step;
+    while (row && rowOf(tv, list[to]) === row) to += step;
+    const there = rowOf(tv, list[(to + list.length) % list.length]);
+    return there ? list.findIndex((item) => there.contains(item)) : to;
+  }
+
   // client/src/features/seerr/discovery/filter-groups.ts
   var TYPING_MS = 700;
   var SEARCH_MS = 350;
@@ -1431,6 +1483,7 @@ html:not(.layout-tv) .jellyseerr-sort-menu .jellyseerr-menu-clear { flex: 1 1 au
       input.spellcheck = false;
       input.placeholder = placeholder;
       input.setAttribute("aria-label", `${group}: ${placeholder}`);
+      input.readOnly = fieldsStartLocked();
       return input;
     };
     const note = (words) => {
@@ -2074,6 +2127,7 @@ html:not(.layout-tv) .jellyseerr-sort-menu .jellyseerr-menu-clear { flex: 1 1 au
           field.autocomplete = "off";
           field.placeholder = say("discovery_filter_profile_name", "Name these filters");
           field.setAttribute("aria-label", field.placeholder);
+          field.readOnly = fieldsStartLocked();
           const saveButton = document.createElement("button");
           saveButton.type = "button";
           saveButton.className = "jellyseerr-menu-profile-save emby-button raised";
@@ -2706,26 +2760,6 @@ html:not(.layout-tv) .jellyseerr-sort-menu .jellyseerr-menu-clear { flex: 1 1 au
     };
   }
 
-  // client/src/features/seerr/discovery/menu-remote.ts
-  var rowOf = (tv, item) => tv ? item?.closest(".jellyseerr-menu-range") ?? null : null;
-  function alongRow(tv, key, towardsEnd, active, list) {
-    const row = rowOf(tv, active);
-    if (!row || !active || key !== "ArrowLeft" && key !== "ArrowRight") return void 0;
-    const forward = key === towardsEnd;
-    const typing = active instanceof HTMLInputElement;
-    const atEdge = !typing || (forward ? active.selectionEnd === active.value.length : active.selectionStart === 0);
-    if (!atEdge) return void 0;
-    const controls = list.filter((item) => row.contains(item));
-    return controls[controls.indexOf(active) + (forward ? 1 : -1)];
-  }
-  function nextStop(tv, list, from, step, active) {
-    const row = rowOf(tv, active);
-    let to = from + step;
-    while (row && rowOf(tv, list[to]) === row) to += step;
-    const there = rowOf(tv, list[(to + list.length) % list.length]);
-    return there ? list.findIndex((item) => there.contains(item)) : to;
-  }
-
   // client/src/features/seerr/discovery/menu.ts
   var GROUPED_MIN_ROOM = 260;
   var EDGE = 8;
@@ -2948,18 +2982,7 @@ html:not(.layout-tv) .jellyseerr-sort-menu .jellyseerr-menu-clear { flex: 1 1 au
         const box = target.getBoundingClientRect();
         return box.top >= view.top - 1 && box.bottom <= view.bottom + 1;
       }
-      if (tv && typeof scroller.scrollTo === "function") {
-        const scrollTo = scroller.scrollTo.bind(scroller);
-        Object.defineProperty(scroller, "scrollTo", {
-          configurable: true,
-          writable: true,
-          value: (first, y) => {
-            if (heldInSight(document.activeElement)) return;
-            if (typeof first === "number") scrollTo(first, y ?? 0);
-            else scrollTo(first);
-          }
-        });
-      }
+      if (tv) holdInSight(scroller, heldInSight);
       function onKey(event) {
         const list = items(event.key === "Tab");
         const focused = document.activeElement;
@@ -2974,6 +2997,7 @@ html:not(.layout-tv) .jellyseerr-sort-menu .jellyseerr-menu-clear { flex: 1 1 au
         };
         if (focused instanceof HTMLInputElement && (event.key === "Home" || event.key === "End")) return;
         const active = focused instanceof HTMLElement ? focused : null;
+        if (takeFieldKey(event, active, focusInPlace)) return;
         const body = active?.closest(".jellyseerr-menu-choices");
         const previous = body?.previousElementSibling;
         const head = previous instanceof HTMLElement ? previous : active?.classList.contains("jellyseerr-menu-group") && active.getAttribute("aria-expanded") === "true" ? active : null;
@@ -3001,7 +3025,7 @@ html:not(.layout-tv) .jellyseerr-sort-menu .jellyseerr-menu-clear { flex: 1 1 au
           return;
         }
         const stop = (from, step) => nextStop(tv, list, from, step, active);
-        if (event.key === out && body && head && !(active instanceof HTMLInputElement && (active.selectionStart ?? 0) > 0)) {
+        if (event.key === out && body && head && !(active instanceof HTMLInputElement && !active.readOnly && (active.selectionStart ?? 0) > 0)) {
           event.preventDefault();
           event.stopPropagation();
           keyed = true;
@@ -3040,6 +3064,10 @@ html:not(.layout-tv) .jellyseerr-sort-menu .jellyseerr-menu-clear { flex: 1 1 au
         weighClear();
       };
       content.addEventListener("click", (event) => {
+        if (isLockedField(event.target)) {
+          unlock(event.target, focusInPlace);
+          return;
+        }
         const item = event.target instanceof Element ? event.target.closest(".actionSheetMenuItem") : null;
         if (!item) return;
         if (item.dataset.toggle !== void 0) {
