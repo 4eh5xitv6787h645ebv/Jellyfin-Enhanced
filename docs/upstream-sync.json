@@ -5207,11 +5207,12 @@
         "tests/docs/production-inventory.json",
         "tests/frontend/features/features-seerr-issue-reply.test.mjs"
       ],
-      "status": "pending",
+      "status": "ported",
       "rewriteCommits": [],
       "unmappedPaths": [
         "Jellyfin.Plugin.JellyfinEnhanced/Controllers/JellyfinEnhancedController.cs"
-      ]
+      ],
+      "notes": "Routes in Features/Seerr/JeSeerrController.Issues.cs. canComment uses the Seerr user the proxy already resolved for the read (a callerResolved hook on ProxyJellyseerrRequest), so the issue detail route reads the caller once and its auth contract lines are unchanged; the two new routes are contract additions. Card and reply UI in client/src/features/seerr/details/issues/issue-thread.ts, API in seerr/core/api.ts. Upstream tests applied (frontend at tests/frontend/pages/pages-seerr-issue-reply.test.mjs)."
     },
     {
       "sha": "19c0be3f0dbbe6c3bc048207fd4575cc1f5a8eee",
