@@ -94,6 +94,35 @@ public class ApiDownloadsTests
         Assert.Equal(2, f.Calls.Count(c => c.Path.StartsWith("/api/v1/request?")));
     }
 
+    // Seerr bumps updatedAt when it approves a request: an old request approved a minute ago is still inside the
+    // grace period, so it is not looked up in Sonarr (and a "missing" answer cached) before Seerr has sent it on
+    // (upstream 9b9bff21, #1144). Ids are unique per case: the lookup cache is shared.
+    [Theory]
+    [InlineData(914401, -1, false)]
+    [InlineData(914402, -60, true)]
+    [InlineData(914403, null, true)]
+    public async Task TheOrphanGracePeriodCountsFromApproval(int tvdbId, int? updatedMinutesAgo, bool lookedUp)
+    {
+        using var f = GuardedSeerr(out _);
+        var updatedAt = updatedMinutesAgo is int minutes
+            ? ",\"updatedAt\":\"" + DateTime.UtcNow.AddMinutes(minutes).ToString("o") + "\""
+            : string.Empty;
+        var requests = "{\"pageInfo\":{\"results\":1},\"results\":[{\"id\":1,\"type\":\"tv\",\"status\":2,\"createdAt\":\"2026-01-01T00:00:00Z\"" + updatedAt
+            + ",\"media\":{\"tmdbId\":" + (tvdbId + 1) + ",\"tvdbId\":" + tvdbId + ",\"status\":3},\"requestedBy\":{\"displayName\":\"A\"}}]}";
+        f.Reply = request => request.RequestUri!.AbsolutePath switch
+        {
+            "/api/v1/request" => IntegrationTransport.Response(requests),
+            "/api/v3/series" => IntegrationTransport.Response("[]"),
+            _ => IntegrationTransport.Response("{\"name\":\"Show\",\"firstAirDate\":\"2005-02-06\"}"),
+        };
+        f.SetUser(f.UserId, admin: true);
+
+        var row = Rows(await f.Downloads().GetRequests(), "requests")[0];
+
+        Assert.Equal(lookedUp, f.Calls.Any(c => c.Path.StartsWith("/api/v3/series?tvdbId=", StringComparison.Ordinal)));
+        Assert.Equal(lookedUp, row.GetProperty("isOrphaned").GetBoolean());
+    }
+
     [Fact]
     public async Task RequestRowsHideGuardedDatesWhileComingSoonStillWorks()
     {

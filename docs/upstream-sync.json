@@ -6445,11 +6445,12 @@
       "paths": [
         "Jellyfin.Plugin.JellyfinEnhanced/Controllers/JellyfinEnhancedController.cs"
       ],
-      "status": "pending",
+      "status": "ported",
       "rewriteCommits": [],
       "unmappedPaths": [
         "Jellyfin.Plugin.JellyfinEnhanced/Controllers/JellyfinEnhancedController.cs"
-      ]
+      ],
+      "notes": "In Features/Downloads/JeDownloadsController.Requests.cs. Upstream has no test; ApiDownloadsTests.TheOrphanGracePeriodCountsFromApproval covers it."
     },
     {
       "sha": "04a56b8ff8240b0e59c07b944d1953d5af3e610b",
