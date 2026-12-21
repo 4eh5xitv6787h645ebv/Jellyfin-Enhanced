@@ -1951,6 +1951,9 @@ export const bootstrapSchema = {
         "MdblistRatingsShowPercentSymbol": {
           "type": "boolean"
         },
+        "MdblistRatingsSourceScales": {
+          "type": "string"
+        },
         "MdblistRatingsSources": {
           "type": "string"
         },
@@ -2654,6 +2657,7 @@ export const bootstrapSchema = {
         "MdblistRatingsScale",
         "MdblistRatingsShowOnItemDetails",
         "MdblistRatingsShowPercentSymbol",
+        "MdblistRatingsSourceScales",
         "MdblistRatingsSources",
         "MetadataIconsEnabled",
         "NativePosterTagsEnabled",

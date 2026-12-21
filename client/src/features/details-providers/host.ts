@@ -274,7 +274,7 @@ export interface AwardsBridge {
     initializeAwardsScript?: () => void;
 }
 export interface MdblistBridge {
-    pluginConfig?: Pub<'MdblistRatingsEnabled' | 'MdblistRatingsShowOnItemDetails' | 'MdblistRatingsSources' | 'MdblistRatingsShowPercentSymbol' | 'MdblistRatingsScale'>;
+    pluginConfig?: Pub<'MdblistRatingsEnabled' | 'MdblistRatingsShowOnItemDetails' | 'MdblistRatingsSources' | 'MdblistRatingsShowPercentSymbol' | 'MdblistRatingsScale' | 'MdblistRatingsSourceScales'>;
     escapeHtml?(value: string): string;
     core: { api: PluginApi & { manager: CacheManager } };
     cdn: CdnUrls;

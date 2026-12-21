@@ -87,6 +87,7 @@ export function createSave(m: SaveDeps) {
             config.MdblistCommunityRatingFallbackSource = needControl(document.querySelector('#mdblistCommunityRatingFallbackSource')).value;
             config.MdblistCriticRatingFallbackSource = needControl(document.querySelector('#mdblistCriticRatingFallbackSource')).value;
             config.MdblistRatingsSources = m.displayCards.computeMdblistRatingsSources();
+            config.MdblistRatingsSourceScales = m.displayCards.computeMdblistRatingsSourceScales();
             config.MdblistRatingsShowPercentSymbol = needInput(document.querySelector('#mdblistRatingsShowPercentSymbol')).checked;
             config.MdblistRatingsScale = needControl(document.querySelector('#mdblistRatingsScale')).value;
             // validate scheme on save. Lines that don't parse as

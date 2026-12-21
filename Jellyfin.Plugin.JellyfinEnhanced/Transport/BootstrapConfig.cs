@@ -64,6 +64,7 @@ public sealed class BootstrapPublicConfig
     public required string MdblistRatingsSources { get; init; }
     public required bool MdblistRatingsShowPercentSymbol { get; init; }
     public required string MdblistRatingsScale { get; init; }
+    public required string MdblistRatingsSourceScales { get; init; }
     public required bool ShowReleaseDates { get; init; }
     public required bool ShowUserRatingOnPosters { get; init; }
     public required bool ShowUserRatingDash { get; init; }

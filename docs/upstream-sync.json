@@ -5376,11 +5376,12 @@
         "tests/docs/production-inventory.json",
         "tests/frontend/pages/pages-mdblist-ratings-scale.test.mjs"
       ],
-      "status": "pending",
+      "status": "ported",
       "rewriteCommits": [],
       "unmappedPaths": [
         "Jellyfin.Plugin.JellyfinEnhanced/Controllers/JellyfinEnhancedController.cs"
-      ]
+      ],
+      "notes": "Badges in client/src/features/details-providers/provider-domain.ts (mdblistScale), admin row dropdowns in admin/config/page/display-cards.ts; the setting reaches the client through the bootstrap payload (Transport/BootstrapConfig.cs, contracts regenerated) where upstream used its public config. Upstream frontend test applied; new admin tests for the dropdowns and the source option."
     },
     {
       "sha": "1ea8f8c2f739636ee089a08cb164180c3b47b6c3",

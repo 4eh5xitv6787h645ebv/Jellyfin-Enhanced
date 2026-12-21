@@ -1954,6 +1954,9 @@
           "MdblistRatingsShowPercentSymbol": {
             "type": "boolean"
           },
+          "MdblistRatingsSourceScales": {
+            "type": "string"
+          },
           "MdblistRatingsSources": {
             "type": "string"
           },
@@ -2657,6 +2660,7 @@
           "MdblistRatingsScale",
           "MdblistRatingsShowOnItemDetails",
           "MdblistRatingsShowPercentSymbol",
+          "MdblistRatingsSourceScales",
           "MdblistRatingsSources",
           "MetadataIconsEnabled",
           "NativePosterTagsEnabled",
