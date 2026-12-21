@@ -6498,8 +6498,9 @@
       "paths": [
         "Jellyfin.Plugin.JellyfinEnhanced/js/enhanced/settingspanel/ui-panel-shortcut-editor.js"
       ],
-      "status": "pending",
-      "rewriteCommits": []
+      "status": "ported",
+      "rewriteCommits": [],
+      "notes": "In client/src/features/settings-panel/ui-panel-shortcut-editor.ts; the ? check sits beside rejectsBinding. Upstream has no test; a bootstrap-shortcuts.test.mjs case simulates the panel's focus guard and checks ? with and without Shift."
     },
     {
       "sha": "253bdf78dae18220243d3930c34bc98077077612",
