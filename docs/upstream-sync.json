@@ -7814,8 +7814,9 @@
         ".github/workflows/codeql.yml",
         ".github/workflows/scorecards.yml"
       ],
-      "status": "pending",
-      "rewriteCommits": []
+      "status": "ported",
+      "rewriteCommits": [],
+      "notes": "Applied as is: the same pinned action updates in codeql.yml and scorecards.yml."
     },
     {
       "sha": "257be104cf0b5729aaab8ca8bd93ccfdf4ed2a2f",
