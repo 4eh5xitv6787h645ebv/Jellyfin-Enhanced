@@ -1033,6 +1033,7 @@
           "togglePlaybackInfo",
           "cycleSubtitleTrack",
           "cycleAudioTrack",
+          "openTrackMenu",
           "resetPlaybackSpeed",
           "adjustPlaybackSpeed",
           "skipIntroOutro",

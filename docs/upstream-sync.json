@@ -6423,8 +6423,9 @@
         "tests/frontend/features/features-playback.test.mjs",
         "tests/frontend/regressions/history-early-events.test.mjs"
       ],
-      "status": "pending",
-      "rewriteCommits": []
+      "status": "ported",
+      "rewriteCommits": [],
+      "notes": "JE.openTrackMenu lives in features/player/track-controls.ts and is a player group export (group-rules.ts). The no-tracks toast key passes through an allow-list of the two plugin-owned keys (escape guard X1 cannot prove a parameter safe). Extra test: a hidden button shows the toast and the shown button of several opens the menu."
     },
     {
       "sha": "9b9bff212120d97b3f7b344bf89bf93cc6e6701e",
