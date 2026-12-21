@@ -5958,8 +5958,9 @@
       "paths": [
         "manifest.json"
       ],
-      "status": "pending",
-      "rewriteCommits": []
+      "status": "ported",
+      "rewriteCommits": [],
+      "notes": "manifest.json is byte-identical to upstream's at 29a07b0a: the two catalog entries the plugin catalog sync added for Jellyfin Tweaks 5.2.0.0 (its Jellyfin 12 and Jellyfin 10.11 builds). Release data about another plugin, not code; applied as is."
     },
     {
       "sha": "78dd4eaf8ec1aa56a498871d984d827907222312",
