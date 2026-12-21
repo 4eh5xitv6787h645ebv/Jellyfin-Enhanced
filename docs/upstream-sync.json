@@ -5032,8 +5032,9 @@
       "paths": [
         "Jellyfin.Plugin.JellyfinEnhanced/js/enhanced/settingspanel/ui-panel.js"
       ],
-      "status": "pending",
-      "rewriteCommits": []
+      "status": "ported",
+      "rewriteCommits": [],
+      "notes": "Ported by hand to client/src/features/settings-panel/ui-panel.ts, upstream's listener unchanged: a keydown on the panel element stops a one-character key (and Space) from bubbling to jellyfin-web's player handlers on document, except '?' outside a text field, which still reaches closeHelp; Escape, Tab, Enter and the arrows bubble as before. The panel's own keydown listeners (search, results, shortcut editor, resize grip) sit inside it and still run first. Upstream added no test; the new test in tests/frontend/features/settings-panel/settings-panel-rewrite.test.mjs (letters, Space and '?' typed in a search field reach no document handler and do not close the panel; navigation keys still do; '?' outside a field closes it) failed before the port and passes now."
     },
     {
       "sha": "91b343a8b01bba1de79a2fa0448c8bb65fe2ca63",
