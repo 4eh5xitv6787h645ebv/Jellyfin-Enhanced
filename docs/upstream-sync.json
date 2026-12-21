@@ -7489,8 +7489,9 @@
         "tests/backend/Privacy/PrivacySpoilerItemUpdateTests.cs",
         "tests/docs/production-inventory.json"
       ],
-      "status": "pending",
-      "rewriteCommits": []
+      "status": "ported",
+      "rewriteCommits": [],
+      "notes": "Shared/SpoilerGuard/SpoilerFieldStripFilter.cs gains the optional IDtoService constructor parameter, the item-update branch at the top of OnActionExecutionAsync and StripItem's fullStrip switch (CategoryReveal.None instead of the advanced-mode reveal); the check itself (IsItemUpdateRoute, the 409 refusal, KeepHiddenFieldsOnUpdate, KeepPlaceholderOverview, RevealableFields, MarkUnwatched) is upstream's, in a new partial SpoilerFieldStripFilter.ItemUpdate.cs because the main file is at the 1,500-line cap (1,495 now). Upstream's SpoilerItemUpdateMerge.cs is Shared/SpoilerGuard/SpoilerItemUpdateMerge.cs unchanged but for its namespace. Adaptation: this tree's StripItem(item, userState, cfg, userId) has no UserLookupMemo or MovieScopeBatch arguments (upstream's perf commit 1764418f, deferred here), so the check calls it without them; nothing else in the port needs them. Docs: the project-structure rows (with the new partial) and upstream's Metadata editor row in docs/spoiler-guard/spoiler-guard-features.md. Test: upstream's PrivacySpoilerItemUpdateTests as tests/backend/Features/SpoilerGuard/PrivacySpoilerItemUpdateTests.cs (namespace JE.Tests.Features.SpoilerGuard, this tree's Shared.SpoilerGuard and Infrastructure.Identity usings, SpoilerIdentityService with the fixture's paths); it needs the constructor parameter to compile, so it was run before the port with only that parameter added: 20 of 32 cases failed (the stripped values were saved), all 32 pass after. No route, registration or contract line changes (POST /Items/{itemId} is Jellyfin's route)."
     },
     {
       "sha": "c754f5f5586316bacff97d4acc35d534bd0f4909",
