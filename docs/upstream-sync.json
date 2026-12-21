@@ -4869,8 +4869,9 @@
       "paths": [
         "Jellyfin.Plugin.JellyfinEnhanced/js/locales/ (32 files)"
       ],
-      "status": "pending",
-      "rewriteCommits": []
+      "status": "ported",
+      "rewriteCommits": [],
+      "notes": "Applied as is (git show 95ba301f | git apply --3way, clean): the 32 locale files under Jellyfin.Plugin.JellyfinEnhanced/js/locales/ are byte-identical to upstream's at 95ba301f. It adds one key to each, jellyseerr_anime_series_notice, the anime notice of upstream's Sonarr anime defaults (eed536fb). That port is deferred here (it builds on the deferred a66d70c5), so this tree's en.json does not have the key yet and nothing reads it; it waits in these languages like the other keys of that port. No key changes or goes, and no key the server reads for poster tag captions changes."
     },
     {
       "sha": "25ae51a193567596a3bccbdbec8a5c0c4da25e92",
