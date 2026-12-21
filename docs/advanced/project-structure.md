@@ -674,10 +674,11 @@ Event consumers live in each feature's `Events/` folder; `UserTopologyEvents.cs`
 
 The table lists task names as shown by Jellyfin and their default triggers. Files are in each feature's `Tasks/` folder (`Features/<F>/Tasks/`), except `StartupService.cs`. Task types keep the namespace `Jellyfin.Plugin.JellyfinEnhanced.ScheduledTasks` (and `StartupService` keeps `…Services`) so admins' saved schedules and history survive the move.
 
-Feature gates still apply when a task runs. A task is hidden from the dashboard list while its feature is off and appears again once the feature is on, with no restart. Always listed: Refresh Translation Cache, Refresh CDN Assets and Jellyfin Enhanced Startup. Default triggers are distinct from an administrator's saved schedule.
+Feature gates still apply when a task runs. A task is hidden from the dashboard list while its feature is off, and its triggers are skipped, so it does not run or write a log line. Once the feature is on it appears again and its schedule restarts, with no server restart. Refresh Leaving Soon Tags follows whether a Leaving soon source is set. Always listed: Refresh Translation Cache, Refresh CDN Assets and Jellyfin Enhanced Startup. Default triggers are distinct from an administrator's saved schedule.
 
 | File | Task name | Default triggers |
 |---|---|---|
+| `Features/Seerr/Tasks/AutoRequestRemovalTask.cs` | **Remove watched requests from Seerr** | Daily at 04:30 |
 | `Features/Platform/Tasks/AnalyticsReportTask.cs` | **Send Anonymous Usage Report** | Every 24 hours; execution also checks the configured reporting interval. |
 | `Features/MediaTags/Tasks/ArrTagsSyncTask.cs` | **Sync Tags from \*arr to Jellyfin** | None |
 | `Features/MediaTags/Tasks/AudioLanguageTagsSyncTask.cs` | **Sync Audio Language Tags to Jellyfin** | None |
@@ -687,13 +688,15 @@ Feature gates still apply when a task runs. A task is hidden from the dashboard 
 | `Features/Seerr/Tasks/JellyseerrUserImportTask.cs` | **Import Jellyfin Users to Seerr** | Every six hours |
 | `Features/Seerr/Tasks/JellyseerrWatchlistSyncTask.cs` | **Sync Watchlist from Seerr to Jellyfin** | Daily at 03:00 |
 | `Features/Seerr/Tasks/WatchlistRemovalSyncTask.cs` | **Sync Watchlist Removals between Jellyfin and Seerr** | Daily at 04:00 |
+| `Features/MediaTags/Tasks/RefreshAwardTagsTask.cs` | **Refresh Awards Tags** | Daily at 04:00 |
+| `Features/MediaTags/Tasks/RefreshLeavingSoonTagsTask.cs` | **Refresh Leaving Soon Tags** | Every hour |
 | `Features/DetailsProviders/Tasks/MdblistRatingsFetchTask.cs` | **Fetch Ratings from MDBList** | None |
 | `Features/DetailsProviders/Tasks/MdblistRatingsSyncTask.cs` | **Sync Ratings from MDBList to Jellyfin** | None |
 | `Features/Platform/Tasks/RefreshCdnAssetsTask.cs` | **Refresh CDN Assets** | Application startup and every 24 hours |
 | `Features/SpoilerGuard/Tasks/SpoilerApplyExistingTitlesTask.cs` | **Spoiler Guard: apply to existing titles** | None |
 | `Features/Platform/Services/StartupService.cs` | **Jellyfin Enhanced Startup** | Application startup |
 
-`Features/DetailsProviders/Tasks/MdblistRatingsFetchRunner.cs` is shared fetching logic, not another task. Hosted timers/monitors listed above are separate from this dashboard task system.
+`Features/DetailsProviders/Tasks/MdblistRatingsFetchRunner.cs` is shared fetching logic, not another task. `Features/Platform/Tasks/FeatureTaskTriggers.cs` is not a task either: it restarts a task's schedule when its feature is switched on. Hosted timers/monitors listed above are separate from this dashboard task system.
 
 Administrator setting under **Display**:
 

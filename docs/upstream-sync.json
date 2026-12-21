@@ -7457,11 +7457,12 @@
         "tests/backend/ScheduledTasks/FeatureTaskTriggersTests.cs",
         "tests/docs/production-inventory.json"
       ],
-      "status": "pending",
+      "status": "ported",
       "rewriteCommits": [],
       "unmappedPaths": [
         "Jellyfin.Plugin.JellyfinEnhanced/ScheduledTasks/FeatureTaskTriggers.cs"
-      ]
+      ],
+      "notes": "Features/Platform/Tasks/FeatureTaskTriggers.cs (from db385955) logs instead of throwing: each ReloadTriggerEvents and the whole re-arm are caught, with the startup task's Logger passed to Attach; Features/Platform/Services/StartupService.cs wraps the attach. docs/advanced/project-structure.md: the scheduled tasks paragraph and table as upstream, with this tree's Features/<F>/Tasks/ paths (Remove watched requests from Seerr, Refresh Awards Tags and Refresh Leaving Soon Tags added; FeatureTaskTriggers noted as not a task). Test failing before, passing after: upstream's addition to FeatureTaskTriggersTests (a throwing reload failed the configuration save with InvalidOperationException). production-inventory.json already lists the new file (regenerated in db385955)."
     },
     {
       "sha": "7c37f7e354e9d6cfde6d814e74fd872a6f7a3e6a",
