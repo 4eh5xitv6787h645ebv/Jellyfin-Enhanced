@@ -1,6 +1,7 @@
 import type { Dependencies, Group, List } from "./types";
 
 import { runtime } from './runtime';
+import { errorStateHtml } from '../shared/page-chrome';
 export function install(deps: Dependencies) {
   const {JE, P, host, ctx, getApi} = deps;
   const life = runtime(deps);
@@ -28,11 +29,34 @@ export function install(deps: Dependencies) {
   const handleRequestAction = P.handleRequestAction;
   const handleRemoveRequest = P.handleRemoveRequest;
 
-  // Shown in place of a list's empty state when that list failed to load, with Try again (upstream 87c20b8c) in the
-  // tab buttons' look (upstream 8859de47).
+  /**
+   * Runs a data-action control (upstream c930a60b: these replaced inline onclick handlers). Resolved at click time:
+   * the handlers live on P, set by later modules.
+   * @returns Whether it was one of this page's actions.
+   */
+  function runAction(action: string, value: string | undefined): boolean {
+    const handlers: Record<string, () => unknown> = {
+      "requests-filter": () => P.filterRequests(value || "all"),
+      "issues-filter": () => P.filterIssues(value || ""),
+      "requests-prev": () => P.prevPage(),
+      "requests-next": () => P.nextPage(),
+      "issues-prev": () => P.prevIssuesPage(),
+      "issues-next": () => P.nextIssuesPage(),
+      "history-prev": () => P.prevHistoryPage(),
+      "history-next": () => P.nextHistoryPage(),
+      "retry": () => loadAllData(),
+    };
+    const handler = Object.prototype.hasOwnProperty.call(handlers, action) ? handlers[action] : undefined;
+    if (!handler) return false;
+    handler();
+    return true;
+  }
+
+  // Shown in place of a list's empty state when that list failed to load, with Try again (upstream 87c20b8c): the
+  // shared error state, whose button follows the text colour and runs from the delegated data-action handler
+  // (upstream c930a60b, which replaced 8859de47's tab-button look).
   function loadErrorHtml(message: string): string {
-    return `<div class="je-empty-state je-load-error" role="alert"><div>${JE.escapeHtml(message)}</div>`
-      + `<button is="emby-button" type="button" class="je-requests-tab emby-button" onclick="window.JellyfinEnhanced.downloadsPage.refresh()">${JE.escapeHtml(JE.t?.("discovery_retry") || "Try again")}</button></div>`;
+    return errorStateHtml(message, JE.t?.("discovery_retry") || "Try again", 'data-action="retry"');
   }
 
   function buildRequestsSection() {
@@ -52,11 +76,11 @@ export function install(deps: Dependencies) {
 
         html += `
             <div class="je-requests-tabs">
-              <button is="emby-button" type="button" class="je-requests-tab emby-button ${state.requestsFilter === "all" ? "active" : ""}" onclick="window.JellyfinEnhanced.downloadsPage.filterRequests('all')">${labelAll}</button>
-              <button is="emby-button" type="button" class="je-requests-tab emby-button ${state.requestsFilter === "pending" ? "active" : ""}" onclick="window.JellyfinEnhanced.downloadsPage.filterRequests('pending')">${labelPending}</button>
-              <button is="emby-button" type="button" class="je-requests-tab emby-button ${state.requestsFilter === "processing" ? "active" : ""}" onclick="window.JellyfinEnhanced.downloadsPage.filterRequests('processing')">${labelProcessing}</button>
-              <button is="emby-button" type="button" class="je-requests-tab emby-button ${state.requestsFilter === "comingsoon" ? "active" : ""}" onclick="window.JellyfinEnhanced.downloadsPage.filterRequests('comingsoon')">${labelComingSoon}</button>
-              <button is="emby-button" type="button" class="je-requests-tab emby-button ${state.requestsFilter === "available" ? "active" : ""}" onclick="window.JellyfinEnhanced.downloadsPage.filterRequests('available')">${labelAvailable}</button>
+              <button is="emby-button" type="button" class="je-requests-tab emby-button ${state.requestsFilter === "all" ? "active" : ""}" data-action="requests-filter" data-value="all">${labelAll}</button>
+              <button is="emby-button" type="button" class="je-requests-tab emby-button ${state.requestsFilter === "pending" ? "active" : ""}" data-action="requests-filter" data-value="pending">${labelPending}</button>
+              <button is="emby-button" type="button" class="je-requests-tab emby-button ${state.requestsFilter === "processing" ? "active" : ""}" data-action="requests-filter" data-value="processing">${labelProcessing}</button>
+              <button is="emby-button" type="button" class="je-requests-tab emby-button ${state.requestsFilter === "comingsoon" ? "active" : ""}" data-action="requests-filter" data-value="comingsoon">${labelComingSoon}</button>
+              <button is="emby-button" type="button" class="je-requests-tab emby-button ${state.requestsFilter === "available" ? "active" : ""}" data-action="requests-filter" data-value="available">${labelAvailable}</button>
             </div>
           `;
 
@@ -99,9 +123,9 @@ export function install(deps: Dependencies) {
           if (state.requestsTotalPages > 1) {
             html += `
                         <div class="je-pagination">
-                            <button is="emby-button" type="button" class="emby-button" onclick="window.JellyfinEnhanced.downloadsPage.prevPage()" ${state.requestsPage <= 1 ? "disabled" : ""}><span class="material-icons">chevron_left</span></button>
+                            <button is="emby-button" type="button" class="emby-button" data-action="requests-prev" ${state.requestsPage <= 1 ? "disabled" : ""}><span class="material-icons">chevron_left</span></button>
                             <span>${state.requestsPage} / ${state.requestsTotalPages}</span>
-                            <button is="emby-button" type="button" class="emby-button" onclick="window.JellyfinEnhanced.downloadsPage.nextPage()" ${state.requestsPage >= state.requestsTotalPages ? "disabled" : ""}><span class="material-icons">chevron_right</span></button>
+                            <button is="emby-button" type="button" class="emby-button" data-action="requests-next" ${state.requestsPage >= state.requestsTotalPages ? "disabled" : ""}><span class="material-icons">chevron_right</span></button>
                         </div>
                     `;
           }
@@ -123,8 +147,8 @@ export function install(deps: Dependencies) {
       const labelResolved = (JE.t && JE.t('jellyseerr_issue_resolved')) || 'Resolved';
       html += `
         <div class="je-issues-tabs">
-          <button is="emby-button" type="button" class="je-issues-tab emby-button ${state.issuesFilter === "open" ? "active" : ""}" onclick="window.JellyfinEnhanced.downloadsPage.filterIssues('open')">${labelOpen}</button>
-          <button is="emby-button" type="button" class="je-issues-tab emby-button ${state.issuesFilter === "resolved" ? "active" : ""}" onclick="window.JellyfinEnhanced.downloadsPage.filterIssues('resolved')">${labelResolved}</button>
+          <button is="emby-button" type="button" class="je-issues-tab emby-button ${state.issuesFilter === "open" ? "active" : ""}" data-action="issues-filter" data-value="open">${labelOpen}</button>
+          <button is="emby-button" type="button" class="je-issues-tab emby-button ${state.issuesFilter === "resolved" ? "active" : ""}" data-action="issues-filter" data-value="resolved">${labelResolved}</button>
         </div>
       `;
 
@@ -152,9 +176,9 @@ export function install(deps: Dependencies) {
         if (state.issuesTotalPages > 1) {
           html += `
             <div class="je-pagination">
-              <button is="emby-button" type="button" class="emby-button" onclick="window.JellyfinEnhanced.downloadsPage.prevIssuesPage()" ${state.issuesPage <= 1 ? "disabled" : ""}><span class="material-icons">chevron_left</span></button>
+              <button is="emby-button" type="button" class="emby-button" data-action="issues-prev" ${state.issuesPage <= 1 ? "disabled" : ""}><span class="material-icons">chevron_left</span></button>
               <span>${state.issuesPage} / ${state.issuesTotalPages}</span>
-              <button is="emby-button" type="button" class="emby-button" onclick="window.JellyfinEnhanced.downloadsPage.nextIssuesPage()" ${state.issuesPage >= state.issuesTotalPages ? "disabled" : ""}><span class="material-icons">chevron_right</span></button>
+              <button is="emby-button" type="button" class="emby-button" data-action="issues-next" ${state.issuesPage >= state.issuesTotalPages ? "disabled" : ""}><span class="material-icons">chevron_right</span></button>
             </div>
           `;
         }
@@ -196,9 +220,9 @@ export function install(deps: Dependencies) {
         if (state.historyTotalPages > 1) {
           html += `
             <div class="je-pagination">
-              <button is="emby-button" type="button" class="emby-button" onclick="window.JellyfinEnhanced.downloadsPage.prevHistoryPage()" ${state.historyPage <= 1 ? "disabled" : ""}><span class="material-icons">chevron_left</span></button>
+              <button is="emby-button" type="button" class="emby-button" data-action="history-prev" ${state.historyPage <= 1 ? "disabled" : ""}><span class="material-icons">chevron_left</span></button>
               <span>${state.historyPage} / ${state.historyTotalPages}</span>
-              <button is="emby-button" type="button" class="emby-button" onclick="window.JellyfinEnhanced.downloadsPage.nextHistoryPage()" ${state.historyPage >= state.historyTotalPages ? "disabled" : ""}><span class="material-icons">chevron_right</span></button>
+              <button is="emby-button" type="button" class="emby-button" data-action="history-next" ${state.historyPage >= state.historyTotalPages ? "disabled" : ""}><span class="material-icons">chevron_right</span></button>
             </div>
           `;
         }
@@ -216,6 +240,10 @@ export function install(deps: Dependencies) {
    */
   /** What the last rebuild wrote, and where. */
   let shown: { container: HTMLElement; html: string; first: ChildNode | null } | null = null;
+  const FOCUSABLE = 'button, a[href], input, select';
+  /** What a control is: its tag, classes and the data-, aria-label, href and title attributes that name its request. */
+  const focusKey = (el: Element) => el.tagName + '|' + el.className + '|' + [...el.attributes]
+    .filter((a) => /^(data-|aria-label$|href$|title$)/.test(a.name)).map((a) => a.name + '=' + a.value).join('&');
   function renderPage(targetContainer?: HTMLElement) {
     let container: HTMLElement|null;
     if (targetContainer) {
@@ -346,6 +374,11 @@ export function install(deps: Dependencies) {
     const active = document.activeElement;
     const caret = active instanceof HTMLInputElement && active.classList.contains('je-downloads-search-input') && container.contains(active)
       ? [active.selectionStart, active.selectionEnd] as const : null;
+    // Rebuilding drops keyboard focus: remember which control had it so it can be put back (upstream c930a60b). A
+    // control is found again by what it is (its tag, classes and data-/aria- attributes, which carry the request id),
+    // never by its position: a download appearing above would otherwise hand focus to another request's Approve or
+    // Decline. If it is gone, focus stays where the browser leaves it.
+    const focusedKey = !caret && active instanceof HTMLElement && container.contains(active) && active.matches(FOCUSABLE) ? focusKey(active) : null;
     clearAvatarObjectUrlCache();
     container.innerHTML = html; // existing pattern from upstream — html built from escapeHtml'd values
     shown = { container, html, first: container.firstChild };
@@ -354,6 +387,10 @@ export function install(deps: Dependencies) {
     // The search box was rebuilt under the user's typing: give it back its focus and caret.
     const search = caret ? container.querySelector<HTMLInputElement>('.je-downloads-search-input') : null;
     if (search && caret) { search.focus(); search.setSelectionRange(caret[0], caret[1]); }
+    if (focusedKey) {
+      const next = [...container.querySelectorAll<HTMLElement>(FOCUSABLE)].find((el) => focusKey(el) === focusedKey);
+      if (next) next.focus({ preventScroll: true });
+    }
 
     // Add event listener for refresh button
     const refreshBtn = container.querySelector('.je-refresh-btn');
@@ -432,6 +469,13 @@ export function install(deps: Dependencies) {
       container.dataset.jeRequestsActionsBound = "true";
       container.addEventListener('click', (e) => {
       if (!(e.target instanceof Element)) return;
+      // Filter tabs, pagination and Try again carry data-action instead of an inline onclick.
+      const actionBtn = e.target.closest<HTMLElement>('[data-action]');
+      if (actionBtn && container.contains(actionBtn) && runAction(actionBtn.dataset.action || '', actionBtn.dataset.value)) {
+        e.preventDefault();
+        e.stopPropagation();
+        return;
+      }
       // Handle play/watch button clicks
       const playBtn = e.target.closest('.je-request-watch-btn');
       if (playBtn) {
@@ -549,6 +593,8 @@ export function install(deps: Dependencies) {
       return;
     }
 
+    // The page no longer matches the last full render: the next one rebuilds.
+    shown = null;
     const template = document.createElement("template");
     template.innerHTML = SECTIONS[name].build();
     const next = template.content.firstElementChild;

@@ -1396,6 +1396,7 @@
     "catchup_tab_shows": "Shows",
     "catchup_empty": "Nothing more to show here.",
     "catchup_hint": "→ watched · ← dismiss · ↑ watchlist · ↓ open · Backspace = rewind",
+    "catchup_hint_touch": "Swipe right = watched · left = dismiss · up = watchlist · down or tap = open",
     "catchup_seasons": "{n} season(s)",
     "catchup_minutes": "{n} min",
     "catchup_stamp_watched": "WATCHED",
@@ -1697,5 +1698,12 @@
     "toast_settings_load_failed": "Settings could not be loaded. Please try opening the panel again.",
     "active_streams_unavailable": "Sessions unavailable",
     "active_streams_load_failed": "Could not load active streams. Try refreshing.",
-    "active_streams_last_success": "Last successful update: {time}"
+    "active_streams_last_success": "Last successful update: {time}",
+    "common_refresh": "Refresh",
+    "common_show_more": "Show more",
+    "common_show_less": "Show less",
+    "activity_all_users": "All users",
+    "activity_direct_stream": "Direct Stream",
+    "activity_direct_play": "Direct Play",
+    "arr_search_time_remaining": "{time} left"
 }

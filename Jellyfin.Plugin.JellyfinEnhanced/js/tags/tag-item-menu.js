@@ -758,6 +758,7 @@
     let filter = "all";
     let spinUntil = 0;
     let loadTicket = 0;
+    const openForms = /* @__PURE__ */ new Set();
     let drawnHost = null;
     let requestSource = null;
     const t = (key, params) => {
@@ -905,6 +906,7 @@
       if (actions) {
         const box = actions;
         const showChoice = () => {
+          openForms.delete(box);
           box.textContent = "";
           const ok = iconButton("approve", "check", t("leavingsoon_approve"));
           const no = iconButton("deny", "close", t("leavingsoon_deny"));
@@ -916,6 +918,7 @@
         };
         const deleteText = scope ? t("leavingsoon_confirm_delete_scope", { scope }) : t("leavingsoon_confirm_delete");
         const showConfirm = () => {
+          openForms.add(box);
           box.textContent = "";
           const warn = document.createElement("div");
           warn.className = "je-ls-warn";
@@ -1045,6 +1048,7 @@
       return top;
     }
     function draw(host, data) {
+      openForms.clear();
       host.textContent = "";
       requestSource = data.source;
       const root = document.createElement("div");
@@ -1074,13 +1078,15 @@
       host.appendChild(root);
       drawnHost = host;
     }
-    async function refresh() {
+    async function refresh(polled = false) {
       if (!mounted) return;
       const ticket = ++loadTicket;
       const lease = JE.session?.createLease?.();
       try {
         const data = await load();
-        if (ticket === loadTicket && mounted && (!lease || lease.isCurrent())) draw(mounted, data);
+        if (ticket !== loadTicket || !mounted || lease && !lease.isCurrent()) return;
+        if (polled && openForms.size) return;
+        draw(mounted, data);
       } catch (err) {
         console.warn(LOG, "could not load the list:", err);
         if (ticket === loadTicket && mounted && drawnHost !== mounted) mounted.textContent = t("leavingsoon_unavailable");
@@ -1105,7 +1111,8 @@
       host.textContent = t("leavingsoon_loading");
       void refresh();
       pollTimer = setInterval(() => {
-        void refresh();
+        if (!mounted || document.visibilityState === "hidden" || openForms.size) return;
+        void refresh(true);
       }, POLL_MS);
       window.addEventListener("je-leaving-soon-changed", onChanged);
     }

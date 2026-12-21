@@ -331,6 +331,7 @@ These indexes group client modules and relevant supporting server files by web f
 | `tag-layout.js` | Poster tag layouts (`JE.core.tagLayout`): resolves the user's layout, slots, group order, caps and label density (with the migration for settings saved before layouts), keeps one controller per card and presents each group's chips in slots, the caption outlet, the summary pill, quality dots and the hover scrim. `JE.reinitializeTagLayout()` re-presents every card; Status Tags supply translated compact labels through `data-je-compact`. `resolveLayout()` picks each card's look: lock, then first matching rule, then the default. It also decides which cards rest in flow (asked of the browser in idle time, never while a card is drawn) and, in Chromium-based browsers, moves each group container that used to be contained to the whole pixel it was painted from (`--je-snap-x` / `--je-snap-y`, measured in the same idle pass and again when a card's size changes). |
 | `tag-look.js` | Tag look rules and locks (`JE.core.tagLook`): normalization, condition matching, card facts from cache entries, saving rules, locking and unlocking. |
 | `ui-kit.js` | HTML escaping, toasts, deduplicated CSS injection and scroll-friendly direct/delegated tap listeners. |
+| page chrome | The title row with a refresh button and the empty and error states the list pages share (Activity, Requests). Upstream ships it as `core/page-chrome.js` in its own `page-chrome` group; here its source is `client/src/features/shared/page-chrome.ts`, bundled into `js/extras/activity-page.js` and `js/arr/requests/requests-page-render.js`, so nothing loads it at boot. |
 
 ### Enhanced UI: `js/enhanced/`
 
@@ -484,7 +485,7 @@ Administrator setting under **Display**:
 
 ### Activity Feed
 
-`js/extras/activity-page.js` renders the feed; `activity-custom-tab.js` mounts it.
+`js/extras/activity-page.js` renders the feed (its paged sections, day headings, review expander and stream line come from `client/src/features/activity/activity-feed-sections.ts`, bundled into it); `activity-custom-tab.js` mounts it.
 
 On the server, `Features/Activity/Events/ActivityPlaybackConsumer.cs` records playback-stop activity after at least 5% progress or Jellyfin-reported completion. `Features/Activity/Services/ActivityFavoriteMonitor.cs` watches favorite changes; `ActivityService.cs` supplies the recording API over `UserConfigurationManager` storage. `ActivityFeedBuilder.cs` merges activity and reviews, filters by viewer access/author visibility, then hydrates card data.
 

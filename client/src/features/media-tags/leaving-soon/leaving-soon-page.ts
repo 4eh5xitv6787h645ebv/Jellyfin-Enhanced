@@ -211,6 +211,8 @@ export function createLeavingSoonPage(JE: TagRuntimeBridge): LeavingSoonPage | n
     /** Until when the refresh icon spins (the list is redrawn, so the new button carries the animation). */
     let spinUntil = 0;
     let loadTicket = 0;
+    /** Approve forms open on the drawn page: a poll does not redraw over a half-filled note or date (upstream c930a60b). */
+    const openForms = new Set<HTMLElement>();
     /** The host the list was last drawn into (a failed reload keeps that list). */
     let drawnHost: HTMLElement | null = null;
     /** Which Reclaimerr the drawn requests came from (the list's `source`); every review sends it back (upstream da3d9ee9). */
@@ -405,6 +407,7 @@ export function createLeavingSoonPage(JE: TagRuntimeBridge): LeavingSoonPage | n
         if (actions) {
             const box = actions;
             const showChoice = (): void => {
+                openForms.delete(box);
                 box.textContent = '';
                 const ok = iconButton('approve', 'check', t('leavingsoon_approve'));
                 const no = iconButton('deny', 'close', t('leavingsoon_deny'));
@@ -416,6 +419,7 @@ export function createLeavingSoonPage(JE: TagRuntimeBridge): LeavingSoonPage | n
             // words (naming the scope when it is less than the title), the choice of when, and an optional note for the requester.
             const deleteText = scope ? t('leavingsoon_confirm_delete_scope', { scope }) : t('leavingsoon_confirm_delete');
             const showConfirm = (): void => {
+                openForms.add(box);
                 box.textContent = '';
                 const warn = document.createElement('div');
                 warn.className = 'je-ls-warn';
@@ -550,6 +554,7 @@ export function createLeavingSoonPage(JE: TagRuntimeBridge): LeavingSoonPage | n
     }
 
     function draw(host: HTMLElement, data: LeavingList): void {
+        openForms.clear();
         host.textContent = '';
         requestSource = data.source;
         const root = document.createElement('div');
@@ -582,14 +587,18 @@ export function createLeavingSoonPage(JE: TagRuntimeBridge): LeavingSoonPage | n
         drawnHost = host;
     }
 
-    async function refresh(): Promise<void> {
+    /** `polled`: a timer-driven refresh, which must not redraw over an Approve form someone opened meanwhile. */
+    async function refresh(polled = false): Promise<void> {
         if (!mounted) return;
         const ticket = ++loadTicket;
         const lease = JE.session?.createLease?.();
         try {
             const data = await load();
             // A newer load, another mount, or another user signed in meanwhile: this answer is not theirs to draw.
-            if (ticket === loadTicket && mounted && (!lease || lease.isCurrent())) draw(mounted, data);
+            if (ticket !== loadTicket || !mounted || (lease && !lease.isCurrent())) return;
+            // A poll that finished while an Approve form is open leaves the list for the next one (upstream c930a60b).
+            if (polled && openForms.size) return;
+            draw(mounted, data);
         } catch (err: unknown) {
             console.warn(LOG, 'could not load the list:', err);
             // Unknown is not "nothing": a failed first load says so; a failed reload keeps the last list.
@@ -615,7 +624,11 @@ export function createLeavingSoonPage(JE: TagRuntimeBridge): LeavingSoonPage | n
         void refresh();
         // A data poll: what is leaving changes on the server's schedule. Leaving the page stops it (the custom tab, the
         // Plugin Pages page and the navigation hook below call stopPolling).
-        pollTimer = setInterval(() => { void refresh(); }, POLL_MS);
+        pollTimer = setInterval(() => {
+            // Redrawing wipes a half-filled Approve form (note, date), and nobody is looking at a hidden tab.
+            if (!mounted || document.visibilityState === 'hidden' || openForms.size) return;
+            void refresh(true);
+        }, POLL_MS);
         // An action taken here or from the item menu (keep, change date) changes the list.
         window.addEventListener('je-leaving-soon-changed', onChanged);
     }
