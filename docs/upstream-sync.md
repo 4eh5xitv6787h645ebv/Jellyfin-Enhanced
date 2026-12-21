@@ -4,7 +4,7 @@
 
 What the rewrite has taken from [upstream](https://github.com/n00bcodr/Jellyfin-Enhanced) (`main`) since it branched at `2e0f9251bf`. The source of truth is [`upstream-sync.json`](upstream-sync.json); the procedure is [upstream-sync-procedure.md](upstream-sync-procedure.md).
 
-259 upstream commits: 115 pending, 136 ported, 5 already-present, 3 deferred.
+259 upstream commits: 114 pending, 137 ported, 5 already-present, 3 deferred.
 
 | # | Upstream | Date | Class | Features | Subject | Status | Rewrite commit | Note |
 |---|---|---|---|---|---|---|---|---|
@@ -154,7 +154,7 @@ What the rewrite has taken from [upstream](https://github.com/n00bcodr/Jellyfin-
 | 144 | [`b886093c`](https://github.com/n00bcodr/Jellyfin-Enhanced/commit/b886093c259a6933681fd55fdb4c99db1fbd3c3f) | 2026-12-01 (12.19.0.0) | ci |  | ci(translations): guard Weblate-owned locales and skip browser tests for them | ported |  | Applied with git apply --3way. Two conflicts resolved by hand: regression.yml's browser-changes filter keeps this tree's client/, css/ and scripts/client paths and takes upstream's rule that of the locales only en.json counts; CONTRIBUTING.md takes upstream's Translation Checks row and keeps this tree's jf12-only NuGet lock file row. translation_validation.yml's Weblate guard and the translations docs page apply as is. |
 | 145 | [`eed536fb`](https://github.com/n00bcodr/Jellyfin-Enhanced/commit/eed536fb29fc191132dd0d85defa620b3a584704) | 2026-12-01 (12.19.0.0) | fix | downloads, platform, seerr | fix(seerr): apply Sonarr anime defaults in TV request and approve modals (#1113) | pending |  |  |
 | 146 | [`fe683d87`](https://github.com/n00bcodr/Jellyfin-Enhanced/commit/fe683d8702aa7fbd0e0f94d1f56385ac236d153b) | 2026-12-01 (12.19.0.0) | fix | media-tags | fix(leavingsoon): skip Maintainerr collections that delete nothing | pending |  |  |
-| 147 | [`e89d80a6`](https://github.com/n00bcodr/Jellyfin-Enhanced/commit/e89d80a62156d40ef401ea53567cd8c768ffc43b) | 2026-12-01 (12.19.0.0) | ci |  | ci(tests): skip backend and frontend tests on translation-only PRs | pending |  |  |
+| 147 | [`e89d80a6`](https://github.com/n00bcodr/Jellyfin-Enhanced/commit/e89d80a62156d40ef401ea53567cd8c768ffc43b) | 2026-12-01 (12.19.0.0) | ci |  | ci(tests): skip backend and frontend tests on translation-only PRs | ported |  | Applied with git apply --3way. Conflicts resolved by hand: regression.yml's renamed changes job (outputs code and browser) takes upstream's logic with this tree's client/, css/ and scripts/client paths in the browser filter and its comment; CONTRIBUTING.md and tests/docs/README.md take upstream's sentence on translation-only pull requests but keep this tree's single Jellyfin 12 target. |
 | 148 | [`95ba301f`](https://github.com/n00bcodr/Jellyfin-Enhanced/commit/95ba301f0a2070bbbcdbaf6e12547ed96d5b9804) | 2026-12-02 (12.19.0.0) | translation | platform | Translations update from Hosted Weblate (#1125) | pending |  |  |
 | 149 | [`25ae51a1`](https://github.com/n00bcodr/Jellyfin-Enhanced/commit/25ae51a193567596a3bccbdbec8a5c0c4da25e92) | 2026-12-02 (12.19.0.0) | docs |  | Update the Maintainerr link (#1126) | pending |  |  |
 | 150 | [`d398a5aa`](https://github.com/n00bcodr/Jellyfin-Enhanced/commit/d398a5aa36b7fcef1814d8506adff6b6556a90b1) | 2026-12-02 (12.19.0.0) | fix | admin | fix(admin): stop the config page flagging unsaved changes on open | pending |  |  |

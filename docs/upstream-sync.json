@@ -4844,8 +4844,9 @@
         "CONTRIBUTING.md",
         "tests/docs/README.md"
       ],
-      "status": "pending",
-      "rewriteCommits": []
+      "status": "ported",
+      "rewriteCommits": [],
+      "notes": "Applied with git apply --3way. Conflicts resolved by hand: regression.yml's renamed changes job (outputs code and browser) takes upstream's logic with this tree's client/, css/ and scripts/client paths in the browser filter and its comment; CONTRIBUTING.md and tests/docs/README.md take upstream's sentence on translation-only pull requests but keep this tree's single Jellyfin 12 target."
     },
     {
       "sha": "95ba301f0a2070bbbcdbaf6e12547ed96d5b9804",
