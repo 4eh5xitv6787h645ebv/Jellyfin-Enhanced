@@ -5801,8 +5801,9 @@
       "paths": [
         "Jellyfin.Plugin.JellyfinEnhanced/js/locales/ (32 files)"
       ],
-      "status": "pending",
-      "rewriteCommits": []
+      "status": "ported",
+      "rewriteCommits": [],
+      "notes": "Applied as is (git show 2c7f5dcb | git apply, clean): the 32 locale files are byte-identical to upstream's at 2c7f5dcb. Among its new keys, panel_media_tags_* (from 1764418f) and requests_approve*, jellyseerr_auto_approve_notice, jellyseerr_request_as and jellyseerr_tags_* (from a66d70c5) stay unused until those deferred commits land."
     },
     {
       "sha": "ca32aa70a13e0cba491142a82a1707e88315e9d2",
