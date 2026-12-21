@@ -1325,8 +1325,8 @@
   "outputs": {
     "Jellyfin.Plugin.JellyfinEnhanced/Configuration/admin/per-user.js.map": "075994e0447f8e659d47daf4c0b96abe1d9338feea3fd2414b657e3f2b98b4c1",
     "Jellyfin.Plugin.JellyfinEnhanced/Configuration/admin/per-user.js": "b00eb1d7b9cb1d19e06ed574fa4f2751a703df2779dc539ff984ec130aecbf59",
-    "Jellyfin.Plugin.JellyfinEnhanced/Configuration/admin/sections.js.map": "607204296229ed3f30de97a23ed8414e0f49006f7e054bdea9037738900d1b64",
-    "Jellyfin.Plugin.JellyfinEnhanced/Configuration/admin/sections.js": "dc63a50d4f12afecb38079bd332e311b498b91644ef79f19483281d8cf89d639",
+    "Jellyfin.Plugin.JellyfinEnhanced/Configuration/admin/sections.js.map": "0b60525ceceb52554f24638225c143fa88788983dfbd25b971bb61eb33d12d0e",
+    "Jellyfin.Plugin.JellyfinEnhanced/Configuration/admin/sections.js": "3f2a1e48d9b2e55563bbf0cb924a3d9505844d0d20d61968afd1ecf949745900",
     "Jellyfin.Plugin.JellyfinEnhanced/Configuration/jeAdmin.js.map": "29029a55e90b835744fb74b0420fa525d00c21de534c4829d6da0d09341c5c60",
     "Jellyfin.Plugin.JellyfinEnhanced/Configuration/jeAdmin.js": "ee04bb6f46449914046112c01a3a00463034397f1a18d735dd15aa61791606bf",
     "Jellyfin.Plugin.JellyfinEnhanced/js/arr/arr-links.js.map": "9ed126db9a9d168f28a7b0c5a8c9a0a1a37d29e7b5ab5edf146304f56a3b8be3",

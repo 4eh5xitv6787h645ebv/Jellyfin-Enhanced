@@ -130,6 +130,7 @@
   "HideReviewsFromHiddenUsers",
   "IGNORE_PROVIDERS",
   "IconStyle",
+  "JellyseerrAllowedTagExclusionPatterns",
   "JellyseerrApiKey",
   "JellyseerrAutoImportUsers",
   "JellyseerrAvailablePosterLinksToJellyfin",

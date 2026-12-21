@@ -7975,8 +7975,9 @@
         "tests/frontend/fixtures/config-page-edited-settings.json",
         "tests/frontend/fixtures/plugin-configuration.json"
       ],
-      "status": "pending",
-      "rewriteCommits": []
+      "status": "ported",
+      "rewriteCommits": [],
+      "notes": "SeerrAllowedTagExclusions is in Shared/Parental/ParentalTagDecision.cs and the filter change in Shared/Parental/SeerrParentalFilter.cs, both as upstream; the property and its admin control (client/src/admin/config/sections/seerr.ts) as upstream, the control's text adding what an invalid line does here. Not ported, because this tree's settings page saves the whole configuration with Save and has no settings patch route or autosave (upstream 7d80e3b2, deferred): the PluginConfigurationPatch check that refuses an invalid pattern (this tree's patch endpoint saves only Media Tags settings, so it would never see the field), the JE_HELD line of 42-autosave.js, ApiMediaTagsPageTests' InvalidSeerrPatternsRejectTheWholeSettingsChange and the Apply test in features-admin-config-apply.test.mjs; they go with 7d80e3b2. Here an invalid pattern is saved, and the filter ignores every pattern and logs the line once a minute, as upstream does when a pattern times out; seerr-features.md says Save and that behaviour instead of Apply and the refusal. The round-trip test covers the control through upstream's fixture additions. ApiSeerrTests gains upstream 1764418f's NewController fixture helper (that commit is not ported here). config-flag-groups.json regenerated (the same four lines as upstream); coverage-matrix.md's sentence placed by hand. The control joins the What's New lexical index in client/src/admin/config/sections-entry.ts and tests/fixtures/admin-config-baseline.json (rendered ids, schema ids, collected defaults), as earlier settings did."
     },
     {
       "sha": "9bc9a8e4702240ea72ac421704f0ef9ec63066bd",

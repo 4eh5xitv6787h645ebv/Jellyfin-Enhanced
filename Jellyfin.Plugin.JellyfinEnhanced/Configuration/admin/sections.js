@@ -1580,6 +1580,15 @@
             desc: "Enhance Jellyfin search by showing results from Seerr.<br/>This allows users to discover and request missing movies and shows directly from Jellyfin."
           },
           {
+            id: "jellyseerrAllowedTagExclusionPatterns",
+            prop: "JellyseerrAllowedTagExclusionPatterns",
+            type: "textarea",
+            rows: 3,
+            label: "Ignore matching allowed tags for Seerr",
+            placeholder: "^JE Arr Tag: \\d+-.+$",
+            desc: "Enter one .NET regular expression per line. All Seerr and TMDB parental checks in JE (searches, details, requests and lookups) ignore any allowed tag that matches a pattern for any viewer. Matching ignores case. Leave blank to use all allowed tags. If a line is not a valid pattern, every allowed tag applies and the server log names the line.<br/>Jellyfin library rules, blocked tags and rating limits still apply."
+          },
+          {
             id: "jellyseerrSearchExcludeLibraryItems",
             prop: "JellyseerrSearchExcludeLibraryItems",
             type: "toggle",
@@ -2885,6 +2894,7 @@
    *  { id: 'jellyseerrUrlMappings', type: 'textarea' }
    *  { id: 'validateSeerrMappingsBtn', type: 'button' }
    *  { id: 'jellyseerrShowSearchResults', type: 'toggle' }
+   *  { id: 'jellyseerrAllowedTagExclusionPatterns', type: 'textarea' }
    *  { id: 'jellyseerrSearchExcludeLibraryItems', type: 'toggle' }
    *  { id: 'showCollectionsInSearch', type: 'toggle' }
    *  { id: 'jellyseerrEnable4kRequests', type: 'toggle' }
