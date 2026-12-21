@@ -7860,8 +7860,9 @@
       "paths": [
         "Jellyfin.Plugin.JellyfinEnhanced/js/extras/active-streams.js"
       ],
-      "status": "pending",
-      "rewriteCommits": []
+      "status": "ported",
+      "rewriteCommits": [],
+      "notes": "Ported: the Active Streams panel labels a DirectStream session Direct Stream (translated, activity_direct_stream) with upstream's je-as-badge-stream colours. This tree's badges come from the exported sessionBadges(session), which now takes the panel's translate function as an optional second argument (it falls back to the English label). Upstream has no test; added one in chrome-streams.test.mjs."
     },
     {
       "sha": "c917329b018b660444891b881a6d2c3bc479311d",
