@@ -82,11 +82,13 @@ public sealed class BootstrapPublicConfig
     public required bool ShowEditionTag { get; init; }
     public required bool ShowRuntimeTag { get; init; }
     public required bool ShowVersionsTag { get; init; }
+    public required bool ShowBitrateTag { get; init; }
     public required bool ShowAspectRatioTag { get; init; }
     public required bool ShowFrameRateTag { get; init; }
     public required int EditionTagOrder { get; init; }
     public required int RuntimeTagOrder { get; init; }
     public required int VersionsTagOrder { get; init; }
+    public required int BitrateTagOrder { get; init; }
     public required int AspectRatioTagOrder { get; init; }
     public required int FrameRateTagOrder { get; init; }
     public required bool ShowLowQualitySourceTag { get; init; }

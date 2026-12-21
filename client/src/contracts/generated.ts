@@ -130,6 +130,7 @@ export interface BootstrapPublicConfig {
   "AwardsTagsLetterboxd": boolean;
   "AwardsTagsOscar": boolean;
   "AwardsTagsPosition": string;
+  "BitrateTagOrder": number;
   "BookmarksEnabled": boolean;
   "BookmarksUseCustomTabs": boolean;
   "BookmarksUseNativeTab": boolean;
@@ -329,6 +330,7 @@ export interface BootstrapPublicConfig {
   "ShowAudioInfoTag": boolean;
   "ShowAudioLanguages": boolean;
   "ShowAwards": boolean;
+  "ShowBitrateTag": boolean;
   "ShowCollectionsInSearch": boolean;
   "ShowDownloadsInRequests": boolean;
   "ShowDynamicRangeTag": boolean;
@@ -447,6 +449,7 @@ export interface BootstrapSettings {
   "AutoSkipRecap": boolean;
   "AwardsTagsEnabled": boolean;
   "AwardsTagsPosition": string;
+  "BitrateTagOrder": number | null;
   "CalendarDefaultViewMode": string;
   "CalendarDisplayMode": string;
   "CustomSubtitleBgColor": string;
@@ -519,6 +522,7 @@ export interface BootstrapSettings {
   "ShowAspectRatioTag": boolean | null;
   "ShowAudioInfoTag": boolean;
   "ShowAudioLanguages": boolean;
+  "ShowBitrateTag": boolean | null;
   "ShowDynamicRangeTag": boolean;
   "ShowEditionTag": boolean | null;
   "ShowFileSizes": boolean;
@@ -638,6 +642,7 @@ export interface JellyfinEnhancedUserSettings {
   "AutoSkipRecap": boolean;
   "AwardsTagsEnabled": boolean;
   "AwardsTagsPosition": string;
+  "BitrateTagOrder": number | null;
   "CalendarDefaultViewMode": string;
   "CalendarDisplayMode": string;
   "CustomSubtitleBgColor": string;
@@ -709,6 +714,7 @@ export interface JellyfinEnhancedUserSettings {
   "ShowAspectRatioTag": boolean | null;
   "ShowAudioInfoTag": boolean;
   "ShowAudioLanguages": boolean;
+  "ShowBitrateTag": boolean | null;
   "ShowDynamicRangeTag": boolean;
   "ShowEditionTag": boolean | null;
   "ShowFileSizes": boolean;

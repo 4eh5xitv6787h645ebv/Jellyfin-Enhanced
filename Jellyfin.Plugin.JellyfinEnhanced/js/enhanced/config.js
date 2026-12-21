@@ -1538,6 +1538,9 @@
           "AwardsTagsPosition": {
             "type": "string"
           },
+          "BitrateTagOrder": {
+            "type": "integer"
+          },
           "BookmarksEnabled": {
             "type": "boolean"
           },
@@ -2158,6 +2161,9 @@
           "ShowAwards": {
             "type": "boolean"
           },
+          "ShowBitrateTag": {
+            "type": "boolean"
+          },
           "ShowCollectionsInSearch": {
             "type": "boolean"
           },
@@ -2550,6 +2556,7 @@
           "AwardsTagsLetterboxd",
           "AwardsTagsOscar",
           "AwardsTagsPosition",
+          "BitrateTagOrder",
           "BookmarksEnabled",
           "BookmarksUseCustomTabs",
           "BookmarksUseNativeTab",
@@ -2749,6 +2756,7 @@
           "ShowAudioInfoTag",
           "ShowAudioLanguages",
           "ShowAwards",
+          "ShowBitrateTag",
           "ShowCollectionsInSearch",
           "ShowDownloadsInRequests",
           "ShowDynamicRangeTag",
@@ -3302,6 +3310,16 @@
           "AwardsTagsPosition": {
             "type": "string"
           },
+          "BitrateTagOrder": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "CalendarDefaultViewMode": {
             "type": "string"
           },
@@ -3643,6 +3661,16 @@
           "ShowAudioLanguages": {
             "type": "boolean"
           },
+          "ShowBitrateTag": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "ShowDynamicRangeTag": {
             "type": "boolean"
           },
@@ -3978,6 +4006,7 @@
           "AutoSkipRecap",
           "AwardsTagsEnabled",
           "AwardsTagsPosition",
+          "BitrateTagOrder",
           "CalendarDefaultViewMode",
           "CalendarDisplayMode",
           "CustomSubtitleBgColor",
@@ -4050,6 +4079,7 @@
           "ShowAspectRatioTag",
           "ShowAudioInfoTag",
           "ShowAudioLanguages",
+          "ShowBitrateTag",
           "ShowDynamicRangeTag",
           "ShowEditionTag",
           "ShowFileSizes",
@@ -4352,6 +4382,16 @@
           },
           "AwardsTagsPosition": {
             "type": "string"
+          },
+          "BitrateTagOrder": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
           },
           "CalendarDefaultViewMode": {
             "type": "string"
@@ -4691,6 +4731,16 @@
           "ShowAudioLanguages": {
             "type": "boolean"
           },
+          "ShowBitrateTag": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "ShowDynamicRangeTag": {
             "type": "boolean"
           },
@@ -5026,6 +5076,7 @@
           "AutoSkipRecap",
           "AwardsTagsEnabled",
           "AwardsTagsPosition",
+          "BitrateTagOrder",
           "CalendarDefaultViewMode",
           "CalendarDisplayMode",
           "CustomSubtitleBgColor",
@@ -5097,6 +5148,7 @@
           "ShowAspectRatioTag",
           "ShowAudioInfoTag",
           "ShowAudioLanguages",
+          "ShowBitrateTag",
           "ShowDynamicRangeTag",
           "ShowEditionTag",
           "ShowFileSizes",
@@ -5401,10 +5453,12 @@
     "showAspectRatioTag",
     "showFrameRateTag",
     "showVersionsTag",
+    "showBitrateTag",
     "runtimeTagOrder",
     "aspectRatioTagOrder",
     "frameRateTagOrder",
     "versionsTagOrder",
+    "bitrateTagOrder",
     "qualityAudioDisplayMode",
     "qualityVideoCodecDisplayMode",
     "qualityHdrDisplayMode",
@@ -5512,6 +5566,8 @@
       frameRateTagOrder: 10,
       showVersionsTag: false,
       versionsTagOrder: 11,
+      showBitrateTag: false,
+      bitrateTagOrder: 12,
       showLowQualitySourceTag: false,
       resolutionTagOrder: 1,
       sourceTagOrder: 2,

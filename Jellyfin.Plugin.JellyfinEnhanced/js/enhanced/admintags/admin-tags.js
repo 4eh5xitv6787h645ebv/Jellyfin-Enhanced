@@ -1588,6 +1588,8 @@
     "FrameRateTagOrder",
     "ShowVersionsTag",
     "VersionsTagOrder",
+    "ShowBitrateTag",
+    "BitrateTagOrder",
     "ShowLowQualitySourceTag",
     "ShowDynamicRangeTag",
     "ShowSpecialFormatTag",

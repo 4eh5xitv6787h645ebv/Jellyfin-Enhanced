@@ -5507,11 +5507,12 @@
         "tests/frontend/features/features-admin-tags-page-groups.test.mjs",
         "tests/frontend/features/features-quality-display.test.mjs"
       ],
-      "status": "pending",
+      "status": "ported",
       "rewriteCommits": [],
       "unmappedPaths": [
         "Jellyfin.Plugin.JellyfinEnhanced/Controllers/JellyfinEnhancedController.cs"
-      ]
+      ],
+      "notes": "Server hunks apply at their moved paths (Shared/MediaTags, Shared/MediaTags/PosterTags, Features/MediaTags/PosterTags/Rendering, Shared/SpoilerGuard, TagHiddenRules.cs for upstream's TagHiddenValues); the bootstrap, settings defaults and item-data sites are JePlatformController.Bootstrap.cs, JeSettingsController.cs, Shared/Settings/SettingsDefaults.cs and JeMediaTagsController.TagCache.cs. Tag-cache schema 53 and client naming version 27 as upstream. Client: the bitrate helpers and versionCount moved to types/quality/version-facts.ts and the panel's quality categories to settings/quality-cats.ts, so quality-rules.ts and ui-panel-tag-editor.ts shrink under their size baselines (lowered); a comment in TagCacheService.cs is rewrapped so the allow-listed file does not grow. Upstream tests applied (portable field count 90 to 92 here)."
     },
     {
       "sha": "948f478f407ec1b09f2dec25ed428f4c35e86578",

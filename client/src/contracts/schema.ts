@@ -1505,6 +1505,9 @@ export const bootstrapSchema = {
         "AwardsTagsPosition": {
           "type": "string"
         },
+        "BitrateTagOrder": {
+          "type": "integer"
+        },
         "BookmarksEnabled": {
           "type": "boolean"
         },
@@ -2125,6 +2128,9 @@ export const bootstrapSchema = {
         "ShowAwards": {
           "type": "boolean"
         },
+        "ShowBitrateTag": {
+          "type": "boolean"
+        },
         "ShowCollectionsInSearch": {
           "type": "boolean"
         },
@@ -2517,6 +2523,7 @@ export const bootstrapSchema = {
         "AwardsTagsLetterboxd",
         "AwardsTagsOscar",
         "AwardsTagsPosition",
+        "BitrateTagOrder",
         "BookmarksEnabled",
         "BookmarksUseCustomTabs",
         "BookmarksUseNativeTab",
@@ -2716,6 +2723,7 @@ export const bootstrapSchema = {
         "ShowAudioInfoTag",
         "ShowAudioLanguages",
         "ShowAwards",
+        "ShowBitrateTag",
         "ShowCollectionsInSearch",
         "ShowDownloadsInRequests",
         "ShowDynamicRangeTag",
@@ -3269,6 +3277,16 @@ export const bootstrapSchema = {
         "AwardsTagsPosition": {
           "type": "string"
         },
+        "BitrateTagOrder": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
         "CalendarDefaultViewMode": {
           "type": "string"
         },
@@ -3610,6 +3628,16 @@ export const bootstrapSchema = {
         "ShowAudioLanguages": {
           "type": "boolean"
         },
+        "ShowBitrateTag": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
         "ShowDynamicRangeTag": {
           "type": "boolean"
         },
@@ -3945,6 +3973,7 @@ export const bootstrapSchema = {
         "AutoSkipRecap",
         "AwardsTagsEnabled",
         "AwardsTagsPosition",
+        "BitrateTagOrder",
         "CalendarDefaultViewMode",
         "CalendarDisplayMode",
         "CustomSubtitleBgColor",
@@ -4017,6 +4046,7 @@ export const bootstrapSchema = {
         "ShowAspectRatioTag",
         "ShowAudioInfoTag",
         "ShowAudioLanguages",
+        "ShowBitrateTag",
         "ShowDynamicRangeTag",
         "ShowEditionTag",
         "ShowFileSizes",
@@ -4319,6 +4349,16 @@ export const bootstrapSchema = {
         },
         "AwardsTagsPosition": {
           "type": "string"
+        },
+        "BitrateTagOrder": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
         },
         "CalendarDefaultViewMode": {
           "type": "string"
@@ -4658,6 +4698,16 @@ export const bootstrapSchema = {
         "ShowAudioLanguages": {
           "type": "boolean"
         },
+        "ShowBitrateTag": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
         "ShowDynamicRangeTag": {
           "type": "boolean"
         },
@@ -4993,6 +5043,7 @@ export const bootstrapSchema = {
         "AutoSkipRecap",
         "AwardsTagsEnabled",
         "AwardsTagsPosition",
+        "BitrateTagOrder",
         "CalendarDefaultViewMode",
         "CalendarDisplayMode",
         "CustomSubtitleBgColor",
@@ -5064,6 +5115,7 @@ export const bootstrapSchema = {
         "ShowAspectRatioTag",
         "ShowAudioInfoTag",
         "ShowAudioLanguages",
+        "ShowBitrateTag",
         "ShowDynamicRangeTag",
         "ShowEditionTag",
         "ShowFileSizes",
