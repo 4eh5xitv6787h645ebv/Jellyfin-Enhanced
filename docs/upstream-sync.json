@@ -6599,8 +6599,9 @@
       "paths": [
         "docs/advanced/api.md"
       ],
-      "status": "pending",
-      "rewriteCommits": []
+      "status": "ported",
+      "rewriteCommits": [],
+      "notes": "The same two rows in docs/advanced/api.md; the entry counts are this tree's (230 to 231, as in 253bdf78's commit here) rather than upstream's 239 to 240."
     },
     {
       "sha": "994a86400af7a4ce564da0156030891eeeec2e7b",
