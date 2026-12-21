@@ -86,7 +86,7 @@ export function createServiceStatus(m: ServiceStatusDeps) {
                     return u;
                 }).then(function(response) {
                     const u = asObject(response);
-                    done({ remaining: typeof u.RemainingMonth === 'number' ? u.RemainingMonth : null, limit: num(u.LimitMonth) || 5000 });
+                    done({ remaining: typeof u.RemainingMonth === 'number' ? u.RemainingMonth : null, limit: num(u.LimitMonth) || 1000 });
                 }).catch(function() { done({ error: 'Could not read DoesTheDogDie usage' }); });
             }
         }

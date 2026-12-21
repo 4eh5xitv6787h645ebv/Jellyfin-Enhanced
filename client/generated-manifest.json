@@ -1067,7 +1067,7 @@
       "manifest": "client/html-entries/admin-config.json",
       "template": "client/html/admin-config/configPage.html",
       "templateSha256": "1658e997520121a1dc433b649f058df7bf5bafb251e66c318af8ae9bfd0f5897",
-      "outputSha256": "8d548f5822e7d70c1f0171130b492509ba8f079a883b6a99821c84d34ab94a30",
+      "outputSha256": "853c1561649d7d84007b386f7bea50aea6b9250f19a769f771180fc85c72c72b",
       "scripts": [
         {
           "name": "startup",
@@ -1084,7 +1084,7 @@
           "name": "main",
           "scriptIndex": 1,
           "source": "client/src/admin/config/page-entry.ts",
-          "sha256": "6e5e9cf6d644c7449b1e3333919fe80ae035240606de618d3b46e1b6b6dc8f46",
+          "sha256": "083fa79c0af828ffbba68ae9e3d288e65a926e40a3c9d27f28b1b5310e61a481",
           "inputs": {
             "client/src/admin/config/domain/config-values.ts": "f3cedf83c98e3161b8ea7756ef64af837556c7af3f4ee514c4ca278fa46e880a",
             "client/src/admin/config/domain/config.ts": "9d01375f8e8fae1d4daba8d3b517bba38697fc32aad5926b57966703fa313e01",
@@ -1130,7 +1130,7 @@
             "client/src/admin/config/page/regions.ts": "c81a071ae15d657c51b25ac5ba7dd9397b6cb6de3a6278bb08f7bad3eaeaeeff",
             "client/src/admin/config/page/save.ts": "e117cdb7fc617f1c405b1034c1b7177522fe15aff264ab042dc5385d85624ca6",
             "client/src/admin/config/page/search.ts": "75256d3671da9e32fa0214c8f3df8a5c2d2e8e47cc3a4d87294309f0253df9a3",
-            "client/src/admin/config/page/service-status.ts": "fa20d4376ee75ab5b20d1c97b726db287094d00f8ffcf566d8022917ecca83c5",
+            "client/src/admin/config/page/service-status.ts": "4b53a5ae0b14ceec716d2bf26964d49dc404386293599332ae8b5c9387386fb6",
             "client/src/admin/config/page/shortcuts.ts": "43348956b860bc0acbab2fb59e21d57b6d94c399dac410c318fe97132e41b09c",
             "client/src/admin/config/page/spoiler.ts": "3d77e59c4b9159cbbfe8eaf00469de839792f2c7db9d533b684e01c86ebd7820",
             "client/src/admin/config/page/tabs.ts": "7d87198441268534d7040d1c400828930308c5d85513279ff26ab147063c7cc2",
@@ -1325,8 +1325,8 @@
   "outputs": {
     "Jellyfin.Plugin.JellyfinEnhanced/Configuration/admin/per-user.js.map": "075994e0447f8e659d47daf4c0b96abe1d9338feea3fd2414b657e3f2b98b4c1",
     "Jellyfin.Plugin.JellyfinEnhanced/Configuration/admin/per-user.js": "b00eb1d7b9cb1d19e06ed574fa4f2751a703df2779dc539ff984ec130aecbf59",
-    "Jellyfin.Plugin.JellyfinEnhanced/Configuration/admin/sections.js.map": "0b60525ceceb52554f24638225c143fa88788983dfbd25b971bb61eb33d12d0e",
-    "Jellyfin.Plugin.JellyfinEnhanced/Configuration/admin/sections.js": "3f2a1e48d9b2e55563bbf0cb924a3d9505844d0d20d61968afd1ecf949745900",
+    "Jellyfin.Plugin.JellyfinEnhanced/Configuration/admin/sections.js.map": "13c20893839a84c1d9b944eb763b1cd0547baeb48774f5c605598f42b1ed76ec",
+    "Jellyfin.Plugin.JellyfinEnhanced/Configuration/admin/sections.js": "dabda25fde18fc5a3aa2578e7fda7f15688d9bed88aeb5a254a63d3eb3eda55c",
     "Jellyfin.Plugin.JellyfinEnhanced/Configuration/jeAdmin.js.map": "29029a55e90b835744fb74b0420fa525d00c21de534c4829d6da0d09341c5c60",
     "Jellyfin.Plugin.JellyfinEnhanced/Configuration/jeAdmin.js": "ee04bb6f46449914046112c01a3a00463034397f1a18d735dd15aa61791606bf",
     "Jellyfin.Plugin.JellyfinEnhanced/js/arr/arr-links.js.map": "9ed126db9a9d168f28a7b0c5a8c9a0a1a37d29e7b5ab5edf146304f56a3b8be3",
@@ -2111,7 +2111,7 @@
     "Jellyfin.Plugin.JellyfinEnhanced/min/js/tags/tag-styles.js": "9f2dc55268ee097135b731220760ed974da4d8057b929b0abae4130b7305174e",
     "Jellyfin.Plugin.JellyfinEnhanced/min/js/tags/userreviewtags.js.map": "3e2aff4067994cc826ae1f0847c628a6e4e760eac6a3eaad1ff18214accca62b",
     "Jellyfin.Plugin.JellyfinEnhanced/min/js/tags/userreviewtags.js": "0dfda75266bb34405fbcd426bb0f9287a1f272c9d50b1836d1f9f1d42a8aab1f",
-    "Jellyfin.Plugin.JellyfinEnhanced/Configuration/configPage.html": "8d548f5822e7d70c1f0171130b492509ba8f079a883b6a99821c84d34ab94a30",
+    "Jellyfin.Plugin.JellyfinEnhanced/Configuration/configPage.html": "853c1561649d7d84007b386f7bea50aea6b9250f19a769f771180fc85c72c72b",
     "Jellyfin.Plugin.JellyfinEnhanced/Configuration/mediaTagsPage.html": "852a722753d35261a5456aa8e6b30ec435939344335c8ea1741bd836d6c7a691",
     "Jellyfin.Plugin.JellyfinEnhanced/PluginPages/ActivityPage.html": "1cda55a578ba682c73b7049146f5062360e04f5bab8f0ab3a6532579d24f1079",
     "Jellyfin.Plugin.JellyfinEnhanced/PluginPages/BookmarksPage.html": "a42f0099ec8131bb8593ea7537621f53afc44794f74df9a01e190a73c6768012",

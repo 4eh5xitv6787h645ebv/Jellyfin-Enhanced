@@ -8124,8 +8124,9 @@
         "Jellyfin.Plugin.JellyfinEnhanced/Services/DoesTheDogDieService.cs",
         "docs/other/other-features.md"
       ],
-      "status": "pending",
-      "rewriteCommits": []
+      "status": "ported",
+      "rewriteCommits": [],
+      "notes": "As upstream, at the rewrite's paths: the admin description (client/src/admin/config/sections/display.ts), the usage card's fallback limit before the API reports one (client/src/admin/config/page/service-status.ts, 1,000), the service's doc comment (Features/DetailsProviders/Services/DoesTheDogDieService.cs) and docs/other/other-features.md. Difference: docs/other/other-settings.md also said 5,000 and upstream left it as it was; it now says 1,000 too. Tests: upstream has none. New: tests/frontend/admin/config/admin-config-ddd-usage.test.mjs, where the card assumes 1,000 until the API reports a limit and then shows the reported one. The first test failed before the change."
     },
     {
       "sha": "a68ae1626699fee6d6abce75efee526600e848e0",
