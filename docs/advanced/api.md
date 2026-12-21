@@ -481,6 +481,8 @@ The table below gives the `UserSettings` **model defaults** used when properties
 | `WatchProgressMode` | String | `"percentage"` |
 | `WatchProgressTimeFormat` | String | `"hours"` |
 | `ShowFileSizes` | Boolean | `false` |
+| `ShowItemBitrate` | Boolean | `false` |
+| `ItemBitrateMode` | String (`video`, `total`) | `"video"` |
 | `ShowAudioLanguages` | Boolean | `false` |
 | `UseNativePosterTags` | Nullable boolean | `null` |
 | `QualityTagsEnabled` | Boolean | `false` |
@@ -1559,7 +1561,7 @@ Neither configuration endpoint exposes provider API keys. `TmdbEnabled` and `Mdb
     |---|---|
     | `TmdbEnabled`, `EnableCustomSplashScreen`, `ElsewhereEnabled`, `ElsewhereSeasonProviders`, `ElsewhereUseSeerrRegion`, `AutoPauseEnabled`, `AutoResumeEnabled`, `AutoPipEnabled`, `AutoSkipIntro` | Boolean |
     | `AutoSkipOutro`, `AutoSkipRecap`, `AutoSkipPreview`, `AutoSkipCommercial`, `LongPress2xEnabled`, `SubtitleSyncButtonEnabled`, `PipButtonEnabled`, `JumpBackButtonEnabled`, `RandomButtonEnabled`, `RandomIncludeMovies`, `RandomIncludeShows`, `RandomUnwatchedOnly`, `RandomScopeCurrentContainer`, `ShowWatchProgress` | Boolean |
-    | `ShowFileSizes`, `RemoveContinueWatchingEnabled`, `ShowAudioLanguages`, `ShowReviews`, `ShowUserReviews`, `ReviewsExpandedByDefault`, `HideReviewsFromHiddenUsers`, `HideReviewsFromDisabledUsers` | Boolean |
+    | `ShowFileSizes`, `ShowItemBitrate`, `RemoveContinueWatchingEnabled`, `ShowAudioLanguages`, `ShowReviews`, `ShowUserReviews`, `ReviewsExpandedByDefault`, `HideReviewsFromHiddenUsers`, `HideReviewsFromDisabledUsers` | Boolean |
     | `ShowAwards`, `DoesTheDogDieEnabled`, `MdblistEnabled`, `MdblistRatingsEnabled`, `MdblistRatingsShowOnItemDetails`, `MdblistRatingsShowPercentSymbol`, `MdblistRatingsScaleOnPosters`, `ShowReleaseDates`, `ShowUserRatingOnPosters`, `ShowUserRatingDash` | Boolean |
     | `PauseScreenEnabled`, `ShowPlaybackRatingBadge`, `NativePosterTagsEnabled`, `TagStyleWebActive`, `QualityTagsEnabled`, `ShowResolutionTag`, `ShowSourceTag`, `ShowEditionTag`, `ShowLowQualitySourceTag`, `ShowDynamicRangeTag` | Boolean |
     | `ShowSpecialFormatTag`, `ShowVideoCodecTag`, `ShowAudioInfoTag`, `GenreTagsEnabled`, `LanguageTagsEnabled`, `RatingTagsEnabled`, `AgeRatingTagsEnabled`, `PeopleTagsEnabled` | Boolean |

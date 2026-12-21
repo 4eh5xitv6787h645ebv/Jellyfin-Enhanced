@@ -55,6 +55,14 @@
             desc: "Display the file size of each item on item detail pages or collections pages."
           },
           {
+            id: "showItemBitrate",
+            prop: "ShowItemBitrate",
+            type: "toggle",
+            perUser: true,
+            label: "Show bitrate",
+            desc: "Display the video bitrate of movies and episodes on item detail pages. Click it to see the total bitrate of the file."
+          },
+          {
             id: "showAudioLanguages",
             prop: "ShowAudioLanguages",
             type: "toggle",
@@ -2722,6 +2730,7 @@
    *  { id: 'watchProgressDefaultMode', type: 'select' }
    *  { id: 'watchProgressTimeFormat', type: 'select' }
    *  { id: 'showFileSizes', type: 'toggle' }
+   *  { id: 'showItemBitrate', type: 'toggle' }
    *  { id: 'showAudioLanguages', type: 'toggle' }
    *  { id: 'removeContinueWatchingEnabled', type: 'toggle' }
    *  { id: 'useIcons', type: 'toggle' }

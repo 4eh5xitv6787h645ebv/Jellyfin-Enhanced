@@ -139,7 +139,7 @@ export interface MediaLanguage {
     displayName(code: string): string;
 }
 export interface DisplaySettings {
-    showWatchProgress?: boolean; showFileSizes?: boolean; showAudioLanguages?: boolean;
+    showWatchProgress?: boolean; showFileSizes?: boolean; showItemBitrate?: boolean; itemBitrateMode?: string; showAudioLanguages?: boolean;
     peopleTagsEnabled?: boolean; watchProgressMode?: string; watchProgressTimeFormat?: string;
     reviewsExpandedByDefault?: boolean;
 }
@@ -149,6 +149,7 @@ export interface ChipSelection { watchProgress: boolean; fileSize: boolean }
 export interface DetailsFeatures {
     displayWatchProgress?(itemId: string, container: HTMLElement, mediaSourceId?: string | null): Promise<void>;
     displayItemSize?(itemId: string, container: HTMLElement, mediaSourceId?: string | null): Promise<void>;
+    displayItemBitrate?(itemId: string, container: HTMLElement, mediaSourceId?: string | null): Promise<void>;
     displayAudioLanguages?(itemId: string, container: HTMLElement, mediaSourceId?: string | null): Promise<void>;
     prefetchItemStats?(itemId: string, mediaSourceId: string | null, chips: ChipSelection, visit: VisitHandle): void;
     discardItemStatsPrefetch?(visit: VisitHandle): void;

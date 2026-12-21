@@ -42,6 +42,7 @@ namespace Jellyfin.Plugin.JellyfinEnhanced.Shared.Settings
                 WatchProgressMode = string.IsNullOrWhiteSpace(defaultConfig.WatchProgressDefaultMode) ? "percentage" : defaultConfig.WatchProgressDefaultMode,
                 WatchProgressTimeFormat = string.IsNullOrWhiteSpace(defaultConfig.WatchProgressTimeFormat) ? "hours" : defaultConfig.WatchProgressTimeFormat,
                 ShowFileSizes = defaultConfig.ShowFileSizes,
+                ShowItemBitrate = defaultConfig.ShowItemBitrate,
                 ShowAudioLanguages = defaultConfig.ShowAudioLanguages,
                 UseNativePosterTags = null, // Not chosen yet: on while the administrator allows native poster tags.
                 QualityTagsEnabled = defaultConfig.QualityTagsEnabled,

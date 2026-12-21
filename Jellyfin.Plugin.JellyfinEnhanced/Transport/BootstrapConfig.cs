@@ -45,6 +45,7 @@ public sealed class BootstrapPublicConfig
     public required string WatchProgressDefaultMode { get; init; }
     public required string WatchProgressTimeFormat { get; init; }
     public required bool ShowFileSizes { get; init; }
+    public required bool ShowItemBitrate { get; init; }
     public required bool RemoveContinueWatchingEnabled { get; init; }
     public required bool ShowAudioLanguages { get; init; }
     public required List<Shortcut> Shortcuts { get; init; }

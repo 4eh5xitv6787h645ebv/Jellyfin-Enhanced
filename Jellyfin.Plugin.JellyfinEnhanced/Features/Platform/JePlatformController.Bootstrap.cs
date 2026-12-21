@@ -218,6 +218,7 @@ namespace Jellyfin.Plugin.JellyfinEnhanced.Features.Platform
                 WatchProgressDefaultMode = config.WatchProgressDefaultMode,
                 WatchProgressTimeFormat = config.WatchProgressTimeFormat,
                 ShowFileSizes = config.ShowFileSizes,
+                ShowItemBitrate = config.ShowItemBitrate,
                 RemoveContinueWatchingEnabled = config.RemoveContinueWatchingEnabled,
                 ShowAudioLanguages = config.ShowAudioLanguages,
                 Shortcuts = config.Shortcuts,

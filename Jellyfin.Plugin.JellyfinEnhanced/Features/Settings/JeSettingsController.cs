@@ -250,6 +250,7 @@ namespace Jellyfin.Plugin.JellyfinEnhanced.Features.Settings
                 RandomScopeCurrentContainer = defaultConfig.RandomScopeCurrentContainer,
                 ShowWatchProgress = defaultConfig.ShowWatchProgress,
                 ShowFileSizes = defaultConfig.ShowFileSizes,
+                ShowItemBitrate = defaultConfig.ShowItemBitrate,
                 ShowAudioLanguages = defaultConfig.ShowAudioLanguages,
                 UseNativePosterTags = null, // Back to not chosen: on while the administrator allows native poster tags.
                 QualityTagsEnabled = defaultConfig.QualityTagsEnabled,

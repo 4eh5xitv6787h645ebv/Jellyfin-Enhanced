@@ -338,6 +338,7 @@ export interface BootstrapPublicConfig {
   "ShowElsewhereOnJellyseerr": boolean;
   "ShowFileSizes": boolean;
   "ShowFrameRateTag": boolean;
+  "ShowItemBitrate": boolean;
   "ShowLetterboxdLinkAsText": boolean;
   "ShowLowQualitySourceTag": boolean;
   "ShowPlaybackRatingBadge": boolean;
@@ -464,6 +465,7 @@ export interface BootstrapSettings {
   "GenreTagsEnabled": boolean;
   "GenreTagsPosition": string;
   "IsAdmin": boolean;
+  "ItemBitrateMode": string;
   "JumpBackButtonEnabled": boolean;
   "LanguageTagsCountBadge": string;
   "LanguageTagsEnabled": boolean;
@@ -527,6 +529,7 @@ export interface BootstrapSettings {
   "ShowEditionTag": boolean | null;
   "ShowFileSizes": boolean;
   "ShowFrameRateTag": boolean | null;
+  "ShowItemBitrate": boolean;
   "ShowLowQualitySourceTag": boolean | null;
   "ShowRatingInPlayer": boolean;
   "ShowResolutionTag": boolean;
@@ -656,6 +659,7 @@ export interface JellyfinEnhancedUserSettings {
   "FrameRateTagOrder": number | null;
   "GenreTagsEnabled": boolean;
   "GenreTagsPosition": string;
+  "ItemBitrateMode": string;
   "JumpBackButtonEnabled": boolean;
   "LanguageTagsCountBadge": string;
   "LanguageTagsEnabled": boolean;
@@ -719,6 +723,7 @@ export interface JellyfinEnhancedUserSettings {
   "ShowEditionTag": boolean | null;
   "ShowFileSizes": boolean;
   "ShowFrameRateTag": boolean | null;
+  "ShowItemBitrate": boolean;
   "ShowLowQualitySourceTag": boolean | null;
   "ShowRatingInPlayer": boolean;
   "ShowResolutionTag": boolean;

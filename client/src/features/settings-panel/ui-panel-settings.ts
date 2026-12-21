@@ -22,6 +22,7 @@ type PresetType = 'style' | 'font-size' | 'font-family' | 'text-effect';
 
 /** Panel toggles of the poster tag groups the layout controller places. */
 const TAG_GROUP_TOGGLES = ['qualityTagsToggle', 'genreTagsToggle', 'languageTagsToggle', 'ratingTagsToggle', 'ageRatingTagsToggle', 'statusTagsToggle', 'awardsTagsToggle', 'logoTagsToggle', 'customTagsToggle'];
+const DETAIL_CHIP_TOGGLES: Readonly<Record<string, string>> = { showWatchProgressToggle: 'watchProgress', showFileSizesToggle: 'fileSize', showItemBitrateToggle: 'bitrate', showAudioLanguagesToggle: 'audioLanguage' }; // details-page chips, removed when switched off
 
 /** Whether any server tag-cache entry carries logos. */
 const anyEntryHasLogos = (entries: Iterable<unknown>): boolean => {
@@ -242,9 +243,7 @@ export function installUiPanelSettings(JE: Deps, featureCtx = settingsPanelConte
                 }
                 JE.toast(toastMessage);
                 if (id === 'randomButtonToggle') JE.addRandomButton(); else if (id === 'subtitleSyncButtonEnabled') featureCtx.peer('addSubtitleSyncButton')?.(); else if (id === 'pipButtonEnabled' || id === 'jumpBackButtonEnabled') featureCtx.peer('addPlayerButtons')?.();
-                if (id === 'showWatchProgressToggle' && !checked) document.querySelectorAll('.mediaInfoItem-watchProgress').forEach(el => el.remove());
-                if (id === 'showFileSizesToggle' && !checked) document.querySelectorAll('.mediaInfoItem-fileSize').forEach(el => el.remove());
-                if (id === 'showAudioLanguagesToggle' && !checked) document.querySelectorAll('.mediaInfoItem-audioLanguage').forEach(el => el.remove());
+                if (!checked && DETAIL_CHIP_TOGGLES[id]) document.querySelectorAll(`.mediaInfoItem-${DETAIL_CHIP_TOGGLES[id]}`).forEach(el => el.remove());
                 resetAutoCloseTimer();
             });
         };
@@ -272,6 +271,7 @@ export function installUiPanelSettings(JE: Deps, featureCtx = settingsPanelConte
         addSelectListener('watchProgressModeSelect', 'watchProgressMode');
         addSelectListener('watchProgressTimeFormatSelect', 'watchProgressTimeFormat');
         addSettingToggleListener('showFileSizesToggle', 'showFileSizes', 'feature_file_size_display');
+        addSettingToggleListener('showItemBitrateToggle', 'showItemBitrate', 'feature_bitrate_display');
         addSettingToggleListener('showAudioLanguagesToggle', 'showAudioLanguages', 'feature_audio_language_display');
         addSettingToggleListener('removeContinueWatchingToggle', 'removeContinueWatchingEnabled', 'feature_remove_continue_watching');
         document.getElementById('nativePosterTagsToggle')?.addEventListener('change', (event) => {

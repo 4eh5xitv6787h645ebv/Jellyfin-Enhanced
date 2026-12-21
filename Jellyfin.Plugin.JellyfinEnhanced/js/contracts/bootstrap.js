@@ -2155,6 +2155,9 @@
           "ShowFrameRateTag": {
             "type": "boolean"
           },
+          "ShowItemBitrate": {
+            "type": "boolean"
+          },
           "ShowLetterboxdLinkAsText": {
             "type": "boolean"
           },
@@ -2734,6 +2737,7 @@
           "ShowElsewhereOnJellyseerr",
           "ShowFileSizes",
           "ShowFrameRateTag",
+          "ShowItemBitrate",
           "ShowLetterboxdLinkAsText",
           "ShowLowQualitySourceTag",
           "ShowPlaybackRatingBadge",
@@ -3353,6 +3357,9 @@
           "IsAdmin": {
             "type": "boolean"
           },
+          "ItemBitrateMode": {
+            "type": "string"
+          },
           "JumpBackButtonEnabled": {
             "type": "boolean"
           },
@@ -3666,6 +3673,9 @@
                 "type": "null"
               }
             ]
+          },
+          "ShowItemBitrate": {
+            "type": "boolean"
           },
           "ShowLowQualitySourceTag": {
             "anyOf": [
@@ -3991,6 +4001,7 @@
           "GenreTagsEnabled",
           "GenreTagsPosition",
           "IsAdmin",
+          "ItemBitrateMode",
           "JumpBackButtonEnabled",
           "LanguageTagsCountBadge",
           "LanguageTagsEnabled",
@@ -4054,6 +4065,7 @@
           "ShowEditionTag",
           "ShowFileSizes",
           "ShowFrameRateTag",
+          "ShowItemBitrate",
           "ShowLowQualitySourceTag",
           "ShowRatingInPlayer",
           "ShowResolutionTag",
@@ -4423,6 +4435,9 @@
           "GenreTagsPosition": {
             "type": "string"
           },
+          "ItemBitrateMode": {
+            "type": "string"
+          },
           "JumpBackButtonEnabled": {
             "type": "boolean"
           },
@@ -4736,6 +4751,9 @@
                 "type": "null"
               }
             ]
+          },
+          "ShowItemBitrate": {
+            "type": "boolean"
           },
           "ShowLowQualitySourceTag": {
             "anyOf": [
@@ -5060,6 +5078,7 @@
           "FrameRateTagOrder",
           "GenreTagsEnabled",
           "GenreTagsPosition",
+          "ItemBitrateMode",
           "JumpBackButtonEnabled",
           "LanguageTagsCountBadge",
           "LanguageTagsEnabled",
@@ -5123,6 +5142,7 @@
           "ShowEditionTag",
           "ShowFileSizes",
           "ShowFrameRateTag",
+          "ShowItemBitrate",
           "ShowLowQualitySourceTag",
           "ShowRatingInPlayer",
           "ShowResolutionTag",

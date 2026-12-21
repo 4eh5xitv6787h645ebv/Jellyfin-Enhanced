@@ -5558,11 +5558,12 @@
         "tests/frontend/features/features-media-info.test.mjs",
         "tests/frontend/features/features-tag-styles.test.mjs"
       ],
-      "status": "pending",
+      "status": "ported",
       "rewriteCommits": [],
       "unmappedPaths": [
         "Jellyfin.Plugin.JellyfinEnhanced/Controllers/JellyfinEnhancedController.cs"
-      ]
+      ],
+      "notes": "Chip in client/src/features/details-providers/media-info.ts (displayItemBitrate; formatBitrate and BITRATE_MODES in media-info-domain.ts), reading the version through the details wire decoder, which now keeps a source's Bitrate and a stream's BitRate; the chip is built with DOM nodes, not markup. Dispatch in details-page.ts. Panel row in settings-panel/ui-panel-template.ts names the theme colours through the panel's --je-panel-box and --je-panel-toggle-accent properties (as the Subtitle Sync row), so the escape and CSS guards gain nothing; ui-panel-settings.ts removes switched-off chips from one table so the file keeps its size baseline. Server defaults in JePlatformController.Bootstrap.cs, JeSettingsController.cs and Shared/Settings/SettingsDefaults.cs. Upstream tests applied; the rewrite's settings-panel test and admin fixture list the new control."
     },
     {
       "sha": "e7182591abd14c8beb9a6f440c06a9bc50752104",

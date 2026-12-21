@@ -4939,6 +4939,14 @@
     },
     {
       "class": "PluginConfiguration",
+      "name": "ShowItemBitrate",
+      "type": "bool",
+      "initializer": null,
+      "constructor_assignment": "false",
+      "file": "Jellyfin.Plugin.JellyfinEnhanced/Configuration/PluginConfiguration.cs"
+    },
+    {
+      "class": "PluginConfiguration",
       "name": "RemoveContinueWatchingEnabled",
       "type": "bool",
       "initializer": null,
@@ -9251,6 +9259,22 @@
     },
     {
       "class": "JellyfinEnhancedUserSettings",
+      "name": "ShowItemBitrate",
+      "type": "bool",
+      "initializer": null,
+      "constructor_assignment": null,
+      "file": "Jellyfin.Plugin.JellyfinEnhanced/Configuration/UserConfiguration.cs"
+    },
+    {
+      "class": "JellyfinEnhancedUserSettings",
+      "name": "ItemBitrateMode",
+      "type": "string",
+      "initializer": "\"video\"",
+      "constructor_assignment": null,
+      "file": "Jellyfin.Plugin.JellyfinEnhanced/Configuration/UserConfiguration.cs"
+    },
+    {
+      "class": "JellyfinEnhancedUserSettings",
       "name": "ShowAudioLanguages",
       "type": "bool",
       "initializer": null,
@@ -11536,7 +11560,7 @@
     "build_targets": 1,
     "files": 573,
     "routes": 230,
-    "configuration_properties": 810,
+    "configuration_properties": 813,
     "storage_references": 101,
     "scheduled_tasks": 17,
     "locales": 33

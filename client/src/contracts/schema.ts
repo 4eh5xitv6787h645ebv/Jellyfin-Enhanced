@@ -2152,6 +2152,9 @@ export const bootstrapSchema = {
         "ShowFrameRateTag": {
           "type": "boolean"
         },
+        "ShowItemBitrate": {
+          "type": "boolean"
+        },
         "ShowLetterboxdLinkAsText": {
           "type": "boolean"
         },
@@ -2731,6 +2734,7 @@ export const bootstrapSchema = {
         "ShowElsewhereOnJellyseerr",
         "ShowFileSizes",
         "ShowFrameRateTag",
+        "ShowItemBitrate",
         "ShowLetterboxdLinkAsText",
         "ShowLowQualitySourceTag",
         "ShowPlaybackRatingBadge",
@@ -3350,6 +3354,9 @@ export const bootstrapSchema = {
         "IsAdmin": {
           "type": "boolean"
         },
+        "ItemBitrateMode": {
+          "type": "string"
+        },
         "JumpBackButtonEnabled": {
           "type": "boolean"
         },
@@ -3663,6 +3670,9 @@ export const bootstrapSchema = {
               "type": "null"
             }
           ]
+        },
+        "ShowItemBitrate": {
+          "type": "boolean"
         },
         "ShowLowQualitySourceTag": {
           "anyOf": [
@@ -3988,6 +3998,7 @@ export const bootstrapSchema = {
         "GenreTagsEnabled",
         "GenreTagsPosition",
         "IsAdmin",
+        "ItemBitrateMode",
         "JumpBackButtonEnabled",
         "LanguageTagsCountBadge",
         "LanguageTagsEnabled",
@@ -4051,6 +4062,7 @@ export const bootstrapSchema = {
         "ShowEditionTag",
         "ShowFileSizes",
         "ShowFrameRateTag",
+        "ShowItemBitrate",
         "ShowLowQualitySourceTag",
         "ShowRatingInPlayer",
         "ShowResolutionTag",
@@ -4420,6 +4432,9 @@ export const bootstrapSchema = {
         "GenreTagsPosition": {
           "type": "string"
         },
+        "ItemBitrateMode": {
+          "type": "string"
+        },
         "JumpBackButtonEnabled": {
           "type": "boolean"
         },
@@ -4733,6 +4748,9 @@ export const bootstrapSchema = {
               "type": "null"
             }
           ]
+        },
+        "ShowItemBitrate": {
+          "type": "boolean"
         },
         "ShowLowQualitySourceTag": {
           "anyOf": [
@@ -5057,6 +5075,7 @@ export const bootstrapSchema = {
         "FrameRateTagOrder",
         "GenreTagsEnabled",
         "GenreTagsPosition",
+        "ItemBitrateMode",
         "JumpBackButtonEnabled",
         "LanguageTagsCountBadge",
         "LanguageTagsEnabled",
@@ -5120,6 +5139,7 @@ export const bootstrapSchema = {
         "ShowEditionTag",
         "ShowFileSizes",
         "ShowFrameRateTag",
+        "ShowItemBitrate",
         "ShowLowQualitySourceTag",
         "ShowRatingInPlayer",
         "ShowResolutionTag",

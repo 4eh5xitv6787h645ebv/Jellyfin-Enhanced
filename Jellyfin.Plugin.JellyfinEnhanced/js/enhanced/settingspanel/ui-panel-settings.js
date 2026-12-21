@@ -137,6 +137,7 @@
 
   // client/src/features/settings-panel/ui-panel-settings.ts
   var TAG_GROUP_TOGGLES = ["qualityTagsToggle", "genreTagsToggle", "languageTagsToggle", "ratingTagsToggle", "ageRatingTagsToggle", "statusTagsToggle", "awardsTagsToggle", "logoTagsToggle", "customTagsToggle"];
+  var DETAIL_CHIP_TOGGLES = { showWatchProgressToggle: "watchProgress", showFileSizesToggle: "fileSize", showItemBitrateToggle: "bitrate", showAudioLanguagesToggle: "audioLanguage" };
   var anyEntryHasLogos = (entries) => {
     for (const entry of entries) {
       const logos = entry !== null && typeof entry === "object" ? Reflect.get(entry, "Logos") : void 0;
@@ -328,9 +329,7 @@
           if (id === "randomButtonToggle") JE.addRandomButton();
           else if (id === "subtitleSyncButtonEnabled") featureCtx.peer("addSubtitleSyncButton")?.();
           else if (id === "pipButtonEnabled" || id === "jumpBackButtonEnabled") featureCtx.peer("addPlayerButtons")?.();
-          if (id === "showWatchProgressToggle" && !checked) document.querySelectorAll(".mediaInfoItem-watchProgress").forEach((el) => el.remove());
-          if (id === "showFileSizesToggle" && !checked) document.querySelectorAll(".mediaInfoItem-fileSize").forEach((el) => el.remove());
-          if (id === "showAudioLanguagesToggle" && !checked) document.querySelectorAll(".mediaInfoItem-audioLanguage").forEach((el) => el.remove());
+          if (!checked && DETAIL_CHIP_TOGGLES[id]) document.querySelectorAll(`.mediaInfoItem-${DETAIL_CHIP_TOGGLES[id]}`).forEach((el) => el.remove());
           resetAutoCloseTimer();
         });
       };
@@ -354,6 +353,7 @@
       addSelectListener("watchProgressModeSelect", "watchProgressMode");
       addSelectListener("watchProgressTimeFormatSelect", "watchProgressTimeFormat");
       addSettingToggleListener("showFileSizesToggle", "showFileSizes", "feature_file_size_display");
+      addSettingToggleListener("showItemBitrateToggle", "showItemBitrate", "feature_bitrate_display");
       addSettingToggleListener("showAudioLanguagesToggle", "showAudioLanguages", "feature_audio_language_display");
       addSettingToggleListener("removeContinueWatchingToggle", "removeContinueWatchingEnabled", "feature_remove_continue_watching");
       document.getElementById("nativePosterTagsToggle")?.addEventListener("change", (event) => {

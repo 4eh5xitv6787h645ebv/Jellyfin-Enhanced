@@ -80,6 +80,7 @@ export const PER_USER_PROPS: readonly string[] = [
     'ShowEditionTag',
     'ShowFileSizes',
     'ShowFrameRateTag',
+    'ShowItemBitrate',
     'ShowLowQualitySourceTag',
     'ShowRatingInPlayer',
     'ShowResolutionTag',
