@@ -4693,8 +4693,9 @@
       "paths": [
         "Jellyfin.Plugin.JellyfinEnhanced/js/locales/ (32 files)"
       ],
-      "status": "pending",
-      "rewriteCommits": []
+      "status": "ported",
+      "rewriteCommits": [],
+      "notes": "Applied as is (git show b4476284 | git apply --3way, clean): Weblate strings in all 32 locales."
     },
     {
       "sha": "e550fe194d882d95895a6a1c73062f6a37673fdb",
