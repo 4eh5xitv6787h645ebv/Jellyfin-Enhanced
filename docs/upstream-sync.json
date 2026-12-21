@@ -5984,8 +5984,9 @@
         "Jellyfin.Plugin.JellyfinEnhanced/js/tags/genretags.js",
         "tests/backend/PosterTags/GenreStyleTests.cs"
       ],
-      "status": "pending",
-      "rewriteCommits": []
+      "status": "ported",
+      "rewriteCommits": [],
+      "notes": "js/tags/genre-icons.json applied as is (hand-written here too); the web table upstream edits by hand in genretags.js is generated here (client/src/features/media-tags/types/genre/genre-table.ts by scripts/generate_genre_labels.py) and comes out with the same entries. Upstream's GenreStyleTests count (155 to 170) applies at tests/backend/Features/MediaTags/PosterTags/GenreStyleTests.cs. Differences from upstream: (1) PosterTagSettings.ResolverVersion goes from 42 to 43, with the four tests that pin the number: the same settings and data now give another genre glyph and Tag Styles label for these names, so native posters stamped with the default glyph would otherwise keep it; upstream leaves the version alone (filed as a found bug). (2) Tests added: two cases in the shared tests/fixtures/genre-styles.json (the Dutch Animatie and TMDB's combined Sci-Fi & Fantasy), which the native, web and browser genre suites all read; both failed on the web and native sides before the port. No setting, route, authorization or registration changes; the tag-cache schema is unchanged."
     },
     {
       "sha": "7bf2d933ea62b3e93758bf1d1f9341aaebe7fabe",
