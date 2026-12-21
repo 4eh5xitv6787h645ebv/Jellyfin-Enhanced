@@ -6579,8 +6579,9 @@
         "Jellyfin.Plugin.JellyfinEnhanced/js/jellyseerr/ui/ui-season-modal.js",
         "tests/frontend/requests/request-submission.test.mjs"
       ],
-      "status": "pending",
-      "rewriteCommits": []
+      "status": "ported",
+      "rewriteCommits": [],
+      "notes": "In client/src/features/seerr/core/ui/season-modal.ts. The rewrite still unticks a season that becomes unrequestable (its earlier rule), with the checkbox kept."
     },
     {
       "sha": "96e2c91dacde3b98d5ffd1e3e46aea9310c0d791",
