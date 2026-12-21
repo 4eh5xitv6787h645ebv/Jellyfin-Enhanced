@@ -6695,12 +6695,14 @@
         "tests/backend/Integrations/IntegrationBridgeReadinessTests.cs",
         "tests/frontend/features/features-arr-progress-arrival.test.mjs"
       ],
-      "status": "pending",
+      "status": "deferred",
       "rewriteCommits": [],
       "unmappedPaths": [
         "Jellyfin.Plugin.JellyfinEnhanced/Services/Acquire/JellyfinLibraryAccess.cs",
         "Jellyfin.Plugin.JellyfinEnhanced/js/arr/progress/progress-details.js"
-      ]
+      ],
+      "reason": "Both halves change code that deferred 05e8b337 adds: the Acquire bridge's JellyfinLibraryAccess (Services/Acquire, the .strm read check) and the download ring's progress-details.js (the details-page poster boxes), with tests in that commit's IntegrationBridgeReadinessTests and features-arr-progress-arrival.test.mjs. This tree has none of them.",
+      "needs": "05e8b337 ported (its new component-scripts modules need the maintainer's approval); then this ports on top as is, at the moved paths."
     },
     {
       "sha": "841a50c354c785932de6610d43080197db464445",
