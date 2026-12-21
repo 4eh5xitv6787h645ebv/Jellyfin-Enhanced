@@ -7838,8 +7838,9 @@
       "paths": [
         "Jellyfin.Plugin.JellyfinEnhanced/js/locales/ (32 files)"
       ],
-      "status": "pending",
-      "rewriteCommits": []
+      "status": "ported",
+      "rewriteCommits": [],
+      "notes": "Applied as is: the seven keys it adds to the 32 locales (catchup_hint_touch, common_refresh, common_show_more, common_show_less, activity_all_users, activity_direct_stream, activity_direct_play) are this tree's since the c930a60b port. No server-drawn caption changes."
     },
     {
       "sha": "5106470763d6bf09f6bd8ad9942c28143961659e",
