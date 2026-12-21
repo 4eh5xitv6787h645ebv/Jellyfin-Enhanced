@@ -6623,8 +6623,9 @@
         "tests/inventory/test_poster_assets.py",
         "tests/poster/pipeline/Program.cs"
       ],
-      "status": "pending",
-      "rewriteCommits": []
+      "status": "ported",
+      "rewriteCommits": [],
+      "notes": "tests/history/recent-mutations.json takes upstream's new anchor for history-659. The case anchors upstream's hand-written js/tags/qualitytags.js, which this tree builds from client/src, so it stays the recorded 0x anchor in artifacts/restructure-plan/baselines/mutation-check.txt (the tool gate passes). The other two changes were already here: the poster pipeline flag-bit check (1da1d112f) and the rating-source logos without AniList (b3a951865)."
     },
     {
       "sha": "efaf3d4699be3b313c6ec3bb732063f18e37221f",
