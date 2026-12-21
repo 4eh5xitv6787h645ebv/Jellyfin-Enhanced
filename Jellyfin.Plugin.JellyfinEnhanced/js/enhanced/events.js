@@ -202,8 +202,14 @@
         event.stopImmediatePropagation();
         action[1]();
       }
-      if (shortcuts.JumpToPercentage !== "" && !event.altKey && !event.ctrlKey && !event.metaKey && /^[0-9]$/.test(key)) {
-        JE.jumpToPercentage?.(parseInt(key, 10) * 10);
+      const isDigit = /^[0-9]$/.test(key);
+      if ((isDigit || /^Digit[0-9]$/.test(event.code)) && !event.altKey && !event.ctrlKey && !event.metaKey) {
+        if (shortcuts.JumpToPercentage === "") {
+          event.preventDefault();
+          event.stopImmediatePropagation();
+        } else if (isDigit) {
+          JE.jumpToPercentage?.(parseInt(key, 10) * 10);
+        }
       }
     }
     function setupDOMObserver() {

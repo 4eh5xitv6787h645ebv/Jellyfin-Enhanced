@@ -4,7 +4,7 @@
 
 What the rewrite has taken from [upstream](https://github.com/n00bcodr/Jellyfin-Enhanced) (`main`) since it branched at `2e0f9251bf`. The source of truth is [`upstream-sync.json`](upstream-sync.json); the procedure is [upstream-sync-procedure.md](upstream-sync-procedure.md).
 
-259 upstream commits: 95 pending, 154 ported, 5 already-present, 5 deferred.
+259 upstream commits: 94 pending, 155 ported, 5 already-present, 5 deferred.
 
 | # | Upstream | Date | Class | Features | Subject | Status | Rewrite commit | Note |
 |---|---|---|---|---|---|---|---|---|
@@ -172,7 +172,7 @@ What the rewrite has taken from [upstream](https://github.com/n00bcodr/Jellyfin-
 | 162 | [`3212cbc1`](https://github.com/n00bcodr/Jellyfin-Enhanced/commit/3212cbc1acac74c91e9ab69815660237d2cd6a28) | 2026-12-03 (12.19.0.0) | test | chrome | test(branding): backdate the first icon before reading its version | ported |  | Applied at tests/backend/Features/Chrome/ApiBrandingTests.cs. |
 | 163 | [`0a4b7afc`](https://github.com/n00bcodr/Jellyfin-Enhanced/commit/0a4b7afcae5672ca3baf2d4b03476a3e55ff8dcb) | 2026-12-03 (12.19.0.0) | deps |  | chore(deps): update ws to 8.23.1 | ported |  | Same ws 8.22.0 to 8.23.1 entry in package-lock.json. |
 | 164 | [`f06d0da8`](https://github.com/n00bcodr/Jellyfin-Enhanced/commit/f06d0da86e7cdb2e1894dcf71e54eccaf00b554f) | 2026-12-04 (12.19.0.0) | fix | admin, settings, spoiler-guard | fix(spoiler-guard): hide only descriptions, and allow clear episode thumbnails | ported |  | Filters in Features/SpoilerGuard/Services/SpoilerBlurImageFilter.cs and Shared/SpoilerGuard/SpoilerFieldStripFilter.cs, SpoilerSeerrRedactor.cs edited by hand; admin toggle in admin/config/sections/display.ts with load/save/dependencies; upstream tests applied at tests/backend/Features/SpoilerGuard/. No bootstrap field: the client does not read the setting. |
-| 165 | [`1785fb5e`](https://github.com/n00bcodr/Jellyfin-Enhanced/commit/1785fb5edf38b97725fee137a46ab2bdfbae37f9) | 2026-12-04 (12.19.0.0) | fix | chrome, player | fix(shortcuts): make disabling Jump to % stop the number keys | pending |  |  |
+| 165 | [`1785fb5e`](https://github.com/n00bcodr/Jellyfin-Enhanced/commit/1785fb5edf38b97725fee137a46ab2bdfbae37f9) | 2026-12-04 (12.19.0.0) | fix | chrome, player | fix(shortcuts): make disabling Jump to % stop the number keys | ported |  | Key handling in client/src/features/chrome/events.ts; JE.jumpToPercentage in features/player/playback.ts only shows the message, and the OSD percent jump it used (osd-seek-history.ts jumpToPercent) is removed. Upstream tests adapted at tests/frontend/features/player/ (the rewrite test had no osd-playback load). |
 | 166 | [`b18e5a18`](https://github.com/n00bcodr/Jellyfin-Enhanced/commit/b18e5a1862d7366f5d150acc73f4b1d586906f6d) | 2026-12-04 (12.19.0.0) | feature | admin, details-providers, settings | feat(mdblist): add rating scale options per source (#1120) | pending |  |  |
 | 167 | [`1ea8f8c2`](https://github.com/n00bcodr/Jellyfin-Enhanced/commit/1ea8f8c2f739636ee089a08cb164180c3b47b6c3) | 2026-12-04 (12.19.0.0) | feature | admin, media-tags, settings | feat(mdblist): apply rating scales to poster tags (#1120) | pending |  |  |
 | 168 | [`facd3bb1`](https://github.com/n00bcodr/Jellyfin-Enhanced/commit/facd3bb1320c114e61c37f909326c7dcb5c4fadc) | 2026-12-04 (12.19.0.0) | fix | admin | fix(admin): show analytics icons on Services tab card copies | pending |  |  |

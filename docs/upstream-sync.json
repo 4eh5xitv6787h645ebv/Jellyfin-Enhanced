@@ -5339,8 +5339,9 @@
         "tests/frontend/features/features-osd-playback.test.mjs",
         "tests/frontend/features/features-playback.test.mjs"
       ],
-      "status": "pending",
-      "rewriteCommits": []
+      "status": "ported",
+      "rewriteCommits": [],
+      "notes": "Key handling in client/src/features/chrome/events.ts; JE.jumpToPercentage in features/player/playback.ts only shows the message, and the OSD percent jump it used (osd-seek-history.ts jumpToPercent) is removed. Upstream tests adapted at tests/frontend/features/player/ (the rewrite test had no osd-playback load)."
     },
     {
       "sha": "b18e5a1862d7366f5d150acc73f4b1d586906f6d",

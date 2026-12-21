@@ -1731,10 +1731,6 @@
       const secs = Math.floor(targetTime % 60).toString().padStart(2, "0");
       JE2.toast(tWithFallback2("toast_jumped_back", "{{icon:rewind}} Jumped back to {time}", { time: `${mins}:${secs}` }));
     }
-    function jumpToPercent(percentage) {
-      if (osdPlayback.seekToPercent(percentage)) JE2.toast(JE2.t("toast_jumped_to", { percent: Number(percentage) }));
-      else JE2.toast(playerUnsupportedText(context2));
-    }
     lifetime2.onReset(() => {
       JE2.stopWatchingOsdPosition();
       historyItem = null;
@@ -1742,7 +1738,7 @@
       ownJump = false;
       rate = 1;
     });
-    return { jumpToLast, jumpToPercent, noteRate };
+    return { jumpToLast, noteRate };
   }
 
   // client/src/features/player/osd-settings-menu.ts
@@ -1930,16 +1926,6 @@
     JE.toast(JE.t("toast_speed_normal"));
   };
   JE.jumpToPercentage = (percentage) => {
-    const video = getVideo();
-    if (!video) {
-      osdSeek.jumpToPercent(percentage);
-      return;
-    }
-    if (!video.duration) {
-      JE.toast(JE.t("toast_no_video_found"));
-      return;
-    }
-    video.currentTime = video.duration * (percentage / 100);
     JE.toast(JE.t("toast_jumped_to", { percent: percentage }));
   };
   var context = { JE, ApiClient, lifetime, getVideo, getCurrentVideoItemId, tWithFallback };
