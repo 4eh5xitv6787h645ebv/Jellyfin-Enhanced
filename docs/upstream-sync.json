@@ -5006,11 +5006,13 @@
         "docs/advanced/api.md",
         "docs/enhanced/enhanced-features.md"
       ],
-      "status": "pending",
+      "status": "deferred",
       "rewriteCommits": [],
       "unmappedPaths": [
         "Jellyfin.Plugin.JellyfinEnhanced/Controllers/LeavingSoonController.cs"
-      ]
+      ],
+      "reason": "The port changes two existing contract lines, which an unattended sync may not land. To leave MediaSources and MediaStreams out for Wholphin, GET leaving-soon/items (GetLeavingSoonItems) reads the Jellyfin-Client claim from User, so its auth-helper-calls line goes from {User 1, UserHelper.GetCurrentUserId 1} to {User 2, UserHelper.GetCurrentUserId 1}, and its auth-reads-by-route line from {User 1, UserHelper.GetCurrentUserId 1} to {User 2, UserHelper.GetClaimValue 1, UserHelper.GetCurrentUserId 1}. No route, verb or authorization changes.",
+      "needs": "A maintainer's review of the last commit of branch sync/contract-8328c6d4, which holds the finished port (the controller change, upstream's docs and a new test, IntegrationMaintainerrActionsTests.The_item_list_leaves_the_track_lists_out_for_Wholphin_only, recorded failing before the port) and then those two changed snapshot lines. Accepted, that branch lands as it is and marks this entry ported."
     },
     {
       "sha": "6f487184acdbf3fea1bdd8e91950e0cab6dfb318",
