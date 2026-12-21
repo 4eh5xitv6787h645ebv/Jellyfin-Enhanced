@@ -6922,12 +6922,14 @@
         "tests/frontend/features/features-arr-progress-settings.test.mjs",
         "tests/frontend/helpers/config-page.mjs"
       ],
-      "status": "pending",
+      "status": "deferred",
       "rewriteCommits": [],
       "unmappedPaths": [
         "Jellyfin.Plugin.JellyfinEnhanced/Controllers/JellyfinEnhancedController.cs",
         "Jellyfin.Plugin.JellyfinEnhanced/js/enhanced/admintags/admin-tags.css"
-      ]
+      ],
+      "reason": "It replaces the settings page's save model: no Save button, each change posted to a new POST admin/settings route with the values it expects to replace, an Undo card and a history panel, an Apply wait for maintenance, statistics, Seerr import, addresses, keys and instances, and Media Tags changes joining the same list (the Display tab's Media Tags summary card goes). In the rewrite the save path is its own design (client/src/admin/config/page/save.ts with write scopes, domain/write-scope.ts, the save dock, dirty.ts, and media-tags-tab.ts holding page writes around the tab's own saves), so 42-autosave.js and the changes to fifteen page modules have to be re-designed around it rather than translated; with the conflict, undo and history behaviour to prove, this is a port of its own and does not fit an unattended run with fifty other rows.",
+      "needs": "A dedicated port run: re-implement upstream's 42-autosave.js and the page module changes over the rewrite's write scopes and held Media Tags writes (client/src/admin/config/page/), the PageFields list and POST admin/settings in PluginConfigurationPatch (Shared/MediaTags/PluginConfigurationPatch.cs) and a controller partial (a contract addition), autosave.css, the admin-tags changes, the docs, and upstream's round-trip, media-tags-tab and arr-progress-settings tests (tests/frontend/helpers/config-page.mjs exists here); then the rows that build on it (36f894dc's autosave parts, 31bcb185's split of those tests, and the autosave hunks of 38d4e046 and 0e1be05e)."
     },
     {
       "sha": "36f894dc282eca497c5035ebd6dc5843d1387282",
