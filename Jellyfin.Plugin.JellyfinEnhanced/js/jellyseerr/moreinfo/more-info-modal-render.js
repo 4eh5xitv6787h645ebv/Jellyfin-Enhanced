@@ -61,11 +61,16 @@
     const year = new Date(value).getFullYear();
     return Number.isNaN(year) ? void 0 : year;
   }
-  function longDate(value) {
+  function longDate(value, locale) {
     const iso = isIsoDate(value);
     const date = new Date(iso ? `${value.slice(0, 10)}T00:00:00Z` : value);
     if (Number.isNaN(date.getTime())) return void 0;
-    return date.toLocaleDateString("en-US", iso ? { ...LONG_DATE, timeZone: "UTC" } : LONG_DATE);
+    const options = iso ? { ...LONG_DATE, timeZone: "UTC" } : LONG_DATE;
+    try {
+      return date.toLocaleDateString(locale, options);
+    } catch {
+      return date.toLocaleDateString("en-US", options);
+    }
   }
 
   // client/src/features/seerr/details/domain/json.ts
@@ -182,7 +187,7 @@
   }
   function dateRow(key, value) {
     const text = filled(value);
-    const date = text ? longDate(text) : void 0;
+    const date = text ? longDate(text, JE.core?.mediaLanguage?.uiLocale?.() || void 0) : void 0;
     return date ? statRow(label(key), escapeHtml(date)) : "";
   }
   function ratingBadge(details, mediaType) {

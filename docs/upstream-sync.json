@@ -8000,8 +8000,9 @@
         "Jellyfin.Plugin.JellyfinEnhanced/js/jellyseerr/moreinfo/more-info-modal-render.js",
         "Jellyfin.Plugin.JellyfinEnhanced/js/jellyseerr/moreinfo/more-info-modal-styles.js"
       ],
-      "status": "pending",
-      "rewriteCommits": []
+      "status": "ported",
+      "rewriteCommits": [],
+      "notes": "Dates: upstream's formatFactDate is the existing longDate helper (details/domain/dates.ts), which now takes a locale. render-entry passes JE.core.mediaLanguage.uiLocale() (or undefined, the browser's own locale), and longDate falls back to en-US when the locale cannot format, as upstream's catch does. It keeps its calendar-day handling: TMDB dates are read as UTC days, and a value that is not a date is left out. The CSS (stat rows that keep long labels and values apart, stacked rows and start-aligned values and providers on the TV layout) is as upstream's, in more-info.css. Tests: upstream has none. New: pages-seerr-details-moreinfo.test.mjs \"facts panel dates are written in the UI language, and in English when that language cannot format\" (German and French UI, an unusable locale). The existing date-only test now names en-US as the UI language, so the machine's locale cannot change its result. This commit landed after 412f7c72 in this run, although upstream made it first."
     },
     {
       "sha": "0e1be05ee11bce5c3c93a662489bfde28176ecb3",

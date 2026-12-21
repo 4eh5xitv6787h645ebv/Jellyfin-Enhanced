@@ -22,7 +22,8 @@ function statRow(title: string, value: string): string {
 
 function dateRow(key: string, value: unknown): string {
     const text = filled(value);
-    const date = text ? longDate(text) : undefined;
+    // In the UI language, like the rest of the panel.
+    const date = text ? longDate(text, JE.core?.mediaLanguage?.uiLocale?.() || undefined) : undefined;
     return date ? statRow(label(key), escapeHtml(date)) : '';
 }
 

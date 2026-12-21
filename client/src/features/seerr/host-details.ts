@@ -142,6 +142,7 @@ export interface CoreFacade {
         fetch(url: string, options: { skipRetry: boolean; signal?: AbortSignal }): Promise<unknown>;
     };
     lifecycle?: { register(name: string): LifecycleHandleFacade };
+    mediaLanguage?: { uiLocale?(): string | null | undefined };
     navigation?: {
         onNavigate(callback: () => void): unknown;
         onViewPage(callback: (view: unknown, element: unknown, hash: unknown, item: unknown, event: Event | null) => void): unknown;
