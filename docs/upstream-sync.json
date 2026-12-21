@@ -6962,8 +6962,10 @@
         "tests/frontend/helpers/config-page-filled.mjs",
         "tests/frontend/helpers/config-page.mjs"
       ],
-      "status": "pending",
-      "rewriteCommits": []
+      "status": "deferred",
+      "rewriteCommits": [],
+      "reason": "It is written against the autosave page of deferred 7d80e3b2: the corner card's edge and countdown bar and its Undo wording (42-autosave.js, autosave.css), upstream's split of the round-trip test into features-admin-config-autosave.test.mjs and config-page-filled.mjs, and jeAdmin.css changes made around that layout. Its other parts (a description's first sentence with More, a card information icon when descriptions are off, search showing the matched text, the Seerr cards listed by name before Seerr is connected, What's New grouped by tab and collapsible, the version pill's gap) are settings page UX that belongs in the same dedicated port, in upstream's order after 7d80e3b2.",
+      "needs": "7d80e3b2 ported; then port this whole (client/src/admin/config/page/descriptions.ts, whats-new.ts, dependencies.ts, search.ts, the engine's sectionTitle if missing, the CSS) with upstream's appearance and autosave tests."
     },
     {
       "sha": "6f85e0547c2f0e2090635b8c3d4a96797bc8bf5a",
@@ -6982,8 +6984,10 @@
         "docs/images/admin/ (28 files)",
         "docs/images/other/whats-new.webp"
       ],
-      "status": "pending",
-      "rewriteCommits": []
+      "status": "deferred",
+      "rewriteCommits": [],
+      "reason": "The refreshed screenshots show the settings page after deferred 7d80e3b2 and 36f894dc (no Save button, the Undo card, shortened descriptions, What's New as chips); with this tree's page they would show a page it does not have.",
+      "needs": "7d80e3b2 and 36f894dc ported; then apply as is."
     },
     {
       "sha": "b216993ea21b1e847a9d0a5e3362f161e55687c4",
