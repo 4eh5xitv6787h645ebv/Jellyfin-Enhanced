@@ -4550,7 +4550,9 @@
         "Jellyfin.Plugin.JellyfinEnhanced/js/locales/tr.json"
       ],
       "status": "ported",
-      "rewriteCommits": [],
+      "rewriteCommits": [
+        "439ab3e9d8ffe188c7f242fe3d92a540c5627278"
+      ],
       "notes": "Applied as is (git show 6234fbec | git apply --3way, clean): French, Swedish, Catalan and Turkish strings."
     },
     {
@@ -4606,7 +4608,9 @@
         "tests/frontend/pages/pages-recommendations-filters.test.mjs"
       ],
       "status": "ported",
-      "rewriteCommits": [],
+      "rewriteCommits": [
+        "01a4fbda3903d584fd12276e1c1e14e528e0c728"
+      ],
       "notes": "Re-implemented in client/src/features/seerr/recommendations (recommendations-data.ts: routedFilters, sortQuery and a sort argument to feedPage; recommendations-category.ts: each category state keeps the sort it was made with, a sorted feed reads sortBy pages and keeps Seerr's order, a studio or network page with a sort merges its two feeds through per-feed buffers, reads only the feed the other waits for, and rebuilds when All | Movies | Series changes). Upstream's test and docs line applied as is, except that the new test sets the sort through the module name 'recommendationsCategory' (as this tree's other category tests do): this tree does not publish SORT_MODULE on the page internals. Trending and a plain upcoming feed are still sorted page by page, as upstream."
     },
     {
@@ -4633,7 +4637,9 @@
         "tests/frontend/features/features-leavingsoon-page.test.mjs"
       ],
       "status": "ported",
-      "rewriteCommits": [],
+      "rewriteCommits": [
+        "58bc64f0f88a81ff6fce3dcd93e42e895a5310ba"
+      ],
       "unmappedPaths": [
         "Jellyfin.Plugin.JellyfinEnhanced/Controllers/LeavingSoonController.cs",
         "Jellyfin.Plugin.JellyfinEnhanced/js/extras/leavingsoon-page.js"
@@ -4670,7 +4676,9 @@
         "docs/getting-started/index.md"
       ],
       "status": "ported",
-      "rewriteCommits": [],
+      "rewriteCommits": [
+        "84fe26b310edc65607dfb22970b40773a916b025"
+      ],
       "notes": "Re-implemented in client/src/admin/config (page/plugins.ts probes TheIntroDB beside Intro Skipper; page/dependencies.ts unlocks the five Auto-Skip toggles with either; page/overview-cards.ts lists TheIntroDB and warns only with neither; sections/playback.ts descriptions). en.json, README and docs applied as is. Upstream added no test; the new tests/frontend/admin/config/admin-config-segment-providers.test.mjs boots the generated page with TheIntroDB alone (unlocked) and with neither provider (locked, the hint names both)."
     },
     {
@@ -4694,7 +4702,9 @@
         "Jellyfin.Plugin.JellyfinEnhanced/js/locales/ (32 files)"
       ],
       "status": "ported",
-      "rewriteCommits": [],
+      "rewriteCommits": [
+        "0bb442c14906f83b99dffbef22cf5aa388570b96"
+      ],
       "notes": "Applied as is (git show b4476284 | git apply --3way, clean): Weblate strings in all 32 locales."
     },
     {
@@ -4738,7 +4748,9 @@
         "tests/frontend/regressions/calendar-days-timezone.test.mjs"
       ],
       "status": "ported",
-      "rewriteCommits": [],
+      "rewriteCommits": [
+        "c012386fda0548183142c69e77856b1cb1297587"
+      ],
       "unmappedPaths": [
         "Jellyfin.Plugin.JellyfinEnhanced/Controllers/JellyfinEnhancedController.cs"
       ],
@@ -4764,7 +4776,9 @@
         "docs/faq-support/contributing-translations.md"
       ],
       "status": "ported",
-      "rewriteCommits": [],
+      "rewriteCommits": [
+        "e4f2717100c23365353480f39226eb19b7691e1e"
+      ],
       "notes": "Applied with git apply --3way. Two conflicts resolved by hand: regression.yml's browser-changes filter keeps this tree's client/, css/ and scripts/client paths and takes upstream's rule that of the locales only en.json counts; CONTRIBUTING.md takes upstream's Translation Checks row and keeps this tree's jf12-only NuGet lock file row. translation_validation.yml's Weblate guard and the translations docs page apply as is."
     },
     {
@@ -4826,7 +4840,9 @@
         "tests/backend/PosterTags/LeavingSoonTests.cs"
       ],
       "status": "ported",
-      "rewriteCommits": [],
+      "rewriteCommits": [
+        "0dbe9d431a821058c97d27e07869e9290de09d20"
+      ],
       "notes": "Ported by hand to Features/MediaTags/Services/LeavingSoonService.cs and MaintainerrActions.cs (the files moved). Deletes(collection) reads Maintainerr's arrAction (0, 1, 2 and 5 delete; an answer without it counts as deleting). ParseCollections skips the others, and so does this tree's PagedCollections, which picks the collections whose members are read page by page (upstream filters in its inline loop), so a collection that only unmonitors is not paged. MaintainerrCollection gains Deletes, Pick takes only manual collections that delete, and the no-collection reason says why. SnapshotSchema goes from 3 to 4 so saved snapshots are read again. Upstream's two tests apply unchanged to the moved test files and were recorded failing before the port, with the one line naming the new Deletes property commented out for that run. tags-status.md: upstream's two sentences merged into this tree's longer text."
     },
     {
@@ -4848,7 +4864,9 @@
         "tests/docs/README.md"
       ],
       "status": "ported",
-      "rewriteCommits": [],
+      "rewriteCommits": [
+        "117db5e3851289823ec04f723608cab17644500f"
+      ],
       "notes": "Applied with git apply --3way. Conflicts resolved by hand: regression.yml's renamed changes job (outputs code and browser) takes upstream's logic with this tree's client/, css/ and scripts/client paths in the browser filter and its comment; CONTRIBUTING.md and tests/docs/README.md take upstream's sentence on translation-only pull requests but keep this tree's single Jellyfin 12 target."
     },
     {
@@ -4872,7 +4890,9 @@
         "Jellyfin.Plugin.JellyfinEnhanced/js/locales/ (32 files)"
       ],
       "status": "ported",
-      "rewriteCommits": [],
+      "rewriteCommits": [
+        "2796c85aeafdc3705f4b73e1661831631653758a"
+      ],
       "notes": "Applied as is (git show 95ba301f | git apply --3way, clean): the 32 locale files under Jellyfin.Plugin.JellyfinEnhanced/js/locales/ are byte-identical to upstream's at 95ba301f. It adds one key to each, jellyseerr_anime_series_notice, the anime notice of upstream's Sonarr anime defaults (eed536fb). That port is deferred here (it builds on the deferred a66d70c5), so this tree's en.json does not have the key yet and nothing reads it; it waits in these languages like the other keys of that port. No key changes or goes, and no key the server reads for poster tag captions changes."
     },
     {
@@ -4894,7 +4914,9 @@
         "docs/enhanced/tags-status.md"
       ],
       "status": "ported",
-      "rewriteCommits": [],
+      "rewriteCommits": [
+        "392800e78fd005a950d4ae1e4f6d2c4b14d8cd37"
+      ],
       "notes": "Applied as is (git apply --3way, clean): docs/enhanced/tags-status.md links Maintainerr's repository at its new home, Maintainerr/Maintainerr. No other file in this tree names the old address."
     },
     {
@@ -4916,7 +4938,9 @@
         "Jellyfin.Plugin.JellyfinEnhanced/Configuration/configPage.html"
       ],
       "status": "ported",
-      "rewriteCommits": [],
+      "rewriteCommits": [
+        "c9424bfe59b6b999a94c55ae80285f8887121f05"
+      ],
       "notes": "Ported by hand to client/src/admin/config/page/dirty.ts, where the page's unsaved-changes indicator lives in this tree; same logic as upstream: until a trusted input, change or key other than Tab, a difference from the saved snapshot re-baselines it instead of showing the badge, and the three listeners run in the capture phase. Upstream added no test; the new tests/frontend/admin/config/admin-config-dirty-on-open.test.mjs (a late fill announced by a script, a late fill the one-second poll finds, and a real click that still counts) failed on the old dirty.ts and passes now. The browser test that edits, sees the badge and saves passes in all three projects. As upstream, a row added or removed with a button before any other edit is taken into the snapshot by the poll (a click is not an edit); upstream's autosave (7d80e3b2) later replaces this indicator."
     },
     {
@@ -4938,7 +4962,10 @@
         "Jellyfin.Plugin.JellyfinEnhanced/Configuration/jeAdmin.css"
       ],
       "status": "ported",
-      "rewriteCommits": [],
+      "rewriteCommits": [
+        "e53482b7a075cdf6fe12e8244edaa78d69e8feaf",
+        "608f20f0fe203876e27f680b94b5ee18ed6dbf8d"
+      ],
       "notes": "Applied as is (git apply --3way, clean): the search-mode margin rule in Jellyfin.Plugin.JellyfinEnhanced/Configuration/jeAdmin.css now spaces every block of a tab, not only fieldsets. This tree's search-mode rules match upstream's, so the result is the same: the Overview banner, the dependency banners and the tab headings get the cards' 20 px bottom margin. Upstream added no test; the new browser test in tests/browser/admin-config-rewrite.spec.cjs searches for 'service' and checks every shown block's bottom margin. It failed on the old stylesheet in all three projects and passes now. This tree's own test of the stylesheet (tests/frontend/admin/config/admin-config-sidebar-search.test.mjs, from an earlier port) pinned the old fieldset selector; a follow-up commit makes it expect the new rule."
     },
     {
@@ -4961,7 +4988,9 @@
         "Jellyfin.Plugin.JellyfinEnhanced/Services/LeavingSoonStartupRefresh.cs"
       ],
       "status": "ported",
-      "rewriteCommits": [],
+      "rewriteCommits": [
+        "87a773981edfaaa674b3f160d7e707d0244e3382"
+      ],
       "unmappedPaths": [
         "Jellyfin.Plugin.JellyfinEnhanced/Services/LeavingSoonStartupRefresh.cs"
       ],
@@ -4984,7 +5013,9 @@
         "tests/docs/production-inventory.json"
       ],
       "status": "ported",
-      "rewriteCommits": [],
+      "rewriteCommits": [
+        "87a773981edfaaa674b3f160d7e707d0244e3382"
+      ],
       "with": "b3f4c2ba823e1a53c9ee7e0c4f43d0b8ff4eec6e",
       "notes": "Upstream's bot regenerating its production inventory for b3f4c2ba (files 502 to 503). This tree's tests/docs/production-inventory.json is generated (je12 regen) in that entry's commit, with the same change: the new LeavingSoonStartupRefresh.cs at its file here (Features/MediaTags/Services/), files 571 to 572."
     },
@@ -5033,7 +5064,9 @@
         "Jellyfin.Plugin.JellyfinEnhanced/js/enhanced/settingspanel/ui-panel.js"
       ],
       "status": "ported",
-      "rewriteCommits": [],
+      "rewriteCommits": [
+        "41e5715ac8dc466d4692673a2d11c67a52137f7e"
+      ],
       "notes": "Ported by hand to client/src/features/settings-panel/ui-panel.ts, upstream's listener unchanged: a keydown on the panel element stops a one-character key (and Space) from bubbling to jellyfin-web's player handlers on document, except '?' outside a text field, which still reaches closeHelp; Escape, Tab, Enter and the arrows bubble as before. The panel's own keydown listeners (search, results, shortcut editor, resize grip) sit inside it and still run first. Upstream added no test; the new test in tests/frontend/features/settings-panel/settings-panel-rewrite.test.mjs (letters, Space and '?' typed in a search field reach no document handler and do not close the panel; navigation keys still do; '?' outside a field closes it) failed before the port and passes now."
     },
     {
@@ -5059,7 +5092,9 @@
         "tests/frontend/features/features-subtitle-sync.test.mjs"
       ],
       "status": "ported",
-      "rewriteCommits": [],
+      "rewriteCommits": [
+        "1168fdeb67adcfc7436e03132866c441304ad402"
+      ],
       "notes": "Ported by hand to this tree's split player modules. readActiveSubtitleIndex (upstream's, reading the checked row of jellyfin-web's subtitle menu opened invisibly) is in client/src/features/player/native-track-menu.ts beside the menu helpers it uses, sharing their one-menu-at-a-time guard. getActiveMediaSourceId moved from frame-seek.ts to identity.ts so frame stepping and subtitle sync share it. Both go on the player slot (playback.ts, typed in host.ts). subtitle-sync/track.ts gains upstream's resolveFromPage and describeTrack: with no session of this page's own, the item comes from the page's URLs or the OSD favorite button and the track from that menu. Upstream's tests apply unchanged to tests/frontend/features/player/features-subtitle-sync.test.mjs; the two new ones failed before the port and all 57 pass now."
     },
     {
@@ -5109,7 +5144,9 @@
         "tests/poster/parity/PosterTagParity/Program.cs"
       ],
       "status": "ported",
-      "rewriteCommits": [],
+      "rewriteCommits": [
+        "16fdef7e23e42f0deb40d76dad1965209e1e523a"
+      ],
       "unmappedPaths": [
         "Jellyfin.Plugin.JellyfinEnhanced/Controllers/JellyfinEnhancedController.cs"
       ],
@@ -5137,7 +5174,9 @@
         "tests/frontend/bootstrap/bootstrap-header.test.mjs"
       ],
       "status": "ported",
-      "rewriteCommits": [],
+      "rewriteCommits": [
+        "504b5065ecd46764e03c1154f8f034b62a5cf545"
+      ],
       "notes": "Same filter in client/src/features/chrome/header-actions.ts availableWidth; upstream test applied unchanged."
     },
     {
@@ -5174,7 +5213,9 @@
         "tests/frontend/features/features-playback.test.mjs"
       ],
       "status": "ported",
-      "rewriteCommits": [],
+      "rewriteCommits": [
+        "a25101a5f10a7b1c306229f0bb44715fd838eca7"
+      ],
       "notes": "Key handler in client/src/features/chrome/events.ts, lists in admin/config/domain/shortcuts.ts and settings-panel/shortcut-rules.ts, startup backfill in JellyfinEnhanced.cs. Upstream test applied at tests/frontend/features/player/; new tests/backend/Core/CoreShortcutBackfillTests.cs covers the backfill."
     },
     {
@@ -5208,7 +5249,9 @@
         "tests/frontend/features/features-seerr-issue-reply.test.mjs"
       ],
       "status": "ported",
-      "rewriteCommits": [],
+      "rewriteCommits": [
+        "bf99dc935e09799145bc0db290cbbcb0a403b07f"
+      ],
       "unmappedPaths": [
         "Jellyfin.Plugin.JellyfinEnhanced/Controllers/JellyfinEnhancedController.cs"
       ],
@@ -5231,7 +5274,9 @@
         "tests/backend/Support/CoreFixture.cs"
       ],
       "status": "ported",
-      "rewriteCommits": [],
+      "rewriteCommits": [
+        "f0663fdede193328026acc7949d68271d2bb5cda"
+      ],
       "notes": "Applied unchanged to tests/backend/Support/CoreFixture.cs."
     },
     {
@@ -5253,7 +5298,9 @@
         "tests/backend/Api/ApiBrandingTests.cs"
       ],
       "status": "ported",
-      "rewriteCommits": [],
+      "rewriteCommits": [
+        "999f504fbcf38acd538a6e1ddbb57aa5263c5bf5"
+      ],
       "notes": "Applied at tests/backend/Features/Chrome/ApiBrandingTests.cs."
     },
     {
@@ -5273,7 +5320,9 @@
         "package-lock.json"
       ],
       "status": "ported",
-      "rewriteCommits": [],
+      "rewriteCommits": [
+        "29e05edd8a0e626c49e0f589fc60c21be04a11b2"
+      ],
       "notes": "Same ws 8.22.0 to 8.23.1 entry in package-lock.json."
     },
     {
@@ -5311,7 +5360,9 @@
         "tests/docs/production-inventory.json"
       ],
       "status": "ported",
-      "rewriteCommits": [],
+      "rewriteCommits": [
+        "6c281177ddecc4450712a2c97deef19ce036061a"
+      ],
       "notes": "Filters in Features/SpoilerGuard/Services/SpoilerBlurImageFilter.cs and Shared/SpoilerGuard/SpoilerFieldStripFilter.cs, SpoilerSeerrRedactor.cs edited by hand; admin toggle in admin/config/sections/display.ts with load/save/dependencies; upstream tests applied at tests/backend/Features/SpoilerGuard/. No bootstrap field: the client does not read the setting."
     },
     {
@@ -5340,7 +5391,9 @@
         "tests/frontend/features/features-playback.test.mjs"
       ],
       "status": "ported",
-      "rewriteCommits": [],
+      "rewriteCommits": [
+        "e6c9c51f216c7e6ffc3f230050d7623d903ab357"
+      ],
       "notes": "Key handling in client/src/features/chrome/events.ts; JE.jumpToPercentage in features/player/playback.ts only shows the message, and the OSD percent jump it used (osd-seek-history.ts jumpToPercent) is removed. Upstream tests adapted at tests/frontend/features/player/ (the rewrite test had no osd-playback load)."
     },
     {
@@ -5377,7 +5430,9 @@
         "tests/frontend/pages/pages-mdblist-ratings-scale.test.mjs"
       ],
       "status": "ported",
-      "rewriteCommits": [],
+      "rewriteCommits": [
+        "838b68c707fce01efe4ab92cab48cbc813845a7b"
+      ],
       "unmappedPaths": [
         "Jellyfin.Plugin.JellyfinEnhanced/Controllers/JellyfinEnhancedController.cs"
       ],
@@ -5418,7 +5473,9 @@
         "tests/frontend/features/features-rating-sources.test.mjs"
       ],
       "status": "ported",
-      "rewriteCommits": [],
+      "rewriteCommits": [
+        "e270be024af802637c0fcde18d4998fb537abdbc"
+      ],
       "unmappedPaths": [
         "Jellyfin.Plugin.JellyfinEnhanced/Controllers/JellyfinEnhancedController.cs"
       ],
@@ -5444,7 +5501,9 @@
         "tests/frontend/features/features-admin-config-schema.test.mjs"
       ],
       "status": "ported",
-      "rewriteCommits": [],
+      "rewriteCommits": [
+        "5368aff693a14e38faddb7a84e1f8c032260f6ff"
+      ],
       "notes": "Match in client/src/admin/config/engine/index.ts applyAnalytics: a --mirror field is looked up by its original's property. Upstream test applied at tests/frontend/admin/config/."
     },
     {
@@ -5508,7 +5567,9 @@
         "tests/frontend/features/features-quality-display.test.mjs"
       ],
       "status": "ported",
-      "rewriteCommits": [],
+      "rewriteCommits": [
+        "44e65def16fc0f626ed5353c7a4bf4e4a559deea"
+      ],
       "unmappedPaths": [
         "Jellyfin.Plugin.JellyfinEnhanced/Controllers/JellyfinEnhancedController.cs"
       ],
@@ -5559,7 +5620,9 @@
         "tests/frontend/features/features-tag-styles.test.mjs"
       ],
       "status": "ported",
-      "rewriteCommits": [],
+      "rewriteCommits": [
+        "955b7c55810e708f7f5e8b235fcf8b96a872be99"
+      ],
       "unmappedPaths": [
         "Jellyfin.Plugin.JellyfinEnhanced/Controllers/JellyfinEnhancedController.cs"
       ],
@@ -5584,7 +5647,9 @@
         "Jellyfin.Plugin.JellyfinEnhanced/js/enhanced/ui-styles.js"
       ],
       "status": "ported",
-      "rewriteCommits": [],
+      "rewriteCommits": [
+        "322b1434eb3bfb681e0025b515d4d77abaa5c8de"
+      ],
       "notes": "Upstream's rules added to client/src/features/settings-panel/ui-styles.ts (the injected global stylesheet). Upstream has no test; a new one in tests/frontend/bootstrap/bootstrap-header.test.mjs checks the gap, the SVG size and the important 20px icon rule (jsdom lets an inline style win over !important, so the rule's priority is read)."
     },
     {
@@ -5606,7 +5671,9 @@
         "tests/browser/helpers/settings-surfaces.cjs"
       ],
       "status": "ported",
-      "rewriteCommits": [],
+      "rewriteCommits": [
+        "22055ef4f3e019ea686ddc5ce457effc677b0a99"
+      ],
       "notes": "Applied to tests/browser/helpers/settings-surfaces.cjs by hand (the rewrite's list differs in spacing); settings-matrix.spec.cjs recorded failing on the previous commit and passing after."
     },
     {
@@ -5802,7 +5869,9 @@
         "Jellyfin.Plugin.JellyfinEnhanced/js/locales/ (32 files)"
       ],
       "status": "ported",
-      "rewriteCommits": [],
+      "rewriteCommits": [
+        "10318136e1a00c193148e84c18f56e04c5505be0"
+      ],
       "notes": "Applied as is (git show 2c7f5dcb | git apply, clean): the 32 locale files are byte-identical to upstream's at 2c7f5dcb. Among its new keys, panel_media_tags_* (from 1764418f) and requests_approve*, jellyseerr_auto_approve_notice, jellyseerr_request_as and jellyseerr_tags_* (from a66d70c5) stay unused until those deferred commits land."
     },
     {
@@ -5859,7 +5928,9 @@
         "tests/backend/PosterTags/NativeLookRulesTests.cs"
       ],
       "status": "ported",
-      "rewriteCommits": [],
+      "rewriteCommits": [
+        "63a89b6a85209b890f89acd04666874cd1c52347"
+      ],
       "notes": "The stamper hunk applies at Features/MediaTags/PosterTags/NativePosterTagStamper.cs. Upstream's test is added to tests/backend/Features/MediaTags/PosterTags/NativeLookRulesTests.cs (the rewrite's SpoilerIdentityService also takes the paths); its Thumb case was recorded failing first."
     },
     {
@@ -5911,7 +5982,9 @@
         "tests/backend/PosterTags/PosterTokenTests.cs"
       ],
       "status": "ported",
-      "rewriteCommits": [],
+      "rewriteCommits": [
+        "6784a06312c2a7141b8e1fd47d51498f4fabfcc7"
+      ],
       "notes": "Planner hunk applies at Features/MediaTags/PosterTags/Rendering/PosterTagPlan.cs. CompositionVersion goes 6 to 7 here (upstream 7 to 8: its 7 is ca32aa70, deferred), so PosterTokenTests assert 9.7; ca32aa70's side branch takes 8, upstream's final value. Upstream's PosterEdgeSpacingTests applied and recorded failing first."
     },
     {
@@ -5936,7 +6009,9 @@
         "tests/backend/Integrations/IntegrationCalendarTests.cs"
       ],
       "status": "ported",
-      "rewriteCommits": [],
+      "rewriteCommits": [
+        "09d4062b37ad788b114252b6cd6266a4c10ecbcb"
+      ],
       "unmappedPaths": [
         "Jellyfin.Plugin.JellyfinEnhanced/Controllers/JellyfinEnhancedController.cs"
       ],
@@ -5959,7 +6034,9 @@
         "manifest.json"
       ],
       "status": "ported",
-      "rewriteCommits": [],
+      "rewriteCommits": [
+        "98b3d89a01db337412fd33aa2f0c754149eca800"
+      ],
       "notes": "manifest.json is byte-identical to upstream's at 29a07b0a: the two catalog entries the plugin catalog sync added for Jellyfin Tweaks 5.2.0.0 (its Jellyfin 12 and Jellyfin 10.11 builds). Release data about another plugin, not code; applied as is."
     },
     {
@@ -5985,7 +6062,9 @@
         "tests/backend/PosterTags/GenreStyleTests.cs"
       ],
       "status": "ported",
-      "rewriteCommits": [],
+      "rewriteCommits": [
+        "c92d5b77dc154090bd8f0784740456cb410642c6"
+      ],
       "notes": "js/tags/genre-icons.json applied as is (hand-written here too); the web table upstream edits by hand in genretags.js is generated here (client/src/features/media-tags/types/genre/genre-table.ts by scripts/generate_genre_labels.py) and comes out with the same entries. Upstream's GenreStyleTests count (155 to 170) applies at tests/backend/Features/MediaTags/PosterTags/GenreStyleTests.cs. Differences from upstream: (1) PosterTagSettings.ResolverVersion goes from 42 to 43, with the four tests that pin the number: the same settings and data now give another genre glyph and Tag Styles label for these names, so native posters stamped with the default glyph would otherwise keep it; upstream leaves the version alone (filed as a found bug). (2) Tests added: two cases in the shared tests/fixtures/genre-styles.json (the Dutch Animatie and TMDB's combined Sci-Fi & Fantasy), which the native, web and browser genre suites all read; both failed on the web and native sides before the port. No setting, route, authorization or registration changes; the tag-cache schema is unchanged."
     },
     {
@@ -6042,7 +6121,9 @@
         "tests/frontend/bootstrap/bootstrap-media-tags-hub.test.mjs"
       ],
       "status": "ported",
-      "rewriteCommits": [],
+      "rewriteCommits": [
+        "c5b1f56c5450042f1bbd591e7d3f60368cb7aebc"
+      ],
       "notes": "Applied as is: .github/ISSUE_TEMPLATE/bug.md, the new .github/docs/root-404.html and its publishing step in .github/workflows/docs.yml (this tree's docs workflow is upstream's), and docs/404.md. README.md and CONTRIBUTING.md differ from upstream here, so their links are rewritten the same way (every published-docs link with a page path gains latest/; the bare site root stays, as upstream, since mike's default sends it to latest/): 35 in README.md, as upstream, and 3 in CONTRIBUTING.md. The three client links are in TypeScript here: the Community analytics note (client/src/admin/config/sections/admin.ts, built into Configuration/admin/sections.js) and the Media Tags user-guide link of the admin page and of the settings hub (client/src/features/media-tags/admin/admin-tags.ts, settings/ui-panel-media-tags.ts). Upstream's test hunk applies at tests/frontend/bootstrap/bootstrap-media-tags-hub.test.mjs, and its follow-up b79014b0 (the two docs-link tests this change breaks) is part of this rewrite commit; all three failed before the port. Not ported: the hunk to the Leaving soon home row note, which this tree does not have yet (upstream adds it in 8328c6d4, deferred); that port takes the latest/ link. No route, authorization or registration changes."
     },
     {
@@ -6067,7 +6148,9 @@
         "tests/frontend/features/features-tag-translations.test.mjs"
       ],
       "status": "ported",
-      "rewriteCommits": [],
+      "rewriteCommits": [
+        "c5b1f56c5450042f1bbd591e7d3f60368cb7aebc"
+      ],
       "with": "66c5eacdfa60c08897abe38d7daf3dfd0df89227",
       "notes": "Upstream's follow-up to 66c5eacd: the Media Tags docs-link tests expect latest/. Its two hunks apply at tests/frontend/features/media-tags/features-media-tags-docs-links.test.mjs and features-tag-translations.test.mjs and are part of the rewrite commit of 66c5eacd, where the tests would otherwise fail (seen failing before that port). No difference from upstream."
     },
@@ -6088,7 +6171,9 @@
         "manifest.json"
       ],
       "status": "ported",
-      "rewriteCommits": [],
+      "rewriteCommits": [
+        "b2eff112bbf15c7e2fd122b2422fd4ec9004065c"
+      ],
       "notes": "manifest.json is byte-identical to upstream's at fb3f3ced: the two catalog entries the plugin catalog sync added for JavaScript Injector 4.2.0.0 (its Jellyfin 12 and Jellyfin 10.11 builds). Release data about another plugin, not code; applied as is."
     },
     {
@@ -6238,7 +6323,9 @@
         "Jellyfin.Plugin.JellyfinEnhanced/js/locales/ (32 files)"
       ],
       "status": "ported",
-      "rewriteCommits": [],
+      "rewriteCommits": [
+        "36c3b1655ff484c7ec28ab56f6f589b59efe5bf0"
+      ],
       "notes": "Applied as is (git show 5bc9adfa | git apply, clean): the 32 locale files under Jellyfin.Plugin.JellyfinEnhanced/js/locales/ are byte-identical to upstream's at 5bc9adfa. Most new keys (arr_search_*, arr_progress_* and the three downloads_status_* labels) are the strings of upstream's item-menu arr search (05e8b337), deferred here, so this tree's en.json does not have them yet and nothing reads them; they wait in these languages like the other keys of deferred ports. The only changed values are the four panel_media_tags_* strings in ca.json (from 1764418f, also deferred). No key goes, and no key the server reads for poster tag captions changes."
     },
     {
@@ -6260,7 +6347,9 @@
         "tests/frontend/core/core-tag-pipeline.test.mjs"
       ],
       "status": "ported",
-      "rewriteCommits": [],
+      "rewriteCommits": [
+        "d7aaa5d5dfff3c4893a151457b4487e24951a7ec"
+      ],
       "notes": "Applied as is at the moved path tests/frontend/features/media-tags/core-tag-pipeline.test.mjs (git apply, clean): the free-scan test fixes performance.now() at 0, so the slices the scan sizes from measured card time stay zero-cost on a slow runner. The rewrite's scan (client/src/features/media-tags/pipeline/scan.ts) reads the same global clock; checked that the stub reaches it (a throwing stub fails the test). scripts/test-under-load.py --starve did not reproduce the original failure in 6 runs either way, so there is no failing record; the change only removes the dependence on real time. No difference from upstream."
     },
     {
@@ -6280,7 +6369,9 @@
         "Jellyfin.Plugin.JellyfinEnhanced/JellyfinEnhanced.csproj"
       ],
       "status": "ported",
-      "rewriteCommits": [],
+      "rewriteCommits": [
+        "8023c37c4054ca00129367af4f003cb247255c98"
+      ],
       "notes": "AssemblyVersion and FileVersion 12.19.0.0, as upstream main. docs/advanced/api.md names the same version (upstream's still says 12.14.0.0)."
     },
     {
@@ -6300,7 +6391,9 @@
         "manifest.json"
       ],
       "status": "ported",
-      "rewriteCommits": [],
+      "rewriteCommits": [
+        "8023c37c4054ca00129367af4f003cb247255c98"
+      ],
       "with": "d069c38269ccfdc751f5f594bc53108e061ac363",
       "notes": "manifest.json is byte-identical to upstream's at d28591a9: the two catalog entries the release workflow added for 12.19.0.0 (the Jellyfin 12 and the Jellyfin 10.11 build). They are release data about artifacts upstream published, not code; their changelog also lists upstream commits deferred here (15dd01d8, eed536fb, 8328c6d4, 1764418f, ca32aa70, 103fbcb7, 7bf2d933 and 05e8b337). The rewrite builds for Jellyfin 12 only, and nothing is built or published by this commit."
     },
