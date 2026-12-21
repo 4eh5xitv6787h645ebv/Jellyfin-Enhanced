@@ -807,7 +807,15 @@
         }, { signal });
       });
     }
+    function onDocument(type, listener, signal) {
+      const copy = document.getElementById("JellyfinEnhancedPage");
+      const until = signal ?? new AbortController().signal;
+      document.addEventListener(type, (event) => {
+        if (!copy || copy.isConnected && !copy.jeParked) listener(event);
+      }, { signal: until });
+    }
     const engine2 = {
+      onDocument,
       sections,
       mountShell() {
         mountShell(new MountLifecycle());

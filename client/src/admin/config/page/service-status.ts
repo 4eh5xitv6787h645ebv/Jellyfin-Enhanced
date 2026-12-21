@@ -9,7 +9,7 @@ import { MIRROR } from '../engine/schema';
 export type ServiceStatusDeps = Pick<PageModules, 'context' | 'connections' | 'tabs'>;
 
 export function createServiceStatus(m: ServiceStatusDeps) {
-    const { ApiClient } = m.context;
+    const { ApiClient, JEAdmin } = m.context;
 
         /**
          * Reads `.value` from a selector, returning '' if the element is missing.
@@ -596,12 +596,12 @@ export function createServiceStatus(m: ServiceStatusDeps) {
     /** Runs this module's start-up work, in the page's original order. */
     function wire(): void {
         // Maintainerr and Reclaimerr are one choice: switching either on switches the other off (upstream da0ea773).
-        document.addEventListener('change', function(e) {
+        JEAdmin.onDocument('change', function(e) {
             var target = asInput(e.target instanceof Element ? e.target : null);
             if (!target || !target.checked || (target.id !== 'LeavingSoonMaintainerrEnabled' && target.id !== 'ReclaimerrEnabled')) return;
             var other = asInput(document.getElementById(target.id === 'ReclaimerrEnabled' ? 'LeavingSoonMaintainerrEnabled' : 'ReclaimerrEnabled'));
             if (other && other.checked) { other.checked = false; other.dispatchEvent(new Event('change', { bubbles: true })); }
-        }, { signal: m.context.lifecycle.signal });
+        }, m.context.lifecycle.signal);
         wireImportUsers();
         wireUserAudit();
         // The Maintainerr card: Refresh now, and a fresh read whenever the Services tab (its linked copy) is opened,
@@ -609,10 +609,10 @@ export function createServiceStatus(m: ServiceStatusDeps) {
         var refreshButton = asControl(document.getElementById('maintainerrRefreshBtn'));
         if (refreshButton) {
             refreshButton.addEventListener('click', function() { void loadMaintainerr(true); }, { signal: m.context.lifecycle.signal });
-            document.addEventListener('click', function(e) {
+            JEAdmin.onDocument('click', function(e) {
                 var target = e.target instanceof Element ? e.target : null;
                 if (target && target.closest('.jellyfin-tab-button[data-tab="services"]')) m.context.lifecycle.timeout(function() { void loadMaintainerr(false); }, 0);
-            }, { signal: m.context.lifecycle.signal });
+            }, m.context.lifecycle.signal);
             m.context.lifecycle.timeout(function() { void loadMaintainerr(false); }, 0);
         }
     }

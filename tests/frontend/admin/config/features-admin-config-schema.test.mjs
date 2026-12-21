@@ -210,3 +210,42 @@ test('only one copy of the page keeps its content when jellyfin-web holds severa
     second.dispatchEvent(new dom.window.CustomEvent('viewbeforeshow'));
     assert.deepEqual(live(), ['second']);
 });
+
+// Upstream 89b776d1: a listener on document acts only while its copy of the page is the live one.
+test('a listener on document acts only while its copy of the page is the live one', (t) => {
+    const dom = new JSDOM('<!doctype html><body></body>', { runScripts: 'outside-only' });
+    t.after(() => dom.window.close());
+    const { window } = dom;
+    const { document } = window;
+    window.eval(readFileSync(join(config, 'jeAdmin.js'), 'utf8'));
+    const heard = [];
+    const add = (name) => {
+        document.querySelectorAll('#JellyfinEnhancedPage').forEach((old) => old.removeAttribute('id'));
+        const copy = document.createElement('div');
+        copy.id = 'JellyfinEnhancedPage';
+        document.body.appendChild(copy);
+        window.JEAdmin.onDocument('click', () => heard.push(name));
+        return copy;
+    };
+    const click = () => { heard.length = 0; document.body.click(); return [...heard]; };
+    const first = add('first');
+    const second = add('second');
+    first.jeParked = true;
+    assert.deepEqual(click(), ['second']);
+    first.jeParked = null;
+    second.jeParked = true;
+    assert.deepEqual(click(), ['first']);
+    first.remove();
+    assert.deepEqual(click(), []);
+});
+
+// The rewrite's page modules (client/src/admin/config/page/*.ts, one set per copy of the page, released when
+// jellyfin-web destroys that view) listen on document through JEAdmin.onDocument. The engine's own listeners
+// (engine/*.ts) belong to its current mount, which a later mount disposes, so they need no copy check.
+test('no settings page module adds a document listener of its own', () => {
+    const dir = join(root, '..', 'client', 'src', 'admin', 'config', 'page');
+    const lines = readdirSync(dir).filter((f) => f.endsWith('.ts'))
+        .flatMap((f) => readFileSync(join(dir, f), 'utf8').split('\n').filter((line) => line.includes('document.addEventListener(')));
+    // The one left removes itself again: the timing editor's Escape key.
+    assert.deepEqual(lines.map((l) => l.trim()).filter((l) => !l.includes('onKey')), []);
+});

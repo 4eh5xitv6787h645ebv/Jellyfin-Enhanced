@@ -10,8 +10,8 @@ export { clone };
 /** The page's markup and its scripts: in the rewrite both are in the generated configPage.html. */
 export const pageSource = () => pageHtml();
 
-// What the server holds besides the configuration. The page builds some settings' controls from these lists, and drops
-// the saved choice when its list is empty, so each has the entry the round-trip test chooses.
+// What the server holds besides the configuration. The page builds some settings' controls from these lists, so each has
+// the entry the round-trip test chooses.
 export const serverLists = {
     userId: '33333333333333333333333333333333',
     libraryId: '22222222222222222222222222222222',
@@ -27,19 +27,27 @@ const get = (url) => {
     return [];
 };
 
+// How the lists answer: 'ok', 'empty' (success with nothing in it), 'fail', or 'hang' (still loading when Save is pressed).
+const answer = (lists, value) => {
+    if (lists === 'fail') return Promise.reject(new Error('unavailable'));
+    if (lists === 'hang') return new Promise(() => {});
+    if (lists !== 'empty') return Promise.resolve(value);
+    return Promise.resolve(Array.isArray(value) ? [] : {});
+};
+
 /** The page loaded over `stored`. `save()` presses Save and returns the configuration the page sent. */
-export async function bootConfigPage(t, stored) {
+export async function bootConfigPage(t, stored, { lists = 'ok', respond } = {}) {
     const h = bootGenerated({
         saved: stored,
-        ajax: (request) => (request.type === 'GET' || !request.type ? get(request.url) : undefined),
-        getJSON: (url) => get(url),
-        getUsers: () => [{ Id: serverLists.userId, Name: 'Pat' }],
+        ajax: (request) => (request.type === 'GET' || !request.type ? respond?.(request.url) ?? answer(lists, get(request.url)) : undefined),
+        getJSON: (url) => respond?.(url) ?? answer(lists, get(url)),
+        getUsers: () => answer(lists, [{ Id: serverLists.userId, Name: 'Pat' }]),
         globals: { jeCdnUrl: (subpath) => `http://jf.test/JellyfinEnhanced/cdn/${subpath}` },
     });
     t.after(() => h.close());
     await h.ready();
     h.window.JEAdmin.confirm = async () => true;
-    h.window.JEAdmin.alert = async () => {};
+    // Alerts stay: the page draws them in the document, where the refused-save tests read them.
     h.show();
     await settle(h.window, 60);
     const puts = h.calls.puts;

@@ -11,7 +11,7 @@ import type { MediaTagsTabContext } from './types';
 export type MediaTagsTabDeps = Pick<PageModules, 'context' | 'displayCards'>;
 
 export function createMediaTagsTab(m: MediaTagsTabDeps) {
-    const { ApiClient, lifecycle, page } = m.context;
+    const { ApiClient, JEAdmin, lifecycle, page } = m.context;
 
             // === Media Tags tab (#media-tags) ===
             // js/enhanced/admintags/ draws it the first time it opens (JE.adminTags.mountTab) and saves each change
@@ -202,19 +202,19 @@ export function createMediaTagsTab(m: MediaTagsTabDeps) {
                     tree.appendChild(a);
                 });
                 btn.after(tree);
-                document.addEventListener('je-media-tags-section', function (e) {
+                JEAdmin.onDocument('je-media-tags-section', function (e) {
                     var id = eventDetail(e).section;
                     tree.querySelectorAll<HTMLElement>('.jea-nav-leaf').forEach(function (a) {
                         var on = a.dataset.jeMtSection === id;
                         a.classList.toggle('on', on);
                         if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
                     });
-                }, { signal: lifecycle.signal });
+                }, lifecycle.signal);
             })();
 
             // A Media Tags change that is not saved (refused, failed, changed by another administrator) marks the tab's
             // sidebar entry, so it is seen from any tab. A save updates the Display card's summary.
-            document.addEventListener('je-media-tags-store', function (e) {
+            JEAdmin.onDocument('je-media-tags-store', function (e) {
                 var d = eventDetail(e);
                 var btn = page && asHtml(page.querySelector('.jellyfin-tab-button[data-tab="' + JE_MT_TAB + '"]'));
                 if (btn) {
@@ -229,7 +229,7 @@ export function createMediaTagsTab(m: MediaTagsTabDeps) {
                     if (note) note.textContent = bad ? (d.state === 'conflict' ? ' (changed by someone else, not saved)' : ' (not saved)') : '';
                 }
                 if (d.type === 'saved' && d.values && m.displayCards._jeMediaTagsConfig) m.displayCards.renderMediaTagsCard(Object.assign({}, m.displayCards._jeMediaTagsConfig, d.values));
-            }, { signal: lifecycle.signal });
+            }, lifecycle.signal);
     }
 
     return {

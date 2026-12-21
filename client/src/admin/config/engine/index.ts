@@ -165,7 +165,21 @@ export function createEngine(): AdminEngine {
         });
     }
 
+    /** A copy of the page; jeParked holds its content while another copy is the live one (startup.ts). */
+    type PageCopy = HTMLElement & { jeParked?: unknown };
+
+    // A listener on document outlives its copy of the settings page (until jellyfin-web destroys that view), and
+    // jellyfin-web may hold several copies. It acts only while the copy that added it is the live one, so one click is
+    // never handled once per visit. The engine's own listeners need none of this: a mount disposes the one before it.
+    function onDocument(type: string, listener: (event: Event) => void, signal?: AbortSignal): void {
+        const copy = document.getElementById('JellyfinEnhancedPage') as PageCopy | null;
+        // Without a signal the listener lasts as long as the document, as a plain one does.
+        const until = signal ?? new AbortController().signal;
+        document.addEventListener(type, event => { if (!copy || (copy.isConnected && !copy.jeParked)) listener(event); }, { signal: until });
+    }
+
     const engine: AdminEngine = {
+        onDocument,
         sections,
         mountShell() {
             mountShell(new MountLifecycle());

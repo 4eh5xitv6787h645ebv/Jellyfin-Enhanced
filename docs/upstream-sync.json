@@ -6858,8 +6858,9 @@
         "tests/frontend/features/features-admin-config-schema.test.mjs",
         "tests/frontend/helpers/config-page.mjs"
       ],
-      "status": "pending",
-      "rewriteCommits": []
+      "status": "ported",
+      "rewriteCommits": [],
+      "notes": "Upstream's tests ran on the generated page (tests/frontend/helpers/config-page.mjs gains lists/respond); seven already passed here (lists failing or still loading, late answers, the language list, the auto-request choice across quality modes). Ported: save refusals (client/src/admin/config/page/save.ts, SaveRefusal; saveConfig resolves with whether it saved, so Import Users Now stops), an empty stored user selection shown as All users (maintenanceUserIds in domain/config-values.ts), selectStoredValue for the auto-request selects, an empty user or library list keeping the stored value, an all-deleted Spoiler Guard selection kept until a box changes, and JEAdmin.onDocument (engine/index.ts) for the page modules' document listeners. The engine's own listeners stay plain: a mount disposes the one before it. The helper no longer silences alerts: the refusal tests read them in the document. The source-scan test covers client/src/admin/config/page/*.ts."
     },
     {
       "sha": "7d80e3b271ffd808bbae2e13ae0b84fc40a3bf92",
