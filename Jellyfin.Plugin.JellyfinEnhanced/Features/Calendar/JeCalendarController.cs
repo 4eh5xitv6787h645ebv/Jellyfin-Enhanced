@@ -643,6 +643,11 @@ namespace Jellyfin.Plugin.JellyfinEnhanced.Features.Calendar
             Action<Dictionary<string, DateTime>, string, object?> addRelease,
             CancellationToken ct)
         {
+            // Radarr's release dates are calendar days at midnight UTC, while the start is the viewer's local midnight
+            // (later that same day, west of UTC): take the whole first day. The page leaves out days it does not show.
+            startDate = startDate.Date;
+            startIso = startDate.ToString("yyyy-MM-dd'T'HH:mm:ss'Z'", System.Globalization.CultureInfo.InvariantCulture);
+
             return _arrInstanceClient.FetchAndMapAsync<List<ArrItem>>(
                 instance,
                 $"/api/v3/calendar?unmonitored=true&start={startIso}&end={endIso}",

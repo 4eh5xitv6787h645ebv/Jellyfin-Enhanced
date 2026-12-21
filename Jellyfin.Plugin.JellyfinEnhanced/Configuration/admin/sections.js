@@ -452,7 +452,7 @@
             type: "toggle",
             default: false,
             label: "Use each user's Seerr streaming region",
-            desc: `Look up streaming providers in the Seerr "Streaming Region" of each user (their own Seerr setting, else Seerr's global one, else US as Seerr does) and ignore the Default Region and users' own Elsewhere country for providers. Needs the Seerr integration. If Seerr gives no region, the Default Region is used.`
+            desc: `Use each user's Seerr "Streaming Region" (their own Seerr setting, else Seerr's global one, else US as Seerr does) for streaming providers and release dates, ahead of the user's own Elsewhere country and the Default Region. Needs the Seerr integration. If Seerr cannot be read, the user's Elsewhere country or the Default Region is used.`
           },
           {
             id: "ElsewhereSeasonProviders",

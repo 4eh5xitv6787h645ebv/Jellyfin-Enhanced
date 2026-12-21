@@ -1,5 +1,6 @@
 import { featureContext, type FeatureContext, type SaveOptions } from '../../host/context';
 import type { BootstrapArrInstance, BootstrapPrivateConfig, BootstrapPublicConfig, ElsewhereSettings } from '../../contracts/generated';
+import type { SeerrApiFacade } from '../seerr/public-api';
 
 /**
  * Host boundary for the details-page provider features. Each entry names the
@@ -172,7 +173,9 @@ export interface MediaInfoBridge {
 export interface SpoilerStateProbe { hasAnyState?(): boolean }
 export interface ReleaseBridge {
     session?: DetailsSession;
-    pluginConfig?: Pub<'DEFAULT_REGION'>;
+    pluginConfig?: Pub<'DEFAULT_REGION' | 'ElsewhereUseSeerrRegion' | 'JellyseerrEnabled'>;
+    /** The user's saved Elsewhere choices (`Region`: their country). */
+    userConfig?: { elsewhere?: unknown };
     helpers?: ItemCacheHelper & { addCSS?(id: string, css: string): void };
     core?: { api?: { manager?: ConcurrencyManager } };
     t: Translate;
@@ -247,6 +250,8 @@ export interface DetailsPeers {
     invalidateUserReviewTagCache(tmdbKey: string): void;
     /** media-tags' people tags, for the details page's visits (step C4). */
     peopleTags: PeopleTagsInternals;
+    /** Seerr's API facade: the user's Seerr streaming region, for release dates. */
+    jellyseerrAPI: Pick<SeerrApiFacade, 'getStreamingRegion'>;
 }
 export type DetailsContext<Core extends object> = FeatureContext<DetailsOwn, DetailsPeers, Core>;
 /** The feature context around an entry's bridge slice. Its own facades stay on that bridge. */

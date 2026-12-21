@@ -1194,6 +1194,10 @@
       "category": "Shared"
     },
     {
+      "path": "Jellyfin.Plugin.JellyfinEnhanced/Shared/Seerr/SeerrStreamingRegion.cs",
+      "category": "Shared"
+    },
+    {
       "path": "Jellyfin.Plugin.JellyfinEnhanced/Shared/Seerr/SeerrUserLookup.cs",
       "category": "Shared"
     },
@@ -10902,6 +10906,10 @@
       "file": "Jellyfin.Plugin.JellyfinEnhanced/Features/DetailsProviders/Services/WikidataAwardsService.cs"
     },
     {
+      "literal": "elsewhere.json",
+      "file": "Jellyfin.Plugin.JellyfinEnhanced/Features/Downloads/JeDownloadsController.Requests.cs"
+    },
+    {
       "literal": "hidden-content.json",
       "file": "Jellyfin.Plugin.JellyfinEnhanced/Features/HiddenContent/Events/ContinueWatchingPlaybackEvents.cs"
     },
@@ -11412,10 +11420,10 @@
   ],
   "counts": {
     "build_targets": 1,
-    "files": 570,
+    "files": 571,
     "routes": 228,
     "configuration_properties": 799,
-    "storage_references": 100,
+    "storage_references": 101,
     "scheduled_tasks": 17,
     "locales": 33
   }

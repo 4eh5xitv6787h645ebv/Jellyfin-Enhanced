@@ -4703,11 +4703,11 @@
       "subject": "fix(dates): keep release dates on their day and follow the user's region",
       "class": "fix",
       "features": [
-        "admin",
+        "downloads",
         "calendar",
         "details-providers",
-        "downloads",
-        "seerr"
+        "seerr",
+        "admin"
       ],
       "issues": [
         "#574",
@@ -4737,11 +4737,12 @@
         "tests/frontend/features/features-release-dates.test.mjs",
         "tests/frontend/regressions/calendar-days-timezone.test.mjs"
       ],
-      "status": "pending",
+      "status": "ported",
       "rewriteCommits": [],
       "unmappedPaths": [
         "Jellyfin.Plugin.JellyfinEnhanced/Controllers/JellyfinEnhancedController.cs"
-      ]
+      ],
+      "notes": "Backend: the Seerr streaming-region read moves out of JeSeerrController.Users.cs into Shared/Seerr/SeerrStreamingRegion.cs (upstream made it one method in its controller; here the Downloads requests list needs it too, and a stateless helper two features share belongs in Shared); the route keeps its answers and 499. Features/Downloads/JeDownloadsController.Requests.cs resolves the user's release region (Seerr region when followed, else their Elsewhere country, else DEFAULT_REGION), picks the digital date of that country, then US, then TMDB's order (region-keyed cache), and takes Sonarr's next air time per TVDB id (earliest across instances). Features/Calendar takes Radarr's whole first day. Client: calendar-page-data.ts keeps Radarr days on their own day inside the range, downloads render-helpers.ts reads bare TMDB days as local days, elsewhere.ts announces a changed country, release-dates.ts uses the user's country (Seerr's region read through the jellyseerrAPI peer facade) and drops shown dates on the event, request-modals.ts takes a date's own year; the admin text and docs as upstream. Already present here: More Info's dates and years were already read as calendar days (details/domain/dates.ts), so render-entry.ts and seasons-entry.ts are unchanged. Upstream's tests applied: the backend ones go to tests/backend/Features/Downloads/ApiDownloadsTests.cs (the requests route lives in Downloads; GuardedSeerr gets the user configuration manager as upstream's does); the calendar regression test hands in no state, since this tree's data module makes its own (it returns at once when one exists). The region listener in release-dates.ts lives for the signed-in user (re-armed on user change) so the leak guard accepts it; elsewhere.ts drops two alias lines to stay within its size ratchet."
     },
     {
       "sha": "b886093c259a6933681fd55fdb4c99db1fbd3c3f",
