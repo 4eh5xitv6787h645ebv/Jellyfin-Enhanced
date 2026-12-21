@@ -6672,8 +6672,9 @@
       "paths": [
         ".github/workflows/ (9 files)"
       ],
-      "status": "pending",
-      "rewriteCommits": []
+      "status": "ported",
+      "rewriteCommits": [],
+      "notes": "The same two pins (step-security/harden-runner 2.24.0, a0aec960; actions/setup-node 7.2.0, 8fccf151) in every workflow upstream changed, plus the actions/setup-node pin in rewrite-validation.yml, which only the rewrite has, and codeql.yml's setup-node step, which only the rewrite's codeql.yml has."
     },
     {
       "sha": "cd9e0001ca93446589e11ffb58fb83514a8cd718",
