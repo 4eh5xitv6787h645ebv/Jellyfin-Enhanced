@@ -7282,11 +7282,12 @@
         "Jellyfin.Plugin.JellyfinEnhanced/js/plugin.js",
         "tests/backend/Integrations/IntegrationAnilistReviewsTests.cs"
       ],
-      "status": "pending",
+      "status": "ported",
       "rewriteCommits": [],
       "unmappedPaths": [
         "Jellyfin.Plugin.JellyfinEnhanced/Controllers/JellyfinEnhancedController.cs"
-      ]
+      ],
+      "notes": "Four parts. (1) reviews.json: already written atomically here (Configuration/UserConfigurationManager.cs WriteStoreUnlocked goes through WriteUserDocument, a temporary file and a move); unchanged. (2) bookmarks_library_title added to en.json as upstream and used by client/src/features/bookmarks/library-page.ts (page title, sidebar entry without the English fallback), library-init.ts (native tab) and client/src/bootstrap/loader/group-rules.ts (the loader's tab title key, upstream's plugin.js FEATURE_PAGES line); upstream's bookmarks-library-entry.js has no separate counterpart here. (3) Features/DetailsProviders/Services/AnilistReviewsService.cs: upstream's in-flight sharing (Lazy per id, WaitAsync on the caller's token, its own 15 s timeout, faults observed, own-entry removal); the cache keeps this tree's existing cap (MaxCacheEntries 200, expired first then the entry that expires first) instead of upstream's 500 with a clear when full, and its existing cap test. (4) Shared/Tmdb/TmdbResponseCache.IfNoneMatchMatches TryParses the ETag; the CDN asset (JePlatformController.Assets.cs), tag-cache (JeMediaTagsController.TagCache.cs) and avatar (JePlatformController.cs, both checks) 304s use it; every such ETag here is quoted. Tests failing before, passing after: upstream's two AniList concurrency tests in tests/backend/Features/DetailsProviders/IntegrationAnilistReviewsTests.cs (the cancelled caller's wait bounded at 10 s: before the port it waited on the transport forever), IntegrationTmdbTests.ConditionalGetWithAnUnquotedTagIsNoMatch, CdnAssetPinningTests.AssetsAnswerNotModifiedOnlyToAMatchingValidator (a malformed header that contains the tag got a 304), and bootstrap-loader-groups' eight-tabs test now also checks the Bookmarks tab takes its translated title. features-bookmarks-navigation's stub translator gives the key its English value, as the real one does."
     },
     {
       "sha": "197e9916d595ea554a71433e280a5839579e7b41",

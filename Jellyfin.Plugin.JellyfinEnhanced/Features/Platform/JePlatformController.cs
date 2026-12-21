@@ -272,8 +272,7 @@ namespace Jellyfin.Plugin.JellyfinEnhanced.Features.Platform
                     && DateTime.UtcNow - cached.CachedAt < _avatarCacheDuration)
                 {
                     // Serve 304 if client already has this version
-                    if (Request.Headers.TryGetValue("If-None-Match", out var cachedIfNoneMatch)
-                        && cachedIfNoneMatch.ToString().Contains(cached.ETag))
+                    if (Shared.Tmdb.TmdbResponseCache.IfNoneMatchMatches(Request.Headers["If-None-Match"], cached.ETag))
                     {
                         Response.Headers["Cache-Control"] = "public, max-age=3600";
                         Response.Headers["ETag"] = cached.ETag;
@@ -341,8 +340,7 @@ namespace Jellyfin.Plugin.JellyfinEnhanced.Features.Platform
                 }
 
                 // Serve 304 if client already has this version
-                if (Request.Headers.TryGetValue("If-None-Match", out var ifNoneMatch)
-                    && ifNoneMatch.ToString().Contains(etag))
+                if (Shared.Tmdb.TmdbResponseCache.IfNoneMatchMatches(Request.Headers["If-None-Match"], etag))
                 {
                     Response.Headers["Cache-Control"] = "public, max-age=3600";
                     Response.Headers["ETag"] = etag;
