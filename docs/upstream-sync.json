@@ -4615,8 +4615,7 @@
       "subject": "feat(leavingsoon): show how much storage leaving titles will free",
       "class": "feature",
       "features": [
-        "media-tags",
-        "platform"
+        "media-tags"
       ],
       "issues": [],
       "release": "12.19.0.0",
@@ -4633,12 +4632,13 @@
         "docs/enhanced/enhanced-settings.md",
         "tests/frontend/features/features-leavingsoon-page.test.mjs"
       ],
-      "status": "pending",
+      "status": "ported",
       "rewriteCommits": [],
       "unmappedPaths": [
         "Jellyfin.Plugin.JellyfinEnhanced/Controllers/LeavingSoonController.cs",
         "Jellyfin.Plugin.JellyfinEnhanced/js/extras/leavingsoon-page.js"
-      ]
+      ],
+      "notes": "Backend in Features/MediaTags/JeMediaTagsController.LeavingSoon.cs (the list collects the visible items first, then marks a season or episode listed beside its series or season within, and a season without a removal-tool size is sized from its own episodes, found through its show), client in client/src/features/media-tags/leaving-soon/leaving-soon-page.ts (TB sizes, the heading's total beside the count, built as text as this tree's heading already is). Upstream's frontend test, en.json key and docs applied (two hunks by hand: the test file moved to tests/frontend/features/media-tags/, api.md's line differs). Upstream added no backend test; a new one in IntegrationReclaimerrRoutesTests drives the route with a series, its season and a lone season. This tree's Reclaimerr feed takes no season scope yet (upstream 253bdf78 adds it), so the test lists the seasons as series entries; the route reads only the item."
     },
     {
       "sha": "c6cb1fda536d18a1d64fa80cef63cfd0a7301ae6",
