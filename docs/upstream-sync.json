@@ -5230,8 +5230,9 @@
       "paths": [
         "tests/backend/Support/CoreFixture.cs"
       ],
-      "status": "pending",
-      "rewriteCommits": []
+      "status": "ported",
+      "rewriteCommits": [],
+      "notes": "Applied unchanged to tests/backend/Support/CoreFixture.cs."
     },
     {
       "sha": "3212cbc1acac74c91e9ab69815660237d2cd6a28",
