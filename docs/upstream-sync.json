@@ -6185,7 +6185,7 @@
         "tests/frontend/requests/requests-page-container.test.mjs",
         "tests/inventory/generate.py"
       ],
-      "status": "pending",
+      "status": "deferred",
       "rewriteCommits": [],
       "unmappedPaths": [
         "Jellyfin.Plugin.JellyfinEnhanced/Controllers/ArrProgressController.cs",
@@ -6213,7 +6213,9 @@
         "Jellyfin.Plugin.JellyfinEnhanced/js/arr/search/arr-search-menu.js",
         "Jellyfin.Plugin.JellyfinEnhanced/js/component-groups.json",
         "Jellyfin.Plugin.JellyfinEnhanced/js/component-scripts.json"
-      ]
+      ],
+      "reason": "A new feature of about 25,000 lines in one commit (89 files): Search, Interactive Search and Manage in the item menu, arr progress and arrival tracking, and the Jellyfin library bridge. It adds eleven shipped modules to js/component-scripts.json (js/arr/search/* and js/arr/progress/*) and two groups to js/component-groups.json; AGENTS.md allows a new component-scripts entry only with the maintainer's approval in scripts/component-outputs-approved.json, or the modules must be folded into existing outputs, which is a design decision for the maintainer. It also adds two controllers' worth of routes (ArrSearchController, ArrProgressController) and service registrations, and changes the arr fetch helper and existing controller code. The Downloads card escaping fix it carries is already present here: client/src/features/downloads/render-cards.ts escapes the title, subtitle, poster URL, media id and status label on both card types (checked against upstream's hunks); the status-colour, Warning-state and tab-behaviour changes are not.",
+      "needs": "The maintainer's decision on the eleven new modules (approve them in scripts/component-outputs-approved.json, or fold them into existing outputs) and the two new groups; then port it in parts (server actions and their routes with a contract commit, then the client feature, then the Downloads status and tab changes)."
     },
     {
       "sha": "5bc9adfa2339e9314bca2e7bfa15436c2e39ee78",
