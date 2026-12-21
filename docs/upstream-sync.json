@@ -7705,8 +7705,9 @@
       "paths": [
         "Jellyfin.Plugin.JellyfinEnhanced/js/locales/ (32 files)"
       ],
-      "status": "pending",
-      "rewriteCommits": []
+      "status": "ported",
+      "rewriteCommits": [],
+      "notes": "Applied as is (git show c358aca2 | git apply, clean): the 32 locale files under Jellyfin.Plugin.JellyfinEnhanced/js/locales/ are byte-identical to upstream's at c358aca2. It only adds jellyseerr_toast_4k_requested and jellyseerr_err_4k_failed to each language: they are the 4K request toasts of upstream's Seerr request-flow commit 616ed621, deferred here (it changes a service-factory contract line), so this tree's en.json does not have them yet and nothing reads them; they wait like the other keys of deferred ports. No value changes or goes, so no poster caption changes."
     },
     {
       "sha": "c930a60b75dbbef05dcd20efc4f1a30fa9de77df",
