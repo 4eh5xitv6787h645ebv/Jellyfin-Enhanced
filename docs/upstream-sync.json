@@ -4823,8 +4823,9 @@
         "tests/backend/Integrations/IntegrationMaintainerrActionsTests.cs",
         "tests/backend/PosterTags/LeavingSoonTests.cs"
       ],
-      "status": "pending",
-      "rewriteCommits": []
+      "status": "ported",
+      "rewriteCommits": [],
+      "notes": "Ported by hand to Features/MediaTags/Services/LeavingSoonService.cs and MaintainerrActions.cs (the files moved). Deletes(collection) reads Maintainerr's arrAction (0, 1, 2 and 5 delete; an answer without it counts as deleting). ParseCollections skips the others, and so does this tree's PagedCollections, which picks the collections whose members are read page by page (upstream filters in its inline loop), so a collection that only unmonitors is not paged. MaintainerrCollection gains Deletes, Pick takes only manual collections that delete, and the no-collection reason says why. SnapshotSchema goes from 3 to 4 so saved snapshots are read again. Upstream's two tests apply unchanged to the moved test files and were recorded failing before the port, with the one line naming the new Deletes property commented out for that run. tags-status.md: upstream's two sentences merged into this tree's longer text."
     },
     {
       "sha": "e89d80a62156d40ef401ea53567cd8c768ffc43b",
