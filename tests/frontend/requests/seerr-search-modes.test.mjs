@@ -39,8 +39,12 @@ async function searchPage(t) {
   return { h, input, icon, cycle, visible, toasts };
 }
 
-test('the icon cycles mixed, Seerr-only and library-only results', async t => {
+test('the icon cycles mixed, Seerr-only and library-only results, including rows that arrive later', async t => {
   const { h, icon, cycle, visible, toasts } = await searchPage(t);
+  const lateRow = () => {
+    h.document.querySelector('.searchResults').insertAdjacentHTML('beforeend', '<div class="verticalSection" id="late"></div>');
+    return h.document.getElementById('late');
+  };
   const title = () => h.document.querySelector('.sectionTitle').firstChild.textContent;
   // Seerr's own empty-results message stands in for Jellyfin's.
   h.document.getElementById('empty').classList.add('jellyseerr-native-message-hidden');
@@ -52,9 +56,16 @@ test('the icon cycles mixed, Seerr-only and library-only results', async t => {
   assert.equal(icon.title, 'jellyseerr_icon_seerr_only_tooltip');
   assert.equal(toasts.at(-1), 'jellyseerr_toast_filter_on');
   assert.ok(icon.classList.contains('is-filter-active'));
+  // A library row that loads or redraws after the switch stays hidden too.
+  const late = lateRow();
+  assert.equal(h.window.getComputedStyle(late).display, 'none');
+  // The Seerr row stays where the results put it.
+  assert.equal(h.document.querySelector('.searchResults').lastElementChild, late);
+  assert.equal(late.previousElementSibling, h.document.querySelector('.jellyseerr-section'));
 
   cycle();
   assert.deepEqual(visible(), ['#movies', '#empty'], 'the library rows and Jellyfin\'s own message, without the Seerr row');
+  assert.notEqual(h.window.getComputedStyle(late).display, 'none');
   assert.equal(title(), 'jellyseerr_discover_title');
   assert.ok(h.document.getElementById('refresh'), 'the refresh button stays in the heading');
   assert.equal(icon.getAttribute('src'), '/svg/jellyfin.svg');
@@ -85,4 +96,15 @@ test('clearing the search box returns to mixed results', async t => {
   assert.equal(icon.classList.contains('is-filter-active'), false);
   assert.equal(h.document.getElementById('searchPage').classList.contains('je-search-library'), false);
   assert.deepEqual(visible(), ['#movies', '#empty']);
+});
+
+test('a row rendered in Seerr-only mode still finds Jellyfin\'s empty message and stands in for it', async t => {
+  const { h, cycle } = await searchPage(t);
+  cycle();
+  h.JE.jellyseerrUI.renderJellyseerrResults([], 'film', true, true, true);
+  const empty = h.document.getElementById('empty');
+  assert.ok(empty.classList.contains('jellyseerr-native-message-hidden'), 'the page\'s own message counts although the mode hides it');
+  const message = h.document.querySelector('.jellyseerr-no-results-message');
+  assert.ok(message, 'Seerr\'s message replaces it');
+  assert.equal(h.document.getElementById('searchPage').classList.contains('je-search-seerr'), true, 'the mode is still on afterwards');
 });

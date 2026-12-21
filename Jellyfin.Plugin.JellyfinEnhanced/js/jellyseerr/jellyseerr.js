@@ -294,9 +294,6 @@
       let isJellyseerrActive = false;
       let jellyseerrUserFound = false;
       let searchMode = "all";
-      let hiddenSections = [];
-      let originalPosition = null;
-      let movedSection = null;
       let generation = 0;
       let searchCurrentPage = 0;
       let searchTotalPages = 0;
@@ -322,20 +319,9 @@
       };
       const abortSignal = () => JE.requestManager?.getAbortSignal?.("jellyseerr-search") || null;
       const createCard = (item) => ui.createJellyseerrCard?.(item, isJellyseerrActive, jellyseerrUserFound) ?? null;
-      function restoreNativeResults() {
-        hiddenSections.forEach((section) => section.classList.remove("section-hidden"));
-        hiddenSections = [];
-        if (movedSection?.parentNode && originalPosition?.parentNode) {
-          originalPosition.parentNode.insertBefore(movedSection, originalPosition);
-        }
-        originalPosition?.remove();
-        originalPosition = null;
-        movedSection = null;
-      }
       function resetSearchMode() {
-        restoreNativeResults();
         searchMode = "all";
-        document2.querySelectorAll(".je-search-library").forEach((el) => el.classList.remove("je-search-library"));
+        document2.querySelectorAll(".je-search-seerr, .je-search-library").forEach((el) => el.classList.remove("je-search-seerr", "je-search-library"));
       }
       function cycleSearchMode() {
         const searchPage = document2.querySelector("#searchPage");
@@ -344,24 +330,8 @@
           updateIcon();
           return;
         }
-        const previous = searchMode;
-        searchMode = NEXT_SEARCH_MODE[previous];
-        if (searchMode === "seerr") {
-          const sections = searchPage.querySelectorAll(".verticalSection:not(.jellyseerr-section), .noItemsMessage");
-          hiddenSections = Array.from(sections).filter((section) => !section.classList.contains("section-hidden"));
-          hiddenSections.forEach((section) => section.classList.add("section-hidden"));
-          const seerrSection = searchPage.querySelector(".jellyseerr-section");
-          const results = searchPage.querySelector('.searchResults, [class*="searchResults"], .padded-top.padded-bottom-page');
-          if (seerrSection?.parentNode && results) {
-            originalPosition = document2.createElement("div");
-            originalPosition.id = "jellyseerr-placeholder";
-            movedSection = seerrSection;
-            seerrSection.parentNode.insertBefore(originalPosition, seerrSection);
-            results.insertBefore(seerrSection, results.firstChild);
-          }
-        } else if (previous === "seerr") {
-          restoreNativeResults();
-        }
+        searchMode = NEXT_SEARCH_MODE[searchMode];
+        searchPage.classList.toggle("je-search-seerr", searchMode === "seerr");
         searchPage.classList.toggle("je-search-library", searchMode === "library");
         JE.toast?.(JE.t(SEARCH_MODE_TOASTS[searchMode]), 3e3);
         const title = searchPage.querySelector(".jellyseerr-section .sectionTitle");

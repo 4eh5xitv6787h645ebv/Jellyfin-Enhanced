@@ -8441,8 +8441,9 @@
         "Jellyfin.Plugin.JellyfinEnhanced/js/jellyseerr/ui/ui-styles.js",
         "tests/frontend/features/features-seerr-search-modes.test.mjs"
       ],
-      "status": "pending",
-      "rewriteCommits": []
+      "status": "ported",
+      "rewriteCommits": [],
+      "notes": "Ported into client/src/features/seerr/core/search.ts (cycleSearchMode toggles je-search-seerr and je-search-library on #searchPage; resetSearchMode removes both; hiddenSections, the placeholder, the row move and restoreNativeResults are gone), ui/results.ts (isNoResultsMessageShown no longer counts section-hidden and looks past je-search-seerr by lifting the class for the computed-style read; the reposition observer watches childList only, so the class change does not re-run it) and ui/main.css (upstream's je-search-seerr rule added, .section-hidden removed). Upstream's features-seerr-search-modes.test.mjs is in tests/frontend/requests/seerr-search-modes.test.mjs (added with 8abc9132 from this commit's test); this commit adds its late-row check, a check that the Seerr row stays where the results put it, and a test that a row rendered in Seerr-only mode still finds Jellyfin's own empty message. seerr-search-filter.test.mjs now checks the page class and computed visibility instead of section-hidden, its host-hidden section uses Jellyfin's .hide class, its explicit-toggle test checks that no row moves, and 'removed row is not resurrected' drops the placeholder from its name. All recorded failing before the change. Difference: resetSearchMode clears both classes even when the mode is already 'all' (upstream returns early); it has no other state to keep."
     },
     {
       "sha": "46160f06cba9ecb2b64ee0d3cfb7e44d6ac9b28c",

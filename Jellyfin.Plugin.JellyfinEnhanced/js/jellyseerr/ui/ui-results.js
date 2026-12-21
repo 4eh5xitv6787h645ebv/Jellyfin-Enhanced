@@ -280,8 +280,12 @@
       };
       const isNoResultsMessageShown = (el) => {
         if (el.style.display === "none") return false;
-        if (el.classList.contains("jellyseerr-native-message-hidden") || el.classList.contains("section-hidden")) return true;
-        return getComputedStyle(el).display !== "none";
+        if (el.classList.contains("jellyseerr-native-message-hidden")) return true;
+        const filtered = searchPage.classList.contains("je-search-seerr");
+        if (filtered) searchPage.classList.remove("je-search-seerr");
+        const shown = getComputedStyle(el).display !== "none";
+        if (filtered) searchPage.classList.add("je-search-seerr");
+        return shown;
       };
       function positionSection() {
         const noResultsMessage = [...searchPage.querySelectorAll(".noItemsMessage:not(.jellyseerr-no-results-message)")].find(isNoResultsMessageShown);

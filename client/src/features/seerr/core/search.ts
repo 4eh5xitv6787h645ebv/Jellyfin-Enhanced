@@ -85,9 +85,6 @@ export function installSearch(host: SeerrCoreHost): void {
         let isJellyseerrActive = false;
         let jellyseerrUserFound = false;
         let searchMode: SeerrSearchMode = 'all';
-        let hiddenSections: Element[] = [];
-        let originalPosition: HTMLElement | null = null;
-        let movedSection: Element | null = null;
         // Bumped on every account change: no answer from before it renders afterwards.
         let generation = 0;
 
@@ -116,48 +113,19 @@ export function installSearch(host: SeerrCoreHost): void {
         const abortSignal = (): AbortSignal | null => JE.requestManager?.getAbortSignal?.('jellyseerr-search') || null;
         const createCard = (item: SeerrMediaItem) => ui.createJellyseerrCard?.(item, isJellyseerrActive, jellyseerrUserFound) ?? null;
 
-        /** Restore only classes/placement owned by the Seerr-only mode, even after its row disappears. */
-        function restoreNativeResults(): void {
-            hiddenSections.forEach(section => section.classList.remove('section-hidden'));
-            hiddenSections = [];
-            if (movedSection?.parentNode && originalPosition?.parentNode) {
-                originalPosition.parentNode.insertBefore(movedSection, originalPosition);
-            }
-            originalPosition?.remove();
-            originalPosition = null;
-            movedSection = null;
-        }
-
         /** Back to mixed results: a new query, an emptied box, navigation away or an account change. */
         function resetSearchMode(): void {
-            restoreNativeResults();
             searchMode = 'all';
-            document.querySelectorAll('.je-search-library').forEach(el => el.classList.remove('je-search-library'));
+            document.querySelectorAll('.je-search-seerr, .je-search-library').forEach(el => el.classList.remove('je-search-seerr', 'je-search-library'));
         }
 
         /** Double-click on the Seerr icon: mixed results, then only Seerr's, then only the library's. */
         function cycleSearchMode(): void {
             const searchPage = document.querySelector('#searchPage');
             if (!searchPage) { resetSearchMode(); updateIcon(); return; }
-            const previous = searchMode;
-            searchMode = NEXT_SEARCH_MODE[previous];
-            if (searchMode === 'seerr') {
-                const sections = searchPage.querySelectorAll('.verticalSection:not(.jellyseerr-section), .noItemsMessage');
-                hiddenSections = Array.from(sections).filter(section => !section.classList.contains('section-hidden'));
-                hiddenSections.forEach(section => section.classList.add('section-hidden'));
-                const seerrSection = searchPage.querySelector('.jellyseerr-section');
-                const results = searchPage.querySelector('.searchResults, [class*="searchResults"], .padded-top.padded-bottom-page');
-                if (seerrSection?.parentNode && results) {
-                    originalPosition = document.createElement('div');
-                    originalPosition.id = 'jellyseerr-placeholder';
-                    movedSection = seerrSection;
-                    seerrSection.parentNode.insertBefore(originalPosition, seerrSection);
-                    results.insertBefore(seerrSection, results.firstChild);
-                }
-            } else if (previous === 'seerr') {
-                restoreNativeResults();
-            }
-            // A class on the page, so a row rendered or rebuilt later stays hidden too.
+            searchMode = NEXT_SEARCH_MODE[searchMode];
+            // Classes on the page, so rows rendered or rebuilt later stay hidden too.
+            searchPage.classList.toggle('je-search-seerr', searchMode === 'seerr');
             searchPage.classList.toggle('je-search-library', searchMode === 'library');
             JE.toast?.(JE.t(SEARCH_MODE_TOASTS[searchMode]), 3000);
             const title = searchPage.querySelector('.jellyseerr-section .sectionTitle');

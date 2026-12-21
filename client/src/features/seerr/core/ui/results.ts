@@ -220,8 +220,13 @@ export function installResults(host: SeerrCoreHost): void {
         // Other search scripts keep a permanent .noItemsMessage and hide it while there are results.
         const isNoResultsMessageShown = (el: HTMLElement): boolean => {
             if (el.style.display === 'none') return false;
-            if (el.classList.contains('jellyseerr-native-message-hidden') || el.classList.contains('section-hidden')) return true;
-            return getComputedStyle(el).display !== 'none';
+            if (el.classList.contains('jellyseerr-native-message-hidden')) return true;
+            // Look past the Seerr-only class to see what the page itself shows (the observer watches no attributes).
+            const filtered = searchPage.classList.contains('je-search-seerr');
+            if (filtered) searchPage.classList.remove('je-search-seerr');
+            const shown = getComputedStyle(el).display !== 'none';
+            if (filtered) searchPage.classList.add('je-search-seerr');
+            return shown;
         };
         function positionSection(): boolean {
             const noResultsMessage = [...searchPage.querySelectorAll<HTMLElement>('.noItemsMessage:not(.jellyseerr-no-results-message)')].find(isNoResultsMessageShown);
