@@ -6237,8 +6237,9 @@
       "paths": [
         "Jellyfin.Plugin.JellyfinEnhanced/js/locales/ (32 files)"
       ],
-      "status": "pending",
-      "rewriteCommits": []
+      "status": "ported",
+      "rewriteCommits": [],
+      "notes": "Applied as is (git show 5bc9adfa | git apply, clean): the 32 locale files under Jellyfin.Plugin.JellyfinEnhanced/js/locales/ are byte-identical to upstream's at 5bc9adfa. Most new keys (arr_search_*, arr_progress_* and the three downloads_status_* labels) are the strings of upstream's item-menu arr search (05e8b337), deferred here, so this tree's en.json does not have them yet and nothing reads them; they wait in these languages like the other keys of deferred ports. The only changed values are the four panel_media_tags_* strings in ca.json (from 1764418f, also deferred). No key goes, and no key the server reads for poster tag captions changes."
     },
     {
       "sha": "eb7975c4cb816c6f1a57a4c5a858f7c3a655ffc2",
