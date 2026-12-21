@@ -8151,6 +8151,14 @@
     },
     {
       "class": "PluginConfiguration",
+      "name": "SpoilerKeepEpisodeThumbnails",
+      "type": "bool",
+      "initializer": "false",
+      "constructor_assignment": "false",
+      "file": "Jellyfin.Plugin.JellyfinEnhanced/Configuration/PluginConfiguration.cs"
+    },
+    {
+      "class": "PluginConfiguration",
       "name": "SpoilerBlurTrickplay",
       "type": "bool",
       "initializer": "true",
@@ -11476,7 +11484,7 @@
     "build_targets": 1,
     "files": 572,
     "routes": 230,
-    "configuration_properties": 803,
+    "configuration_properties": 804,
     "storage_references": 101,
     "scheduled_tasks": 17,
     "locales": 33

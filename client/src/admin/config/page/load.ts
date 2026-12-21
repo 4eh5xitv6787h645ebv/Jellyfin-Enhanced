@@ -340,6 +340,7 @@ export function createLoad(m: LoadDeps) {
                     ['spoilerBlurStrictRefresh',    'SpoilerBlurStrictRefresh',    false],
                     ['spoilerKeepMoviePosters',     'SpoilerKeepMoviePosters',     true],
                     ['spoilerKeepSeasonPosters',    'SpoilerKeepSeasonPosters',    false],
+                    ['spoilerKeepEpisodeThumbnails', 'SpoilerKeepEpisodeThumbnails', false],
                     ['spoilerBlurTrickplay',        'SpoilerBlurTrickplay',        true],
                     // Advanced per-category reveals. The master switch is off
                     // for existing installs; the category masks keep the

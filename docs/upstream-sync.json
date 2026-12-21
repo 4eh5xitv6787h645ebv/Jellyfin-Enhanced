@@ -5310,8 +5310,9 @@
         "tests/backend/Privacy/PrivacySeerrRedactionTests.cs",
         "tests/docs/production-inventory.json"
       ],
-      "status": "pending",
-      "rewriteCommits": []
+      "status": "ported",
+      "rewriteCommits": [],
+      "notes": "Filters in Features/SpoilerGuard/Services/SpoilerBlurImageFilter.cs and Shared/SpoilerGuard/SpoilerFieldStripFilter.cs, SpoilerSeerrRedactor.cs edited by hand; admin toggle in admin/config/sections/display.ts with load/save/dependencies; upstream tests applied at tests/backend/Features/SpoilerGuard/. No bootstrap field: the client does not read the setting."
     },
     {
       "sha": "1785fb5edf38b97725fee137a46ab2bdfbae37f9",

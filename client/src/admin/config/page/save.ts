@@ -241,6 +241,7 @@ export function createSave(m: SaveDeps) {
                 'spoilerBlurStrictRefresh',
                 'spoilerKeepMoviePosters',
                 'spoilerKeepSeasonPosters',
+                'spoilerKeepEpisodeThumbnails',
                 'spoilerBlurTrickplay',
                 'spoilerAdvancedMode',
                 'spoilerNextEpisodeStripTitle', 'spoilerNextEpisodeStripOverview',
