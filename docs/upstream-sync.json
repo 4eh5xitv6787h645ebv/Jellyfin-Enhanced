@@ -5443,8 +5443,9 @@
         "Jellyfin.Plugin.JellyfinEnhanced/Configuration/jeAdmin.js",
         "tests/frontend/features/features-admin-config-schema.test.mjs"
       ],
-      "status": "pending",
-      "rewriteCommits": []
+      "status": "ported",
+      "rewriteCommits": [],
+      "notes": "Match in client/src/admin/config/engine/index.ts applyAnalytics: a --mirror field is looked up by its original's property. Upstream test applied at tests/frontend/admin/config/."
     },
     {
       "sha": "4892bb6f833ecbe134cadd65e2edb265327e4c6d",
