@@ -4,7 +4,7 @@
 
 What the rewrite has taken from [upstream](https://github.com/n00bcodr/Jellyfin-Enhanced) (`main`) since it branched at `2e0f9251bf`. The source of truth is [`upstream-sync.json`](upstream-sync.json); the procedure is [upstream-sync-procedure.md](upstream-sync-procedure.md).
 
-259 upstream commits: 97 pending, 152 ported, 5 already-present, 5 deferred.
+259 upstream commits: 96 pending, 153 ported, 5 already-present, 5 deferred.
 
 | # | Upstream | Date | Class | Features | Subject | Status | Rewrite commit | Note |
 |---|---|---|---|---|---|---|---|---|
@@ -170,7 +170,7 @@ What the rewrite has taken from [upstream](https://github.com/n00bcodr/Jellyfin-
 | 160 | [`5421beaa`](https://github.com/n00bcodr/Jellyfin-Enhanced/commit/5421beaa5a7750cd79ed8b0dd399250776472c9d) | 2026-12-03 (12.19.0.0) | feature | platform, seerr | feat(seerr): comment on, close and reopen issues from the report modal | ported |  | Routes in Features/Seerr/JeSeerrController.Issues.cs. canComment uses the Seerr user the proxy already resolved for the read (a callerResolved hook on ProxyJellyseerrRequest), so the issue detail route reads the caller once and its auth contract lines are unchanged; the two new routes are contract additions. Card and reply UI in client/src/features/seerr/details/issues/issue-thread.ts, API in seerr/core/api.ts. Upstream tests applied (frontend at tests/frontend/pages/pages-seerr-issue-reply.test.mjs). |
 | 161 | [`19c0be3f`](https://github.com/n00bcodr/Jellyfin-Enhanced/commit/19c0be3f0dbbe6c3bc048207fd4575cc1f5a8eee) | 2026-12-03 (12.19.0.0) | test |  | test(backend): retry the temp folder delete in CoreFixture | ported |  | Applied unchanged to tests/backend/Support/CoreFixture.cs. |
 | 162 | [`3212cbc1`](https://github.com/n00bcodr/Jellyfin-Enhanced/commit/3212cbc1acac74c91e9ab69815660237d2cd6a28) | 2026-12-03 (12.19.0.0) | test | chrome | test(branding): backdate the first icon before reading its version | ported |  | Applied at tests/backend/Features/Chrome/ApiBrandingTests.cs. |
-| 163 | [`0a4b7afc`](https://github.com/n00bcodr/Jellyfin-Enhanced/commit/0a4b7afcae5672ca3baf2d4b03476a3e55ff8dcb) | 2026-12-03 (12.19.0.0) | deps |  | chore(deps): update ws to 8.23.1 | pending |  |  |
+| 163 | [`0a4b7afc`](https://github.com/n00bcodr/Jellyfin-Enhanced/commit/0a4b7afcae5672ca3baf2d4b03476a3e55ff8dcb) | 2026-12-03 (12.19.0.0) | deps |  | chore(deps): update ws to 8.23.1 | ported |  | Same ws 8.22.0 to 8.23.1 entry in package-lock.json. |
 | 164 | [`f06d0da8`](https://github.com/n00bcodr/Jellyfin-Enhanced/commit/f06d0da86e7cdb2e1894dcf71e54eccaf00b554f) | 2026-12-04 (12.19.0.0) | fix | admin, settings, spoiler-guard | fix(spoiler-guard): hide only descriptions, and allow clear episode thumbnails | pending |  |  |
 | 165 | [`1785fb5e`](https://github.com/n00bcodr/Jellyfin-Enhanced/commit/1785fb5edf38b97725fee137a46ab2bdfbae37f9) | 2026-12-04 (12.19.0.0) | fix | chrome, player | fix(shortcuts): make disabling Jump to % stop the number keys | pending |  |  |
 | 166 | [`b18e5a18`](https://github.com/n00bcodr/Jellyfin-Enhanced/commit/b18e5a1862d7366f5d150acc73f4b1d586906f6d) | 2026-12-04 (12.19.0.0) | feature | admin, details-providers, settings | feat(mdblist): add rating scale options per source (#1120) | pending |  |  |

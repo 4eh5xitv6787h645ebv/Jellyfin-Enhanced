@@ -5272,8 +5272,9 @@
       "paths": [
         "package-lock.json"
       ],
-      "status": "pending",
-      "rewriteCommits": []
+      "status": "ported",
+      "rewriteCommits": [],
+      "notes": "Same ws 8.22.0 to 8.23.1 entry in package-lock.json."
     },
     {
       "sha": "f06d0da86e7cdb2e1894dcf71e54eccaf00b554f",
