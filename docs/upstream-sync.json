@@ -7168,8 +7168,9 @@
         "tests/docs/coverage-matrix.md",
         "tests/frontend/features/features-discovery-filters.test.mjs"
       ],
-      "status": "pending",
-      "rewriteCommits": []
+      "status": "ported",
+      "rewriteCommits": [],
+      "notes": "Re-implemented in client/src/features/seerr/discovery: upstream's row navigation (rowOf, the Left/Right move along a row, the Up/Down stop past it) is in the new menu-remote.ts (rowOf, alongRow, nextStop) and called from menu.ts's key handler, which would otherwise pass the 800-line cap (it is at 800). Upstream's test is merged into tests/frontend/pages/pages-discovery-filters.test.mjs as is (failing before, passing after), and its coverage-matrix sentence names that file."
     },
     {
       "sha": "b11b2f158eebfd53bd8f52154d4e373352f9ddac",

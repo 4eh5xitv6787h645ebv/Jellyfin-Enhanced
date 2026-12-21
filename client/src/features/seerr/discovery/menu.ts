@@ -16,6 +16,7 @@
 // Published as JE.discoveryMenu { openMenu, menuRow, groupedMenuRoom }.
 import type { SeerrDiscoveryHost } from '../host-discovery';
 import { choiceRow, groupedMenuRoom, isBackKey, menuRow, showValue, watchOutcome } from './menu-parts';
+import { alongRow, nextStop } from './menu-remote';
 import type { DiscoveryMenuFacade, MenuChoice, MenuGroup, MenuOptions, MenuRow } from './types';
 
 /** The least height under its anchor a grouped menu is hung there with, where there is more room above (px). */
@@ -336,6 +337,13 @@ export function createDiscoveryMenu(JE: SeerrDiscoveryHost): DiscoveryMenuFacade
                 event.preventDefault(); event.stopPropagation(); keyed = true; beside.focus();
                 return;
             }
+            // On a TV a row of controls side by side is one stop on the way up or down; left and right move along it.
+            const along = alongRow(tv, event.key, towardsEnd, active, list);
+            if (along) {
+                event.preventDefault(); event.stopPropagation(); keyed = true; along.focus();
+                return;
+            }
+            const stop = (from: number, step: number): number => nextStop(tv, list, from, step, active);
             if (event.key === out && body && head && !(active instanceof HTMLInputElement && (active.selectionStart ?? 0) > 0)) {
                 event.preventDefault(); event.stopPropagation(); keyed = true; keyWay = -1; focusInPlace(head); cutAgain();
                 return;
@@ -346,8 +354,8 @@ export function createDiscoveryMenu(JE: SeerrDiscoveryHost): DiscoveryMenuFacade
                 event.preventDefault(); event.stopImmediatePropagation();
                 if (tv && head) { toggle(head, false); place(); head.focus(); } else close();
             }
-            else if (event.key === 'ArrowDown') move(index + 1);
-            else if (event.key === 'ArrowUp') move(index < 0 ? list.length - 1 : index - 1);
+            else if (event.key === 'ArrowDown') move(stop(index, 1));
+            else if (event.key === 'ArrowUp') move(index < 0 ? list.length - 1 : stop(index, -1));
             else if (event.key === 'Home') move(0);
             else if (event.key === 'End') move(list.length - 1);
             else if (event.key === 'Tab') move(index + (event.shiftKey ? -1 : 1));

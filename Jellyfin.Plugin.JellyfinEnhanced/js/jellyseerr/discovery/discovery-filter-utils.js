@@ -2706,6 +2706,26 @@ html:not(.layout-tv) .jellyseerr-sort-menu .jellyseerr-menu-clear { flex: 1 1 au
     };
   }
 
+  // client/src/features/seerr/discovery/menu-remote.ts
+  var rowOf = (tv, item) => tv ? item?.closest(".jellyseerr-menu-range") ?? null : null;
+  function alongRow(tv, key, towardsEnd, active, list) {
+    const row = rowOf(tv, active);
+    if (!row || !active || key !== "ArrowLeft" && key !== "ArrowRight") return void 0;
+    const forward = key === towardsEnd;
+    const typing = active instanceof HTMLInputElement;
+    const atEdge = !typing || (forward ? active.selectionEnd === active.value.length : active.selectionStart === 0);
+    if (!atEdge) return void 0;
+    const controls = list.filter((item) => row.contains(item));
+    return controls[controls.indexOf(active) + (forward ? 1 : -1)];
+  }
+  function nextStop(tv, list, from, step, active) {
+    const row = rowOf(tv, active);
+    let to = from + step;
+    while (row && rowOf(tv, list[to]) === row) to += step;
+    const there = rowOf(tv, list[(to + list.length) % list.length]);
+    return there ? list.findIndex((item) => there.contains(item)) : to;
+  }
+
   // client/src/features/seerr/discovery/menu.ts
   var GROUPED_MIN_ROOM = 260;
   var EDGE = 8;
@@ -2972,6 +2992,15 @@ html:not(.layout-tv) .jellyseerr-sort-menu .jellyseerr-menu-clear { flex: 1 1 au
           beside.focus();
           return;
         }
+        const along = alongRow(tv, event.key, towardsEnd, active, list);
+        if (along) {
+          event.preventDefault();
+          event.stopPropagation();
+          keyed = true;
+          along.focus();
+          return;
+        }
+        const stop = (from, step) => nextStop(tv, list, from, step, active);
         if (event.key === out && body && head && !(active instanceof HTMLInputElement && (active.selectionStart ?? 0) > 0)) {
           event.preventDefault();
           event.stopPropagation();
@@ -2989,8 +3018,8 @@ html:not(.layout-tv) .jellyseerr-sort-menu .jellyseerr-menu-clear { flex: 1 1 au
             place();
             head.focus();
           } else close();
-        } else if (event.key === "ArrowDown") move(index + 1);
-        else if (event.key === "ArrowUp") move(index < 0 ? list.length - 1 : index - 1);
+        } else if (event.key === "ArrowDown") move(stop(index, 1));
+        else if (event.key === "ArrowUp") move(index < 0 ? list.length - 1 : stop(index, -1));
         else if (event.key === "Home") move(0);
         else if (event.key === "End") move(list.length - 1);
         else if (event.key === "Tab") move(index + (event.shiftKey ? -1 : 1));
