@@ -8702,8 +8702,9 @@
       "paths": [
         "Jellyfin.Plugin.JellyfinEnhanced/js/locales/ (32 files)"
       ],
-      "status": "pending",
-      "rewriteCommits": []
+      "status": "ported",
+      "rewriteCommits": [],
+      "notes": "Applied as is to the 32 locale files this tree shares with upstream (after 312f09c3, which it builds on). Like earlier translation updates it carries strings for upstream features not ported here yet (the tv_clip_* keys of the deferred TV player among them); en.json has no such keys, so they stay unused until those features land."
     },
     {
       "sha": "7e9612eea7ee61e08fbae3585b24aa5bebe6226c",
