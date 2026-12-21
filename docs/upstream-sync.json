@@ -4574,11 +4574,13 @@
         "Jellyfin.Plugin.JellyfinEnhanced/Controllers/JellyfinEnhancedController.cs",
         "tests/backend/Api/ApiSeerrTests.cs"
       ],
-      "status": "pending",
+      "status": "deferred",
       "rewriteCommits": [],
       "unmappedPaths": [
         "Jellyfin.Plugin.JellyfinEnhanced/Controllers/JellyfinEnhancedController.cs"
-      ]
+      ],
+      "reason": "Upstream's fix for the approve-with-options edit body that a66d70c5 introduced (Seerr's validator wants mediaType and refuses nulls). This tree has no approve-with-options yet: a66d70c5 is deferred because its port changes three existing contract lines. The finished port on branch sync/contract-a66d70c5 already sends mediaType and leaves the nulls out (its notes say so), so this commit adds nothing to it.",
+      "needs": "The maintainer's review of branch sync/contract-a66d70c5 (entry a66d70c5). When it lands, check that its edit body matches upstream's test here (mediaType, no null fields, tags as an empty array) and mark this entry ported or already-present."
     },
     {
       "sha": "4208a848fcf007009e73fe3305295b860470f20b",
@@ -4603,8 +4605,9 @@
         "docs/seerr/seerr-features.md",
         "tests/frontend/pages/pages-recommendations-filters.test.mjs"
       ],
-      "status": "pending",
-      "rewriteCommits": []
+      "status": "ported",
+      "rewriteCommits": [],
+      "notes": "Re-implemented in client/src/features/seerr/recommendations (recommendations-data.ts: routedFilters, sortQuery and a sort argument to feedPage; recommendations-category.ts: each category state keeps the sort it was made with, a sorted feed reads sortBy pages and keeps Seerr's order, a studio or network page with a sort merges its two feeds through per-feed buffers, reads only the feed the other waits for, and rebuilds when All | Movies | Series changes). Upstream's test and docs line applied as is, except that the new test sets the sort through the module name 'recommendationsCategory' (as this tree's other category tests do): this tree does not publish SORT_MODULE on the page internals. Trending and a plain upcoming feed are still sorted page by page, as upstream."
     },
     {
       "sha": "2c43ac440ae12913f0cfa479a8d95a5ba761a5fc",
