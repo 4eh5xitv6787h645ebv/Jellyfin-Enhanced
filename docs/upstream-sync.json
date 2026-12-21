@@ -6041,8 +6041,9 @@
         "docs/404.md",
         "tests/frontend/bootstrap/bootstrap-media-tags-hub.test.mjs"
       ],
-      "status": "pending",
-      "rewriteCommits": []
+      "status": "ported",
+      "rewriteCommits": [],
+      "notes": "Applied as is: .github/ISSUE_TEMPLATE/bug.md, the new .github/docs/root-404.html and its publishing step in .github/workflows/docs.yml (this tree's docs workflow is upstream's), and docs/404.md. README.md and CONTRIBUTING.md differ from upstream here, so their links are rewritten the same way (every published-docs link with a page path gains latest/; the bare site root stays, as upstream, since mike's default sends it to latest/): 35 in README.md, as upstream, and 3 in CONTRIBUTING.md. The three client links are in TypeScript here: the Community analytics note (client/src/admin/config/sections/admin.ts, built into Configuration/admin/sections.js) and the Media Tags user-guide link of the admin page and of the settings hub (client/src/features/media-tags/admin/admin-tags.ts, settings/ui-panel-media-tags.ts). Upstream's test hunk applies at tests/frontend/bootstrap/bootstrap-media-tags-hub.test.mjs, and its follow-up b79014b0 (the two docs-link tests this change breaks) is part of this rewrite commit; all three failed before the port. Not ported: the hunk to the Leaving soon home row note, which this tree does not have yet (upstream adds it in 8328c6d4, deferred); that port takes the latest/ link. No route, authorization or registration changes."
     },
     {
       "sha": "b79014b087e4b2fa7fc3896d905d61d4b43b11bf",
@@ -6065,8 +6066,10 @@
         "tests/frontend/features/features-media-tags-docs-links.test.mjs",
         "tests/frontend/features/features-tag-translations.test.mjs"
       ],
-      "status": "pending",
-      "rewriteCommits": []
+      "status": "ported",
+      "rewriteCommits": [],
+      "with": "66c5eacdfa60c08897abe38d7daf3dfd0df89227",
+      "notes": "Upstream's follow-up to 66c5eacd: the Media Tags docs-link tests expect latest/. Its two hunks apply at tests/frontend/features/media-tags/features-media-tags-docs-links.test.mjs and features-tag-translations.test.mjs and are part of the rewrite commit of 66c5eacd, where the tests would otherwise fail (seen failing before that port). No difference from upstream."
     },
     {
       "sha": "fb3f3cede0bf401f94b855a995beb635ef3932b1",

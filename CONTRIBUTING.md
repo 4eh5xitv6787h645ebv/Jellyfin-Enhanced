@@ -20,7 +20,7 @@ Help make Jellyfin Enhanced accessible to more users by contributing translation
 
 - https://hosted.weblate.org/projects/jellyfinenhanced/
 
-See the [Contributing Translations](https://n00bcodr.github.io/Jellyfin-Enhanced/faq-support/contributing-translations/) section for details.
+See the [Contributing Translations](https://n00bcodr.github.io/Jellyfin-Enhanced/latest/faq-support/contributing-translations/) section for details.
 
 
 ## 🚀 Getting Started
@@ -30,7 +30,7 @@ This rewrite supports Jellyfin 12.x on .NET 10 only. `-p:JellyfinTarget=jf12` re
 
 ### Project Structure
 
-Before contributing, familiarize yourself with the project structure. See the [Project Structure](https://n00bcodr.github.io/Jellyfin-Enhanced/advanced/project-structure/) documentation page for a detailed breakdown of the codebase and what each file does.
+Before contributing, familiarize yourself with the project structure. See the [Project Structure](https://n00bcodr.github.io/Jellyfin-Enhanced/latest/advanced/project-structure/) documentation page for a detailed breakdown of the codebase and what each file does.
 
 Key directories (the [Where things live](#where-things-live) table below maps each feature to its folders):
 - `client/src/` - TypeScript source of every shipped browser script: `features/<feature>/` (one folder per feature), `admin/config/` (the configuration page), and the platform folders `bootstrap/`, `core/`, `host/`, `pages/` and `contracts/` (generated transport types)
@@ -45,7 +45,7 @@ Adding a client module:
 1. Write the TypeScript under `client/src/features/<feature>/` (or the platform folder that owns it), **following the naming already used in that folder**. A feature reaches another feature only through that feature's `public-api.ts` or its `FeatureContext` (`tests/frontend/architecture/` enforces this).
 2. To ship it as its own script, add a mapping to the owning manifest in `client/entries/` (output path under `js/` → source). Output directories must not contain hyphens: embedded-resource names are derived from the path, and a hyphen in a *directory* segment becomes an underscore, which makes the module unreachable at runtime. A module imported by an existing entry needs no mapping; it is bundled into that entry.
 3. A new output is registered in `js/component-scripts.json` **after** every module whose exports it reads at load time; scripts execute in manifest order. Entries starting with `//` are ordering notes and are skipped. The list is pinned: a module is added only when an upstream commit adds it and the maintainer approves it, recorded in `scripts/component-outputs-approved.json` (the upstream commit, the entry it follows, its manifest, and why); otherwise new code is bundled into an existing output. Never rename an existing output key or reorder existing entries: moving a source edits only the right-hand side of its manifest mapping.
-4. Choose the new output's group in `js/component-groups.json`. A page loads only the groups it needs: `core` (every module no group lists) on every page, the others when their feature, page or call needs them. The server serves the groups as `/JellyfinEnhanced/bundle.js?g=…` and the loader (`client/src/bootstrap/loader/`, built into `plugin.js`) decides which to load (individual files in dev mode and as a fallback). See [Component groups](https://n00bcodr.github.io/Jellyfin-Enhanced/advanced/project-structure/#component-groups).
+4. Choose the new output's group in `js/component-groups.json`. A page loads only the groups it needs: `core` (every module no group lists) on every page, the others when their feature, page or call needs them. The server serves the groups as `/JellyfinEnhanced/bundle.js?g=…` and the loader (`client/src/bootstrap/loader/`, built into `plugin.js`) decides which to load (individual files in dev mode and as a fallback). See [Component groups](https://n00bcodr.github.io/Jellyfin-Enhanced/latest/advanced/project-structure/#component-groups).
    - **An existing group** is the usual answer: add the path to the `modules` of the feature's group, in manifest order.
    - **`core`** (list it nowhere) only if every page needs it, or if code in `core` or in several groups calls it synchronously, as the settings resolution and the subtitle presets do. A module left out of every group by mistake loads on every page and makes every page slower.
    - **A new group** for a new page or a feature that only some pages or settings use. Give it an `id` (up to 40 lower-case letters, digits and hyphens, starting with a letter), a `note` saying what it holds and when it loads, and its `modules`. Add `after` with the earlier groups whose exports it reads while loading, or which must have run before it can work; loading it then loads those first. Place it after them in the file.
