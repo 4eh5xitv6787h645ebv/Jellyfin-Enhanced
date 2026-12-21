@@ -8027,8 +8027,9 @@
         "Jellyfin.Plugin.JellyfinEnhanced/js/tags/qualitytags.js",
         "tests/frontend/core-no-regexp-lookbehind.test.mjs"
       ],
-      "status": "pending",
-      "rewriteCommits": []
+      "status": "ported",
+      "rewriteCommits": [],
+      "notes": "The same three pattern rewrites, in client/src/features/media-tags/types/quality/quality-rules.ts (codecTitle, RELEASE_GROUP and its $1 replacement) and types/language/media-language.ts (the AD pattern); their comments sit on existing lines, as both files are at their size-ratchet baseline. Not ported: the 42-autosave.js JE_HELD change, since this tree's page has no autosave (upstream 7d80e3b2, deferred), and the JE_HELD half of the new test. The test is tests/frontend/core/core-no-regexp-lookbehind.test.mjs and reads the build outputs, min/ included, since those are what the browser runs here."
     },
     {
       "sha": "fe9a4bc3edc5a1816997c3f6dd1e6c05ceffe189",

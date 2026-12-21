@@ -474,8 +474,8 @@
     }
     function codecTitle(title) {
       return String(title || "").toLowerCase().replace(
-        /(?<![a-z0-9])(h)[. ](26[456])(?![0-9])|(?<![a-z0-9])(vc|mpeg|vp)[-. ]([1-9])(?![a-z0-9])/g,
-        (_, h, hn, w, wn) => h ? h + hn : w + wn
+        /(^|[^a-z0-9])(?:(h)[. ](26[456])(?![0-9])|(vc|mpeg|vp)[-. ]([1-9])(?![a-z0-9]))/g,
+        (_, p, h, hn, w, wn) => p + (h ? h + hn : w + wn)
       );
     }
     function detectVideoCodec(video) {
@@ -510,7 +510,7 @@
       const displayTitle = codecTitle(video.DisplayTitle);
       return current.find(([needle]) => new RegExp(`(?:^|[^a-z0-9])${needle}(?![a-z0-9])`).test(displayTitle))?.[1] || null;
     }
-    const RELEASE_GROUP = /(?<=(?:^|[. _\-[\](){}])(?:[xh]\.?26[45]|hevc|avc|av1|vp9|xvid|divx|mpeg2|aac|ac3|e?ac3|dts|ma|ddp?|flac|opus|atmos|truehd|\d\.\d|\d{3,4}p|web|webrip|web[. _\-[\]()]*dl|bluray|remux|hdtv|dvdrip|10bit|hdr|hdr10|dv|sdr))-[A-Za-z0-9]{2,}$/i;
+    const RELEASE_GROUP = /((?:^|[. _\-[\](){}])(?:[xh]\.?26[45]|hevc|avc|av1|vp9|xvid|divx|mpeg2|aac|ac3|e?ac3|dts|ma|ddp?|flac|opus|atmos|truehd|\d\.\d|\d{3,4}p|web|webrip|web[. _\-[\]()]*dl|bluray|remux|hdtv|dvdrip|10bit|hdr|hdr10|dv|sdr))-[A-Za-z0-9]{2,}$/i;
     function withoutReleaseGroup(path) {
       if (!path) return path;
       const bare = (path.includes("://") ? path.split(/[?#]/)[0] : path) ?? path;
@@ -519,7 +519,7 @@
       const dot = file.lastIndexOf(".");
       const extension = dot > 0 && file.length - dot >= 2 && file.length - dot <= 5 ? file.slice(dot) : "";
       const stem = extension ? file.slice(0, -extension.length) : file;
-      return bare.slice(0, slash + 1) + stem.replace(RELEASE_GROUP, "") + extension;
+      return bare.slice(0, slash + 1) + stem.replace(RELEASE_GROUP, "$1") + extension;
     }
     function interlacedLabel(tag, video) {
       return ["1080p", "576p", "480p"].includes(tag) && video?.IsInterlaced === true ? tag.slice(0, -1) + "i" : tag;
