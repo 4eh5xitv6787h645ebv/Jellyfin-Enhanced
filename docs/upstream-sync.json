@@ -5858,8 +5858,9 @@
         "Jellyfin.Plugin.JellyfinEnhanced/Services/PosterTags/NativePosterTagStamper.cs",
         "tests/backend/PosterTags/NativeLookRulesTests.cs"
       ],
-      "status": "pending",
-      "rewriteCommits": []
+      "status": "ported",
+      "rewriteCommits": [],
+      "notes": "The stamper hunk applies at Features/MediaTags/PosterTags/NativePosterTagStamper.cs. Upstream's test is added to tests/backend/Features/MediaTags/PosterTags/NativeLookRulesTests.cs (the rewrite's SpoilerIdentityService also takes the paths); its Thumb case was recorded failing first."
     },
     {
       "sha": "103fbcb7203e859a4a7e5409abec40a9466c93b6",
