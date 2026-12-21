@@ -8601,7 +8601,9 @@
         "tests/frontend/fixtures/quality-tag-image-labels.json"
       ],
       "status": "ported",
-      "rewriteCommits": [],
+      "rewriteCommits": [
+        "df170f1883d984096094782e1e34d0589d86fffc"
+      ],
       "unmappedPaths": [
         "Jellyfin.Plugin.JellyfinEnhanced/Controllers/JellyfinEnhancedController.cs",
         "Jellyfin.Plugin.JellyfinEnhanced/Controllers/QualityTagImagesController.cs",
@@ -8627,7 +8629,9 @@
         "Jellyfin.Plugin.JellyfinEnhanced/js/enhanced/admintags/admin-tags.css"
       ],
       "status": "ported",
-      "rewriteCommits": [],
+      "rewriteCommits": [
+        "7f70535cb58332fa484170fb73a7c50c29420f30"
+      ],
       "unmappedPaths": [
         "Jellyfin.Plugin.JellyfinEnhanced/js/enhanced/admintags/admin-tags.css"
       ],
@@ -8680,7 +8684,9 @@
         "Jellyfin.Plugin.JellyfinEnhanced/js/locales/sv.json"
       ],
       "status": "ported",
-      "rewriteCommits": [],
+      "rewriteCommits": [
+        "1b4408f01aa10e072152a0fe5fd348c53ed58273"
+      ],
       "notes": "Applied as is: Weblate's Swedish and Catalan strings in js/locales/sv.json and ca.json, which this tree shares with upstream."
     },
     {
@@ -8704,7 +8710,9 @@
         "Jellyfin.Plugin.JellyfinEnhanced/js/locales/ (32 files)"
       ],
       "status": "ported",
-      "rewriteCommits": [],
+      "rewriteCommits": [
+        "39921f2d92820a9c796781008fa2d3abfd5332a7"
+      ],
       "notes": "Applied as is to the 32 locale files this tree shares with upstream (after 312f09c3, which it builds on). Like earlier translation updates it carries strings for upstream features not ported here yet (the tv_clip_* keys of the deferred TV player among them); en.json has no such keys, so they stay unused until those features land."
     },
     {
@@ -8728,7 +8736,9 @@
         ".github/workflows/security-scan.yml"
       ],
       "status": "ported",
-      "rewriteCommits": [],
+      "rewriteCommits": [
+        "5fc23d5b84bb6631d988dd837a6dd8ed8aa27825"
+      ],
       "notes": "Applied as is: the same four pins (codeql-action init, analyze and upload-sarif 4.39.6 to 4.39.7, trufflehog 3.100.1 to 3.100.2) in .github/workflows/codeql.yml, scorecards.yml and security-scan.yml, which this tree shares with upstream. The ledger row was appended by upstream_sync.py update during this run."
     }
   ]
