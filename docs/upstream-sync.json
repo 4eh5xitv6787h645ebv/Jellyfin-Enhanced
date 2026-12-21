@@ -6650,8 +6650,9 @@
         "tests/docs/README.md",
         "tests/poster/parity/README.md"
       ],
-      "status": "pending",
-      "rewriteCommits": []
+      "status": "ported",
+      "rewriteCommits": [],
+      "notes": "regression.yml is upstream's new file with this tree's differences replayed: the jf12 target only (no Backend or Real server job for 10.11, .NET 10 only, the jf12 lock-file text) and the browser path filter that also counts client/, css/ and scripts/client* (the web files are built from them). Upstream's new poster job runs on every change, so this tree's tag-code path filter for the old parity job goes with it. inventory-sync.yml as is (it runs only in upstream's repository). The four docs say Jellyfin 12 where upstream names both targets."
     },
     {
       "sha": "bdf04ae9af8f66c04b0a2b9960a9b005b19023ac",
