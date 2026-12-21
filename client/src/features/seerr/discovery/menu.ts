@@ -303,8 +303,8 @@ export function createDiscoveryMenu(JE: SeerrDiscoveryHost): DiscoveryMenuFacade
             // In a field, Home and End are the field's own.
             if (focused instanceof HTMLInputElement && (event.key === 'Home' || event.key === 'End')) return;
             const active = focused instanceof HTMLElement ? focused : null;
-            // (OK on a field closed to typing only opens it.)
-            if (takeFieldKey(event, active, focusInPlace)) return;
+            // (OK on a field closed to typing only opens it, a held OK does nothing there, and the TV's keyboard closing closes it.)
+            if (takeFieldKey(event, active, tv, focusInPlace)) return;
             const body = active?.closest('.jellyseerr-menu-choices');
             const previous = body?.previousElementSibling;
             const head = previous instanceof HTMLElement ? previous

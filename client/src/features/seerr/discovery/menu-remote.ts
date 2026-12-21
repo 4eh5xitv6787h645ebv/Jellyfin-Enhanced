@@ -43,12 +43,23 @@ export function unlock(field: HTMLInputElement, focus: (field: HTMLInputElement)
     focus(field);
 }
 
-/** OK on a field closed to typing opens it and does nothing else: it neither applies nor searches nor saves. Whether the key was taken. */
-export function takeFieldKey(event: KeyboardEvent, active: HTMLElement | null, focus: (field: HTMLInputElement) => void): boolean {
-    if (event.key !== 'Enter' || !isLockedField(active)) return false;
-    event.preventDefault(); event.stopImmediatePropagation();
-    unlock(active, focus);
-    return true;
+/**
+ * OK on a field closed to typing opens it and does nothing else: it neither applies nor searches nor saves, held down
+ * included (a held OK's repeats would go to the field it just opened). Whether the key was taken.
+ */
+export function takeFieldKey(event: KeyboardEvent, active: HTMLElement | null, tv: boolean, focus: (field: HTMLInputElement) => void): boolean {
+    if (!(active instanceof HTMLInputElement) || !active.classList.contains('jellyseerr-menu-input')) return false;
+    if (event.key === 'Enter' && (active.readOnly || event.repeat)) {
+        event.preventDefault(); event.stopImmediatePropagation();
+        if (!event.repeat) unlock(active, focus);
+        return true;
+    }
+    // The TV's keyboard closed by its Done or Cancel leaves the field focused: read-only again, so OK reopens it.
+    if (tv && (event.keyCode === 65376 || event.keyCode === 65385)) {
+        active.readOnly = true;
+        return true;
+    }
+    return false;
 }
 
 /** On a TV, the row of controls side by side (From and To, a saved filter's name and Save) an item is in. */

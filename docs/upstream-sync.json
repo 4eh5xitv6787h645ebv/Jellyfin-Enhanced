@@ -7217,8 +7217,9 @@
         "tests/docs/coverage-matrix.md",
         "tests/frontend/features/features-discovery-filters.test.mjs"
       ],
-      "status": "pending",
-      "rewriteCommits": []
+      "status": "ported",
+      "rewriteCommits": [],
+      "notes": "Upstream's two key-handler changes (a repeated OK in a Filters field does nothing; the TV keyboard's Done and Cancel, keyCodes 65376 and 65385, make the field read-only again) are in client/src/features/seerr/discovery/menu-remote.ts takeFieldKey, which now takes the TV flag from menu.ts. Upstream's test changes merged into tests/frontend/pages/pages-discovery-filters.test.mjs (failing before, passing after); coverage-matrix sentence as upstream."
     },
     {
       "sha": "d1c2e104f75da18134dba4231231dc75296ffdbb",

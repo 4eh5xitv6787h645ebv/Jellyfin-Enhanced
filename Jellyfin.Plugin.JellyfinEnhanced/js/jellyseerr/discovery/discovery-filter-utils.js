@@ -1340,12 +1340,19 @@ html:not(.layout-tv) .jellyseerr-sort-menu .jellyseerr-menu-clear { flex: 1 1 au
     field.addEventListener("blur", lock, { once: true });
     focus(field);
   }
-  function takeFieldKey(event, active, focus) {
-    if (event.key !== "Enter" || !isLockedField(active)) return false;
-    event.preventDefault();
-    event.stopImmediatePropagation();
-    unlock(active, focus);
-    return true;
+  function takeFieldKey(event, active, tv, focus) {
+    if (!(active instanceof HTMLInputElement) || !active.classList.contains("jellyseerr-menu-input")) return false;
+    if (event.key === "Enter" && (active.readOnly || event.repeat)) {
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      if (!event.repeat) unlock(active, focus);
+      return true;
+    }
+    if (tv && (event.keyCode === 65376 || event.keyCode === 65385)) {
+      active.readOnly = true;
+      return true;
+    }
+    return false;
   }
   var rowOf = (tv, item) => tv ? item?.closest(".jellyseerr-menu-range") ?? null : null;
   function alongRow(tv, key, towardsEnd, active, list) {
@@ -2997,7 +3004,7 @@ html:not(.layout-tv) .jellyseerr-sort-menu .jellyseerr-menu-clear { flex: 1 1 au
         };
         if (focused instanceof HTMLInputElement && (event.key === "Home" || event.key === "End")) return;
         const active = focused instanceof HTMLElement ? focused : null;
-        if (takeFieldKey(event, active, focusInPlace)) return;
+        if (takeFieldKey(event, active, tv, focusInPlace)) return;
         const body = active?.closest(".jellyseerr-menu-choices");
         const previous = body?.previousElementSibling;
         const head = previous instanceof HTMLElement ? previous : active?.classList.contains("jellyseerr-menu-group") && active.getAttribute("aria-expanded") === "true" ? active : null;
