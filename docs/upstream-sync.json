@@ -5605,8 +5605,9 @@
       "paths": [
         "tests/browser/helpers/settings-surfaces.cjs"
       ],
-      "status": "pending",
-      "rewriteCommits": []
+      "status": "ported",
+      "rewriteCommits": [],
+      "notes": "Applied to tests/browser/helpers/settings-surfaces.cjs by hand (the rewrite's list differs in spacing); settings-matrix.spec.cjs recorded failing on the previous commit and passing after."
     },
     {
       "sha": "1764418fd7e2b111df19ab182841224e082c19c2",
