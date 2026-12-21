@@ -124,6 +124,32 @@
       if (!export22(tmdbId) && typeof tmdbId !== "number" || !tmdbId || !export22(mediaType) || !mediaType) return;
       markCardRequested(String(tmdbId), mediaType, detail.is4k === true);
     });
+    const BRANDING_ICON = "icon-transparent.png";
+    const jellyfinLogo = () => JE.cdn?.selfhst?.("svg/jellyfin.svg") ?? "";
+    let libraryIconSrc = null;
+    let libraryIconLoading = false;
+    let libraryIconGeneration = 0;
+    const releaseLibraryIcon = (src) => {
+      if (src?.startsWith("blob:")) URL.revokeObjectURL(src);
+    };
+    JE.session?.onUserChange("jellyseerr-library-icon", () => {
+      libraryIconGeneration++;
+      releaseLibraryIcon(libraryIconSrc);
+      libraryIconSrc = null;
+      libraryIconLoading = false;
+    });
+    async function loadLibraryIcon() {
+      try {
+        const status = await JE.core?.api?.plugin("/BrandingStatus", { skipRetry: true });
+        const client = host.apiClient();
+        if (!export19(status) || status[BRANDING_ICON] !== true || !client) return jellyfinLogo();
+        const headers = { Authorization: `MediaBrowser Token="${String(client.accessToken?.() ?? "")}"` };
+        const image = await window2.fetch(client.getUrl("/JellyfinEnhanced/BrandingImage", { fileName: BRANDING_ICON }), { headers });
+        return image.ok ? URL.createObjectURL(await image.blob()) : jellyfinLogo();
+      } catch {
+        return jellyfinLogo();
+      }
+    }
     let iconState = { active: false, userFound: false, onToggle: null };
     function updateJellyseerrIcon(isJellyseerrActive, jellyseerrUserFound, searchMode, onToggleFilter) {
       iconState = { active: isJellyseerrActive, userFound: jellyseerrUserFound, onToggle: onToggleFilter };
@@ -164,8 +190,21 @@
         anchor.appendChild(img);
         icon = img;
       }
+      if (isJellyseerrActive && jellyseerrUserFound && !libraryIconLoading) {
+        libraryIconLoading = true;
+        const generation = libraryIconGeneration;
+        void loadLibraryIcon().then((src) => {
+          if (generation !== libraryIconGeneration) {
+            releaseLibraryIcon(src);
+            return;
+          }
+          libraryIconSrc = src;
+          const current = document2.getElementById("jellyseerr-search-icon");
+          if (current?.getAttribute("alt") === "Jellyfin") current.setAttribute("src", src);
+        });
+      }
       const libraryOnly = searchMode === "library";
-      const source = JE.cdn?.selfhst?.(libraryOnly ? "svg/jellyfin.svg" : "svg/seerr.svg") ?? "";
+      const source = libraryOnly ? libraryIconSrc ?? jellyfinLogo() : JE.cdn?.selfhst?.("svg/seerr.svg") ?? "";
       if (icon.getAttribute("src") !== source) icon.setAttribute("src", source);
       icon.setAttribute("alt", libraryOnly ? "Jellyfin" : "Seerr");
       icon.classList.remove("is-active", "is-disabled", "is-no-user", "is-filter-active");

@@ -8546,8 +8546,9 @@
         "Jellyfin.Plugin.JellyfinEnhanced/js/jellyseerr/ui/ui-results.js",
         "docs/seerr/seerr-features.md"
       ],
-      "status": "pending",
-      "rewriteCommits": []
+      "status": "ported",
+      "rewriteCommits": [],
+      "notes": "Ported into client/src/features/seerr/core/ui/results.ts: loadLibraryIcon reads /JellyfinEnhanced/BrandingStatus through the core API (JE.core.api.plugin, one attempt) and, when icon-transparent.png is uploaded, fetches /JellyfinEnhanced/BrandingImage with the MediaBrowser auth header and shows it from a blob URL; otherwise, or on any failure, the icon pack's Jellyfin logo. Loaded once and applied to the icon if it is in library-only mode when the load finishes, as upstream. docs/seerr/seerr-features.md: upstream's hunk. Differences: the load starts once the modes can be cycled (server active and account linked) rather than on the first icon update, so an unlinked or disconnected viewer makes no branding requests; an account change (possibly on another server, with its own branding) revokes the blob URL and loads again, and a load from before the change is revoked instead of shown (the leak guard's L6 wants a revoke beside createObjectURL, and upstream never revokes). Tests in tests/frontend/requests/seerr-search-modes.test.mjs (upstream added none): the branding icon shown and loaded once with the auth header, the Jellyfin logo without one or on failure, and the release and reload on an account change. Recorded failing before the change (the account-change test with the loader alone)."
     },
     {
       "sha": "312f09c3fb780c1996e9c15caa9780b3df2922f1",
