@@ -7399,8 +7399,9 @@
       "paths": [
         "Jellyfin.Plugin.JellyfinEnhanced/js/locales/ (32 files)"
       ],
-      "status": "pending",
-      "rewriteCommits": []
+      "status": "ported",
+      "rewriteCommits": [],
+      "notes": "Applied as is (git show deb535d6 | git apply, clean): the 32 locale files under Jellyfin.Plugin.JellyfinEnhanced/js/locales/ are byte-identical to upstream's at deb535d6. No key goes. Of the 16 new keys only arr_progress_warning is missing from this tree's en.json: it belongs to upstream's item-menu arr search (05e8b337, deferred here) and waits unused like that port's other keys. Among the 530 changed values, the Danish status_tag_new_episode, status_tag_leaving_days and the compact leaving-days, remux and new-episode labels are captions the server also draws on posters (StatusRules reads js/locales); as in upstream, no resolver version changes for a translation, so a Danish poster already in the tag cache keeps its old caption until it is drawn again."
     },
     {
       "sha": "db385955bcf93bfc80521f4ee429bede4f0b4137",
