@@ -62,6 +62,7 @@ import { defineAllSections } from './sections';
  *  { id: 'mdblistRatingsShowOnItemDetails', type: 'toggle' }
  *  { id: 'mdblistRatingsShowPercentSymbol', type: 'toggle' }
  *  { id: 'mdblistRatingsScale', type: 'select' }
+ *  { id: 'mdblistRatingsScaleOnPosters', type: 'toggle' }
  *  { id: 'mdblistRatingsFetchEnabled', type: 'toggle' }
  *  { id: 'mdblistFetchReserve', type: 'number' }
  *  { id: 'mdblistRatingsAutoSyncEnabled', type: 'toggle' }

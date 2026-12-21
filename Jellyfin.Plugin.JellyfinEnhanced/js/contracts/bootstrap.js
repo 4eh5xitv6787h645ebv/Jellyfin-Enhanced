@@ -1948,6 +1948,9 @@
           "MdblistRatingsScale": {
             "type": "string"
           },
+          "MdblistRatingsScaleOnPosters": {
+            "type": "boolean"
+          },
           "MdblistRatingsShowOnItemDetails": {
             "type": "boolean"
           },
@@ -2658,6 +2661,7 @@
           "MdblistEnabled",
           "MdblistRatingsEnabled",
           "MdblistRatingsScale",
+          "MdblistRatingsScaleOnPosters",
           "MdblistRatingsShowOnItemDetails",
           "MdblistRatingsShowPercentSymbol",
           "MdblistRatingsSourceScales",

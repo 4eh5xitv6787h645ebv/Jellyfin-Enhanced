@@ -238,6 +238,7 @@ namespace Jellyfin.Plugin.JellyfinEnhanced.Features.Platform
                 MdblistRatingsShowPercentSymbol = config.MdblistRatingsShowPercentSymbol,
                 MdblistRatingsScale = config.MdblistRatingsScale,
                 MdblistRatingsSourceScales = config.MdblistRatingsSourceScales,
+                MdblistRatingsScaleOnPosters = config.MdblistRatingsScaleOnPosters,
                 ShowReleaseDates = config.ShowReleaseDates,
                 ShowUserRatingOnPosters = config.ShowUserRatingOnPosters,
                 ShowUserRatingDash = config.ShowUserRatingDash,

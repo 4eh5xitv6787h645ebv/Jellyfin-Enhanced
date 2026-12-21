@@ -1945,6 +1945,9 @@ export const bootstrapSchema = {
         "MdblistRatingsScale": {
           "type": "string"
         },
+        "MdblistRatingsScaleOnPosters": {
+          "type": "boolean"
+        },
         "MdblistRatingsShowOnItemDetails": {
           "type": "boolean"
         },
@@ -2655,6 +2658,7 @@ export const bootstrapSchema = {
         "MdblistEnabled",
         "MdblistRatingsEnabled",
         "MdblistRatingsScale",
+        "MdblistRatingsScaleOnPosters",
         "MdblistRatingsShowOnItemDetails",
         "MdblistRatingsShowPercentSymbol",
         "MdblistRatingsSourceScales",

@@ -1026,6 +1026,10 @@
       "category": "Shared"
     },
     {
+      "path": "Jellyfin.Plugin.JellyfinEnhanced/Shared/MediaTags/PosterTags/MdblistPosterScales.cs",
+      "category": "Shared"
+    },
+    {
       "path": "Jellyfin.Plugin.JellyfinEnhanced/Shared/MediaTags/PosterTags/PosterColour.cs",
       "category": "Shared"
     },
@@ -5155,6 +5159,14 @@
       "type": "string",
       "initializer": "string.Empty",
       "constructor_assignment": "\"\"",
+      "file": "Jellyfin.Plugin.JellyfinEnhanced/Configuration/PluginConfiguration.cs"
+    },
+    {
+      "class": "PluginConfiguration",
+      "name": "MdblistRatingsScaleOnPosters",
+      "type": "bool",
+      "initializer": null,
+      "constructor_assignment": "false",
       "file": "Jellyfin.Plugin.JellyfinEnhanced/Configuration/PluginConfiguration.cs"
     },
     {
@@ -11490,9 +11502,9 @@
   ],
   "counts": {
     "build_targets": 1,
-    "files": 572,
+    "files": 573,
     "routes": 230,
-    "configuration_properties": 805,
+    "configuration_properties": 806,
     "storage_references": 101,
     "scheduled_tasks": 17,
     "locales": 33

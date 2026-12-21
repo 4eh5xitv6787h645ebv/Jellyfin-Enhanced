@@ -271,6 +271,7 @@ export interface BootstrapPublicConfig {
   "MdblistEnabled": boolean;
   "MdblistRatingsEnabled": boolean;
   "MdblistRatingsScale": string;
+  "MdblistRatingsScaleOnPosters": boolean;
   "MdblistRatingsShowOnItemDetails": boolean;
   "MdblistRatingsShowPercentSymbol": boolean;
   "MdblistRatingsSourceScales": string;

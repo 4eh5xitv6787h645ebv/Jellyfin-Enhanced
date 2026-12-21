@@ -5417,11 +5417,12 @@
         "tests/docs/production-inventory.json",
         "tests/frontend/features/features-rating-sources.test.mjs"
       ],
-      "status": "pending",
+      "status": "ported",
       "rewriteCommits": [],
       "unmappedPaths": [
         "Jellyfin.Plugin.JellyfinEnhanced/Controllers/JellyfinEnhancedController.cs"
-      ]
+      ],
+      "notes": "Scales class at Shared/MediaTags/PosterTags/MdblistPosterScales.cs (PosterTagSettings is in Shared, so it may not reach into Features), used by Features/MediaTags/PosterTags/Resolution/RatingRules.cs; client in features/media-tags/types/ratings/rating-sources.ts with the setting in the bootstrap payload. Digest token only when on, as upstream, so no ResolverVersion bump. Upstream tests applied."
     },
     {
       "sha": "facd3bb1320c114e61c37f909326c7dcb5c4fadc",
