@@ -400,4 +400,23 @@ public class ApiDownloadsTests
         Assert.Equal(own, rows.Single(r => r.GetProperty("id").GetInt32() == 5).GetProperty("canRemove").GetBoolean());
         Assert.Equal(others, rows.Single(r => r.GetProperty("id").GetInt32() == 6).GetProperty("canRemove").GetBoolean());
     }
+
+    // Upstream 83b32f50: Seerr keeps the 4K copy's state and library item apart from the HD copy's.
+    [Theory]
+    [InlineData(true, "\"status\":1,\"status4k\":5,\"jellyfinMediaId4k\":\"uhd\"", "Available", "uhd")]
+    [InlineData(true, "\"status\":5,\"status4k\":1,\"jellyfinMediaId\":\"hd\"", "Completed", null)]
+    [InlineData(false, "\"status\":1,\"status4k\":5,\"jellyfinMediaId4k\":\"uhd\"", "Completed", null)]
+    [InlineData(false, "\"status\":5,\"status4k\":1,\"jellyfinMediaId\":\"hd\"", "Available", "hd")]
+    public async Task RequestRowsReadTheStateOfTheRequestedQuality(bool is4k, string media, string status, string? item)
+    {
+        using var f = GuardedSeerr(out _);
+        var requests = "{\"pageInfo\":{\"results\":1},\"results\":[{\"id\":5,\"type\":\"movie\",\"status\":5,\"is4k\":"
+            + (is4k ? "true" : "false") + ",\"media\":{\"tmdbId\":603," + media + "},\"requestedBy\":{\"id\":27}}]}";
+        const string Film = "{\"id\":603,\"title\":\"Film\",\"overview\":\"Secret plot\"}";
+        f.Reply = request => IntegrationTransport.Response(request.RequestUri!.AbsolutePath == "/api/v1/request" ? requests : Film);
+        f.SetUser(f.UserId, admin: true);
+        var row = Rows(await f.Downloads().GetRequests(), "requests")[0];
+        Assert.Equal(status, row.GetProperty("mediaStatus").GetString());
+        Assert.Equal(item, row.GetProperty("jellyfinMediaId").GetString());
+    }
 }

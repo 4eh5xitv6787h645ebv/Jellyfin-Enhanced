@@ -7078,11 +7078,12 @@
         "Jellyfin.Plugin.JellyfinEnhanced/js/arr/requests/requests-page-styles.js",
         "tests/backend/Api/ApiSeerrTests.cs"
       ],
-      "status": "pending",
+      "status": "ported",
       "rewriteCommits": [],
       "unmappedPaths": [
         "Jellyfin.Plugin.JellyfinEnhanced/Controllers/JellyfinEnhancedController.cs"
-      ]
+      ],
+      "notes": "Requests controller partial and downloads.css; test in ApiDownloadsTests"
     },
     {
       "sha": "abc1bf350dbbb56b7020845e0507f5c31af1de1c",
