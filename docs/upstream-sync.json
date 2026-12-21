@@ -7681,8 +7681,9 @@
         "docs/enhanced/enhanced-settings.md",
         "tests/backend/Privacy/ReviewActivityVisibilityTests.cs"
       ],
-      "status": "pending",
-      "rewriteCommits": []
+      "status": "ported",
+      "rewriteCommits": [],
+      "notes": "Applied at the moved paths: Features/Activity/Services/ActivityFeedBuilder.cs passes whether the candidate is a review (ActivityType Reviewed, the literal the builder already uses) to ShouldHideAuthor, which applies the hidden/disabled author settings to reviews only (the missing-author fallback and the admin/self exceptions unchanged); the summary as upstream; docs/enhanced/enhanced-settings.md as upstream. Tests: upstream's two hunks went to tests/backend/Features/Activity/ActivityFeedTests.cs, where this tree keeps the ActivityFeedBuilder cases of upstream's ReviewActivityVisibilityTests (the hidden author's watched entry now stays, and HiddenAndDisabledAuthorSettingsOnlyFilterReviews): 3 failing before, all 24 Activity tests pass after."
     },
     {
       "sha": "c358aca2f0630549924a06d30ebb7386031300b5",
