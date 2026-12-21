@@ -71,5 +71,11 @@ test('each section that failed to load says so from the translations',async t=>{
  assert.match(h.document.querySelector('.je-active-downloads-section').textContent,/requests_downloads_load_failed/);
  assert.match(h.document.querySelector('.je-requests-section').textContent,/requests_requests_load_failed/);
  assert.match(h.document.querySelector('.je-history-section').textContent,/requests_history_load_failed/);
+ // Upstream 8859de47: each Try again looks like the page's tab buttons, readable on the page.
+ for(const section of ['.je-active-downloads-section','.je-requests-section','.je-history-section']){
+  const button=h.document.querySelector(`${section} .je-load-error button`);
+  assert.ok(button,`${section} offers Try again`);
+  assert.ok(button.classList.contains('je-requests-tab')&&button.classList.contains('emby-button'),section);
+ }
 });
 

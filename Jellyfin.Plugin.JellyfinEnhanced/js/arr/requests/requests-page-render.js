@@ -42,7 +42,7 @@
     const handleRequestAction = P.handleRequestAction;
     const handleRemoveRequest = P.handleRemoveRequest;
     function loadErrorHtml(message) {
-      return `<div class="je-empty-state je-load-error" role="alert"><div>${JE.escapeHtml(message)}</div><button is="emby-button" type="button" class="emby-button" onclick="window.JellyfinEnhanced.downloadsPage.refresh()">${JE.escapeHtml(JE.t?.("discovery_retry") || "Try again")}</button></div>`;
+      return `<div class="je-empty-state je-load-error" role="alert"><div>${JE.escapeHtml(message)}</div><button is="emby-button" type="button" class="je-requests-tab emby-button" onclick="window.JellyfinEnhanced.downloadsPage.refresh()">${JE.escapeHtml(JE.t?.("discovery_retry") || "Try again")}</button></div>`;
     }
     function buildRequestsSection() {
       let html = "";

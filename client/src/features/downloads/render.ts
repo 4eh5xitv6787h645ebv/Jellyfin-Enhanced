@@ -28,10 +28,11 @@ export function install(deps: Dependencies) {
   const handleRequestAction = P.handleRequestAction;
   const handleRemoveRequest = P.handleRemoveRequest;
 
-  // Shown in place of a list's empty state when that list failed to load, with Try again (upstream 87c20b8c).
+  // Shown in place of a list's empty state when that list failed to load, with Try again (upstream 87c20b8c) in the
+  // tab buttons' look (upstream 8859de47).
   function loadErrorHtml(message: string): string {
     return `<div class="je-empty-state je-load-error" role="alert"><div>${JE.escapeHtml(message)}</div>`
-      + `<button is="emby-button" type="button" class="emby-button" onclick="window.JellyfinEnhanced.downloadsPage.refresh()">${JE.escapeHtml(JE.t?.("discovery_retry") || "Try again")}</button></div>`;
+      + `<button is="emby-button" type="button" class="je-requests-tab emby-button" onclick="window.JellyfinEnhanced.downloadsPage.refresh()">${JE.escapeHtml(JE.t?.("discovery_retry") || "Try again")}</button></div>`;
   }
 
   function buildRequestsSection() {

@@ -7375,8 +7375,9 @@
         "Jellyfin.Plugin.JellyfinEnhanced/js/arr/calendar/calendar-page-render-views.js",
         "Jellyfin.Plugin.JellyfinEnhanced/js/arr/requests/requests-page-render.js"
       ],
-      "status": "pending",
-      "rewriteCommits": []
+      "status": "ported",
+      "rewriteCommits": [],
+      "notes": "client/src/features/downloads/render.ts: the load error's Try again (from 87c20b8c) gains je-requests-tab, as upstream. Calendar: this tree's load error is its own (.je-calendar-error with calendar_retry, not upstream's je-calendar-empty with page_load_failed); its button takes upstream's type=button, je-calendar-nav-btn je-calendar-nav-today and stopPropagation. Tests failing before, passing after (upstream has none): pages-downloads-boundaries' load-failure test checks each section's Try again has je-requests-tab emby-button; pages-calendar-regressions 'the calendar load error offers Try again as one of its own buttons'."
     },
     {
       "sha": "deb535d65f48b123763c57c82ae58320d0c35551",

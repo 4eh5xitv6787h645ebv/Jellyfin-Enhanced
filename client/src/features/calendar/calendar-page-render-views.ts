@@ -291,7 +291,7 @@ import type { CalendarEvent } from './types';
 
   // Render calendar based on current view mode
   function renderCalendar() {
-    if ((state.error && !state.events.length) || (state.requestError && (state.settings.forceOnlyRequested || state.activeFilters.has("Requests")))) return `<div class="je-calendar-error" role="alert">${JE.escapeHtml(state.error || state.requestError || "")}<button onclick="window.JellyfinEnhanced.calendarPage.refresh()">${JE.t("calendar_retry")}</button></div>`;
+    if ((state.error && !state.events.length) || (state.requestError && (state.settings.forceOnlyRequested || state.activeFilters.has("Requests")))) return `<div class="je-calendar-error" role="alert">${JE.escapeHtml(state.error || state.requestError || "")}<button type="button" class="je-calendar-nav-btn je-calendar-nav-today" onclick="window.JellyfinEnhanced.calendarPage.refresh(); event.stopPropagation();">${JE.t("calendar_retry")}</button></div>`;
     if (state.viewMode === "week") return renderWeekView();
     if (state.viewMode === "agenda") return renderAgendaView();
     if (state.viewMode === "day") return renderDayView();
