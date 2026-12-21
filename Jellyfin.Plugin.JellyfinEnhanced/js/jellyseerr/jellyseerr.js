@@ -244,6 +244,8 @@
   var TYPING_GAP_MAX_MS = 450;
   var RENDER_HOLD_MARGIN_MS = 30;
   var USER_WAIT_TIMEOUT_MS = 2e4;
+  var NEXT_SEARCH_MODE = { all: "seerr", seerr: "library", library: "all" };
+  var SEARCH_MODE_TOASTS = { all: "jellyseerr_toast_filter_off", seerr: "jellyseerr_toast_filter_on", library: "jellyseerr_toast_filter_library" };
   function installSearch(host) {
     const { JE, document: document2, window: window2 } = host;
     if (!firstInstall(JE, "search")) return;
@@ -291,7 +293,7 @@
       let debounceTimeout = null;
       let isJellyseerrActive = false;
       let jellyseerrUserFound = false;
-      let isJellyseerrOnlyMode = false;
+      let searchMode = "all";
       let hiddenSections = [];
       let originalPosition = null;
       let movedSection = null;
@@ -313,7 +315,7 @@
         const input = document2.querySelector(visibleOnly ? "#searchPage:not(.hide) #searchTextInput" : "#searchPage #searchTextInput");
         return input instanceof HTMLInputElement ? input : null;
       };
-      const updateIcon = () => ui.updateJellyseerrIcon?.(isJellyseerrActive, jellyseerrUserFound, isJellyseerrOnlyMode, toggleJellyseerrOnlyMode);
+      const updateIcon = () => ui.updateJellyseerrIcon?.(isJellyseerrActive, jellyseerrUserFound, searchMode, cycleSearchMode);
       const hidden = (items) => {
         const hiddenContent = seerr.peer("hiddenContent");
         return hiddenContent?.filterJellyseerrResults ? hiddenContent.filterJellyseerrResults(items, "search") : items;
@@ -329,17 +331,22 @@
         originalPosition?.remove();
         originalPosition = null;
         movedSection = null;
-        isJellyseerrOnlyMode = false;
       }
-      function toggleJellyseerrOnlyMode() {
+      function resetSearchMode() {
+        restoreNativeResults();
+        searchMode = "all";
+        document2.querySelectorAll(".je-search-library").forEach((el) => el.classList.remove("je-search-library"));
+      }
+      function cycleSearchMode() {
         const searchPage = document2.querySelector("#searchPage");
         if (!searchPage) {
-          restoreNativeResults();
+          resetSearchMode();
           updateIcon();
           return;
         }
-        if (!isJellyseerrOnlyMode) {
-          isJellyseerrOnlyMode = true;
+        const previous = searchMode;
+        searchMode = NEXT_SEARCH_MODE[previous];
+        if (searchMode === "seerr") {
           const sections = searchPage.querySelectorAll(".verticalSection:not(.jellyseerr-section), .noItemsMessage");
           hiddenSections = Array.from(sections).filter((section) => !section.classList.contains("section-hidden"));
           hiddenSections.forEach((section) => section.classList.add("section-hidden"));
@@ -352,14 +359,14 @@
             seerrSection.parentNode.insertBefore(originalPosition, seerrSection);
             results.insertBefore(seerrSection, results.firstChild);
           }
-          JE.toast?.(JE.t("jellyseerr_toast_filter_on"), 3e3);
-        } else {
+        } else if (previous === "seerr") {
           restoreNativeResults();
-          JE.toast?.(JE.t("jellyseerr_toast_filter_off"), 3e3);
         }
+        searchPage.classList.toggle("je-search-library", searchMode === "library");
+        JE.toast?.(JE.t(SEARCH_MODE_TOASTS[searchMode]), 3e3);
         const title = searchPage.querySelector(".jellyseerr-section .sectionTitle");
         if (title) {
-          const text2 = isJellyseerrOnlyMode ? JE.t("jellyseerr_results_title") : JE.t("jellyseerr_discover_title");
+          const text2 = searchMode === "seerr" ? JE.t("jellyseerr_results_title") : JE.t("jellyseerr_discover_title");
           const node = title.firstChild;
           if (node && node.nodeType === Node.TEXT_NODE) node.nodeValue = text2;
           else title.insertBefore(document2.createTextNode(text2), title.firstChild);
@@ -556,7 +563,7 @@
         results = applyFilters(results);
         if (searchDeduplicator) results = searchDeduplicator.filter(results);
         searchYield.rendered += results.length;
-        if (results.length > 0 || searchHasMore) ui.renderJellyseerrResults?.(results, query, isJellyseerrOnlyMode, isJellyseerrActive, jellyseerrUserFound);
+        if (results.length > 0 || searchHasMore) ui.renderJellyseerrResults?.(results, query, searchMode === "seerr", isJellyseerrActive, jellyseerrUserFound);
         if (results.length > 0) {
           collectionsSettleAt = performance.now() + COLLECTION_SETTLE_MS;
           collectionQueue = Promise.resolve();
@@ -703,7 +710,7 @@
         dropPendingRender();
         forgetCollections();
         lastProcessedQuery = null;
-        restoreNativeResults();
+        resetSearchMode();
         resetSearchPagination();
         ui.clearInjectedSearchResults?.();
         updateIcon();
@@ -726,8 +733,8 @@
                 resumeCollections();
                 return;
               }
-              if (isJellyseerrOnlyMode) {
-                restoreNativeResults();
+              if (searchMode !== "all") {
+                resetSearchMode();
                 updateIcon();
               }
               lastProcessedQuery = latestQuery;

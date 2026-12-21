@@ -13,6 +13,9 @@ import type {
  */
 export type SeerrStatusFacade = ReturnType<typeof createStatusFacade>;
 
+/** Which results the search page shows: mixed, only Seerr's, or only the library's. */
+export type SeerrSearchMode = 'all' | 'seerr' | 'library';
+
 export interface ReadOptions {
     signal?: AbortSignal | null;
     skipCache?: boolean;
@@ -91,7 +94,7 @@ export interface SeerrUiFacade {
     isQuotaError(error: unknown): boolean;
     showQuotaErrorDialog(error: unknown, mediaType: string): Promise<void>;
     buildQuotaChip(quota: unknown, mediaType: string): HTMLElement | null;
-    updateJellyseerrIcon(isJellyseerrActive: boolean, jellyseerrUserFound: boolean, isJellyseerrOnlyMode: boolean, onToggleFilter: (() => void) | null): void;
+    updateJellyseerrIcon(isJellyseerrActive: boolean, jellyseerrUserFound: boolean, searchMode: SeerrSearchMode, onToggleFilter: (() => void) | null): void;
     clearInjectedSearchResults(): void;
     renderJellyseerrResults(results: SeerrMediaItem[], query: string, isJellyseerrOnlyMode: boolean, isJellyseerrActive: boolean, jellyseerrUserFound: boolean): void;
     updateJellyseerrResults(newResults: readonly SeerrMediaItem[], isJellyseerrActive: boolean, jellyseerrUserFound: boolean, container?: ParentNode): void;

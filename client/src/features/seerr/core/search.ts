@@ -1,5 +1,5 @@
 import { seerrCoreContext, type Deduplicator, type ScrollHint, type ScrollState, type SeerrCoreHost } from '../host-core';
-import type { SeerrApiFacade, SeerrUiFacade } from './contract';
+import type { SeerrApiFacade, SeerrSearchMode, SeerrUiFacade } from './contract';
 import { parseItemAttribute } from './decode';
 import {
     TMDB_MAX_PAGE, filterResultsByYear, pagesToLoad, parseYearedQuery, withCollectionCards
@@ -20,6 +20,9 @@ const SEARCH_DEBOUNCE_MS = 200;
 const TYPING_GAP_MAX_MS = 450;
 const RENDER_HOLD_MARGIN_MS = 30;
 const USER_WAIT_TIMEOUT_MS = 20000;
+// The Seerr icon's double-click moves on to the next mode, and says which one it is now.
+const NEXT_SEARCH_MODE: Record<SeerrSearchMode, SeerrSearchMode> = { all: 'seerr', seerr: 'library', library: 'all' };
+const SEARCH_MODE_TOASTS: Record<SeerrSearchMode, string> = { all: 'jellyseerr_toast_filter_off', seerr: 'jellyseerr_toast_filter_on', library: 'jellyseerr_toast_filter_library' };
 
 interface CollectionBatch { results: SeerrMediaItem[]; query: string; rowId: number; epoch: number; generation: number }
 
@@ -81,7 +84,7 @@ export function installSearch(host: SeerrCoreHost): void {
         let debounceTimeout: number | null = null;
         let isJellyseerrActive = false;
         let jellyseerrUserFound = false;
-        let isJellyseerrOnlyMode = false;
+        let searchMode: SeerrSearchMode = 'all';
         let hiddenSections: Element[] = [];
         let originalPosition: HTMLElement | null = null;
         let movedSection: Element | null = null;
@@ -105,7 +108,7 @@ export function installSearch(host: SeerrCoreHost): void {
             const input = document.querySelector(visibleOnly ? '#searchPage:not(.hide) #searchTextInput' : '#searchPage #searchTextInput');
             return input instanceof HTMLInputElement ? input : null;
         };
-        const updateIcon = () => ui.updateJellyseerrIcon?.(isJellyseerrActive, jellyseerrUserFound, isJellyseerrOnlyMode, toggleJellyseerrOnlyMode);
+        const updateIcon = () => ui.updateJellyseerrIcon?.(isJellyseerrActive, jellyseerrUserFound, searchMode, cycleSearchMode);
         const hidden = <T>(items: T[]): T[] => {
             const hiddenContent = seerr.peer('hiddenContent');
             return hiddenContent?.filterJellyseerrResults ? hiddenContent.filterJellyseerrResults(items, 'search') : items;
@@ -113,7 +116,7 @@ export function installSearch(host: SeerrCoreHost): void {
         const abortSignal = (): AbortSignal | null => JE.requestManager?.getAbortSignal?.('jellyseerr-search') || null;
         const createCard = (item: SeerrMediaItem) => ui.createJellyseerrCard?.(item, isJellyseerrActive, jellyseerrUserFound) ?? null;
 
-        /** Restore only classes/placement owned by this filter, even after its row disappears. */
+        /** Restore only classes/placement owned by the Seerr-only mode, even after its row disappears. */
         function restoreNativeResults(): void {
             hiddenSections.forEach(section => section.classList.remove('section-hidden'));
             hiddenSections = [];
@@ -123,15 +126,22 @@ export function installSearch(host: SeerrCoreHost): void {
             originalPosition?.remove();
             originalPosition = null;
             movedSection = null;
-            isJellyseerrOnlyMode = false;
         }
 
-        /** Double-click on the Seerr icon: only Seerr's results, or every section again. */
-        function toggleJellyseerrOnlyMode(): void {
+        /** Back to mixed results: a new query, an emptied box, navigation away or an account change. */
+        function resetSearchMode(): void {
+            restoreNativeResults();
+            searchMode = 'all';
+            document.querySelectorAll('.je-search-library').forEach(el => el.classList.remove('je-search-library'));
+        }
+
+        /** Double-click on the Seerr icon: mixed results, then only Seerr's, then only the library's. */
+        function cycleSearchMode(): void {
             const searchPage = document.querySelector('#searchPage');
-            if (!searchPage) { restoreNativeResults(); updateIcon(); return; }
-            if (!isJellyseerrOnlyMode) {
-                isJellyseerrOnlyMode = true;
+            if (!searchPage) { resetSearchMode(); updateIcon(); return; }
+            const previous = searchMode;
+            searchMode = NEXT_SEARCH_MODE[previous];
+            if (searchMode === 'seerr') {
                 const sections = searchPage.querySelectorAll('.verticalSection:not(.jellyseerr-section), .noItemsMessage');
                 hiddenSections = Array.from(sections).filter(section => !section.classList.contains('section-hidden'));
                 hiddenSections.forEach(section => section.classList.add('section-hidden'));
@@ -144,15 +154,16 @@ export function installSearch(host: SeerrCoreHost): void {
                     seerrSection.parentNode.insertBefore(originalPosition, seerrSection);
                     results.insertBefore(seerrSection, results.firstChild);
                 }
-                JE.toast?.(JE.t('jellyseerr_toast_filter_on'), 3000);
-            } else {
+            } else if (previous === 'seerr') {
                 restoreNativeResults();
-                JE.toast?.(JE.t('jellyseerr_toast_filter_off'), 3000);
             }
+            // A class on the page, so a row rendered or rebuilt later stays hidden too.
+            searchPage.classList.toggle('je-search-library', searchMode === 'library');
+            JE.toast?.(JE.t(SEARCH_MODE_TOASTS[searchMode]), 3000);
             const title = searchPage.querySelector('.jellyseerr-section .sectionTitle');
             if (title) {
                 // The title also holds the refresh button: replace only its text.
-                const text = isJellyseerrOnlyMode ? JE.t('jellyseerr_results_title') : JE.t('jellyseerr_discover_title');
+                const text = searchMode === 'seerr' ? JE.t('jellyseerr_results_title') : JE.t('jellyseerr_discover_title');
                 const node = title.firstChild;
                 if (node && node.nodeType === Node.TEXT_NODE) node.nodeValue = text;
                 else title.insertBefore(document.createTextNode(text), title.firstChild);
@@ -364,7 +375,7 @@ export function installSearch(host: SeerrCoreHost): void {
             if (searchDeduplicator) results = searchDeduplicator.filter(results);
             searchYield.rendered += results.length;
             // Even an empty first page gets a row while pages remain: filtering may have removed it all.
-            if (results.length > 0 || searchHasMore) ui.renderJellyseerrResults?.(results, query, isJellyseerrOnlyMode, isJellyseerrActive, jellyseerrUserFound);
+            if (results.length > 0 || searchHasMore) ui.renderJellyseerrResults?.(results, query, searchMode === 'seerr', isJellyseerrActive, jellyseerrUserFound);
             if (results.length > 0) {
                 collectionsSettleAt = performance.now() + COLLECTION_SETTLE_MS;
                 collectionQueue = Promise.resolve();
@@ -513,7 +524,7 @@ export function installSearch(host: SeerrCoreHost): void {
             dropPendingRender();
             forgetCollections();
             lastProcessedQuery = null;
-            restoreNativeResults();
+            resetSearchMode();
             resetSearchPagination();
             ui.clearInjectedSearchResults?.();
             updateIcon();
@@ -538,8 +549,8 @@ export function installSearch(host: SeerrCoreHost): void {
                             resumeCollections();
                             return;
                         }
-                        if (isJellyseerrOnlyMode) {
-                            restoreNativeResults();
+                        if (searchMode !== 'all') {
+                            resetSearchMode();
                             updateIcon();
                         }
                         lastProcessedQuery = latestQuery;

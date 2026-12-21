@@ -1,5 +1,5 @@
 import type { SeerrCoreHost } from '../../host-core';
-import type { SeerrUiFacade } from '../contract';
+import type { SeerrSearchMode, SeerrUiFacade } from '../contract';
 import { isRecord, isString } from '../decode';
 import { analyzeSeasonStatuses } from '../display';
 import type { SeerrMediaItem } from '../types';
@@ -9,6 +9,9 @@ import { createCustomElement } from '../../../shared/dom';
 
 const PRIMARY_CARD_TYPES = ['movie', 'series'];
 const isTmdbId = (value: string): boolean => /^\d+$/.test(value);
+const MODE_TOOLTIPS: Record<SeerrSearchMode, string> = {
+    all: 'jellyseerr_icon_active_tooltip', seerr: 'jellyseerr_icon_seerr_only_tooltip', library: 'jellyseerr_icon_library_only_tooltip'
+};
 
 /** Search-page result rendering: the Seerr section, the header icon and in-place result updates. */
 export function installResults(host: SeerrCoreHost): void {
@@ -66,7 +69,7 @@ export function installResults(host: SeerrCoreHost): void {
 
     // The icon's handlers read the latest state, so a later status (a new user) is honoured.
     let iconState: { active: boolean; userFound: boolean; onToggle: (() => void) | null } = { active: false, userFound: false, onToggle: null };
-    function updateJellyseerrIcon(isJellyseerrActive: boolean, jellyseerrUserFound: boolean, isJellyseerrOnlyMode: boolean, onToggleFilter: (() => void) | null): void {
+    function updateJellyseerrIcon(isJellyseerrActive: boolean, jellyseerrUserFound: boolean, searchMode: SeerrSearchMode, onToggleFilter: (() => void) | null): void {
         iconState = { active: isJellyseerrActive, userFound: jellyseerrUserFound, onToggle: onToggleFilter };
         const anchor = document.querySelector('.searchFields .inputContainer') || document.querySelector('#searchPage .searchFields') || document.querySelector('#searchPage');
         if (!anchor) return;
@@ -75,8 +78,6 @@ export function installResults(host: SeerrCoreHost): void {
             const img = document.createElement('img');
             img.id = 'jellyseerr-search-icon';
             img.className = 'jellyseerr-icon';
-            img.src = JE.cdn?.selfhst?.('svg/seerr.svg') ?? '';
-            img.alt = 'Seerr';
             let tapCount = 0;
             let tapTimer: number | null = null;
             const toggle = (): (() => void) | null => iconState.active && iconState.userFound ? iconState.onToggle : null;
@@ -103,11 +104,16 @@ export function installResults(host: SeerrCoreHost): void {
             anchor.appendChild(img);
             icon = img;
         }
+        // Library-only results show the Jellyfin logo; the others, Seerr's.
+        const libraryOnly = searchMode === 'library';
+        const source = JE.cdn?.selfhst?.(libraryOnly ? 'svg/jellyfin.svg' : 'svg/seerr.svg') ?? '';
+        if (icon.getAttribute('src') !== source) icon.setAttribute('src', source);
+        icon.setAttribute('alt', libraryOnly ? 'Jellyfin' : 'Seerr');
         icon.classList.remove('is-active', 'is-disabled', 'is-no-user', 'is-filter-active');
         if (isJellyseerrActive && jellyseerrUserFound) {
-            icon.title = JE.t(isJellyseerrOnlyMode ? 'jellyseerr_icon_active_filter_tooltip' : 'jellyseerr_icon_active_tooltip');
+            icon.title = JE.t(MODE_TOOLTIPS[searchMode]);
             icon.classList.add('is-active');
-            if (isJellyseerrOnlyMode) icon.classList.add('is-filter-active');
+            if (searchMode !== 'all') icon.classList.add('is-filter-active');
         } else if (isJellyseerrActive && !jellyseerrUserFound) {
             icon.title = JE.t('jellyseerr_icon_no_user_tooltip');
             icon.classList.add('is-no-user');

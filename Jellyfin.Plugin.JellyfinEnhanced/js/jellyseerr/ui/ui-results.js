@@ -76,6 +76,11 @@
   // client/src/features/seerr/core/ui/results.ts
   var PRIMARY_CARD_TYPES = ["movie", "series"];
   var isTmdbId = (value) => /^\d+$/.test(value);
+  var MODE_TOOLTIPS = {
+    all: "jellyseerr_icon_active_tooltip",
+    seerr: "jellyseerr_icon_seerr_only_tooltip",
+    library: "jellyseerr_icon_library_only_tooltip"
+  };
   function installResults(host) {
     const { JE, document: document2, window: window2 } = host;
     if (!firstInstall(JE, "ui-results")) return;
@@ -120,7 +125,7 @@
       markCardRequested(String(tmdbId), mediaType, detail.is4k === true);
     });
     let iconState = { active: false, userFound: false, onToggle: null };
-    function updateJellyseerrIcon(isJellyseerrActive, jellyseerrUserFound, isJellyseerrOnlyMode, onToggleFilter) {
+    function updateJellyseerrIcon(isJellyseerrActive, jellyseerrUserFound, searchMode, onToggleFilter) {
       iconState = { active: isJellyseerrActive, userFound: jellyseerrUserFound, onToggle: onToggleFilter };
       const anchor = document2.querySelector(".searchFields .inputContainer") || document2.querySelector("#searchPage .searchFields") || document2.querySelector("#searchPage");
       if (!anchor) return;
@@ -129,8 +134,6 @@
         const img = document2.createElement("img");
         img.id = "jellyseerr-search-icon";
         img.className = "jellyseerr-icon";
-        img.src = JE.cdn?.selfhst?.("svg/seerr.svg") ?? "";
-        img.alt = "Seerr";
         let tapCount = 0;
         let tapTimer = null;
         const toggle = () => iconState.active && iconState.userFound ? iconState.onToggle : null;
@@ -161,11 +164,15 @@
         anchor.appendChild(img);
         icon = img;
       }
+      const libraryOnly = searchMode === "library";
+      const source = JE.cdn?.selfhst?.(libraryOnly ? "svg/jellyfin.svg" : "svg/seerr.svg") ?? "";
+      if (icon.getAttribute("src") !== source) icon.setAttribute("src", source);
+      icon.setAttribute("alt", libraryOnly ? "Jellyfin" : "Seerr");
       icon.classList.remove("is-active", "is-disabled", "is-no-user", "is-filter-active");
       if (isJellyseerrActive && jellyseerrUserFound) {
-        icon.title = JE.t(isJellyseerrOnlyMode ? "jellyseerr_icon_active_filter_tooltip" : "jellyseerr_icon_active_tooltip");
+        icon.title = JE.t(MODE_TOOLTIPS[searchMode]);
         icon.classList.add("is-active");
-        if (isJellyseerrOnlyMode) icon.classList.add("is-filter-active");
+        if (searchMode !== "all") icon.classList.add("is-filter-active");
       } else if (isJellyseerrActive && !jellyseerrUserFound) {
         icon.title = JE.t("jellyseerr_icon_no_user_tooltip");
         icon.classList.add("is-no-user");

@@ -42,7 +42,8 @@ test('query replaced restores native results before a new row',async t=>{const h
 test('navigation away restores retained search DOM',async t=>{const h=await setup(t);h.toggle();h.document.getElementById('searchPage').classList.add('hide');h.navigate();await delay(h,230);restored(h);});
 test('explicit toggle retains host hiding and restores original row position',async t=>{
  const h=await setup(t);const results=h.document.querySelector('.searchResults');const row=h.document.querySelector('.jellyseerr-section');const original=[...results.children];const refresh=h.document.getElementById('refresh');
- for(let i=0;i<2;i++){h.toggle();assert.equal(results.firstElementChild,row);h.toggle();restored(h);assert.deepEqual([...results.children],original);assert.equal(h.document.getElementById('refresh'),refresh);}
+ // Seerr only, then library only (the row goes back), then mixed again.
+ for(let i=0;i<2;i++){h.toggle();assert.equal(results.firstElementChild,row);h.toggle();assert.deepEqual([...results.children],original);h.toggle();restored(h);assert.deepEqual([...results.children],original);assert.equal(h.document.getElementById('refresh'),refresh);}
 });
 test('removed row is not resurrected and its placeholder is still released',async t=>{const h=await setup(t);h.toggle();h.document.querySelector('.jellyseerr-section').remove();h.input.value='';h.inputEvent();restored(h);assert.equal(h.document.querySelector('.jellyseerr-section'),null);});
 

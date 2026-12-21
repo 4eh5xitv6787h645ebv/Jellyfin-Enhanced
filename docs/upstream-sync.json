@@ -8414,8 +8414,9 @@
         "Jellyfin.Plugin.JellyfinEnhanced/js/locales/en.json",
         "docs/seerr/seerr-features.md"
       ],
-      "status": "pending",
-      "rewriteCommits": []
+      "status": "ported",
+      "rewriteCommits": [],
+      "notes": "Ported into client/src/features/seerr/core/search.ts (cycleSearchMode, resetSearchMode, searchMode in place of isJellyseerrOnlyMode), ui/results.ts (icon source, alt, tooltips and is-filter-active by mode), contract.ts (SeerrSearchMode type; updateJellyseerrIcon takes the mode), ui/main.css (upstream's two rules), en.json (upstream's three keys added and jellyseerr_icon_active_filter_tooltip removed, other locales untouched as upstream), Features/Platform/Services/CdnAssetService.cs (svg/jellyfin.svg after svg/seerr.svg) and docs/seerr/seerr-features.md (upstream's hunks). Differences: resetSearchMode keeps this tree's owned-class restore (restoreNativeResults puts back only the sections and placeholder the Seerr-only mode hid or moved, so a section the host hid stays hidden) instead of upstream's removal of every .section-hidden on the page; the heading's text node was already replaced alone here, so upstream's refresh-button fix needed no change; the mode-to-key maps (NEXT_SEARCH_MODE, SEARCH_MODE_TOASTS, MODE_TOOLTIPS) are module constants. Upstream added no test: tests/frontend/requests/seerr-search-modes.test.mjs follows its follow-up eeb0ae82's features-seerr-search-modes.test.mjs on this tree's harness, without that commit's late-row check, and seerr-search-filter.test.mjs's explicit-toggle test now presses three times to return to mixed results. Both recorded failing before the change."
     },
     {
       "sha": "eeb0ae82806ed55f3b541dc83ccb555fe1385272",
