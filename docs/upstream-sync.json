@@ -6279,8 +6279,9 @@
       "paths": [
         "Jellyfin.Plugin.JellyfinEnhanced/JellyfinEnhanced.csproj"
       ],
-      "status": "pending",
-      "rewriteCommits": []
+      "status": "ported",
+      "rewriteCommits": [],
+      "notes": "AssemblyVersion and FileVersion 12.19.0.0, as upstream main. docs/advanced/api.md names the same version (upstream's still says 12.14.0.0)."
     },
     {
       "sha": "d28591a9854abb7723d4d057cb8331658689b90e",
@@ -6298,8 +6299,10 @@
       "paths": [
         "manifest.json"
       ],
-      "status": "pending",
-      "rewriteCommits": []
+      "status": "ported",
+      "rewriteCommits": [],
+      "with": "d069c38269ccfdc751f5f594bc53108e061ac363",
+      "notes": "manifest.json is byte-identical to upstream's at d28591a9: the two catalog entries the release workflow added for 12.19.0.0 (the Jellyfin 12 and the Jellyfin 10.11 build). They are release data about artifacts upstream published, not code; their changelog also lists upstream commits deferred here (15dd01d8, eed536fb, 8328c6d4, 1764418f, ca32aa70, 103fbcb7, 7bf2d933 and 05e8b337). The rewrite builds for Jellyfin 12 only, and nothing is built or published by this commit."
     },
     {
       "sha": "fd63ab32b71b8515de50493ea2ca47cfd95a3b46",
