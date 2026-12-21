@@ -5173,8 +5173,9 @@
         "docs/enhanced/enhanced-settings.md",
         "tests/frontend/features/features-playback.test.mjs"
       ],
-      "status": "pending",
-      "rewriteCommits": []
+      "status": "ported",
+      "rewriteCommits": [],
+      "notes": "Key handler in client/src/features/chrome/events.ts, lists in admin/config/domain/shortcuts.ts and settings-panel/shortcut-rules.ts, startup backfill in JellyfinEnhanced.cs. Upstream test applied at tests/frontend/features/player/; new tests/backend/Core/CoreShortcutBackfillTests.cs covers the backfill."
     },
     {
       "sha": "5421beaa5a7750cd79ed8b0dd399250776472c9d",

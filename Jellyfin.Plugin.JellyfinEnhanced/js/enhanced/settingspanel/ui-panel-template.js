@@ -61,6 +61,7 @@
     "CycleAspectRatio",
     "ShowPlaybackInfo",
     "SubtitleMenu",
+    "AudioMenu",
     "CycleSubtitleTracks",
     "CycleAudioTracks",
     "IncreasePlaybackSpeed",

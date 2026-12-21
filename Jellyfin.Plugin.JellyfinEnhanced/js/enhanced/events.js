@@ -129,6 +129,10 @@
             document.querySelector("button.btnSubtitles")?.click();
           }
         }],
+        // Ships without a key (upstream #1129). An open menu (Escape closes it) is not stacked on.
+        ["AudioMenu", () => {
+          if (!document.querySelector(".actionSheet")) document.querySelector("button.btnAudio")?.click();
+        }],
         // Never on auto-repeat: each cycle is a real stream switch (transcode restarts).
         ["CycleSubtitleTracks", () => {
           if (!event.repeat) JE.cycleSubtitleTrack?.();
