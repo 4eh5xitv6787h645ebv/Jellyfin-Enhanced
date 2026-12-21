@@ -848,9 +848,13 @@
           document2.querySelectorAll(".jellyseerr-card.is-touch").forEach((card) => card.classList.remove("is-touch"));
         }
       }, { passive: true });
+      const closeFourKPopup = (popup) => {
+        if (internals.hide4KPopup) internals.hide4KPopup();
+        else (popup ?? document2.querySelector(".jellyseerr-4k-popup"))?.remove();
+      };
       document2.body.addEventListener("click", (event) => {
         const target = event.target instanceof Element ? event.target : null;
-        if (!target?.closest(".jellyseerr-button-group") && !target?.closest(".jellyseerr-4k-popup")) document2.querySelector(".jellyseerr-4k-popup")?.remove();
+        if (!target?.closest(".jellyseerr-button-group") && !target?.closest(".jellyseerr-4k-popup")) closeFourKPopup();
       });
       const titleFor = (card, item, fallback) => card?.querySelector(".cardText-first bdi")?.textContent || item?.name || item?.title || item?.originalName || item?.originalTitle || fallback;
       const failureText = (error, fallback, userNotFound) => {
@@ -868,16 +872,17 @@
         const popup = item.closest(".jellyseerr-4k-popup");
         item.disabled = true;
         item.innerHTML = `<span>${JE.t("jellyseerr_btn_requesting")}</span><span class="jellyseerr-button-spinner"></span>`;
-        const card = event.target instanceof Element ? event.target.closest(".jellyseerr-card") : null;
-        const resultItem = export26(card?.querySelector(".jellyseerr-request-button")?.dataset.searchResultItem);
+        const source = popup ? internals.fourKSources?.get(popup) : void 0;
+        const card = source?.card ?? (event.target instanceof Element ? event.target.closest(".jellyseerr-card") : null);
+        const resultItem = source?.item ?? export26(card?.querySelector(".jellyseerr-request-button")?.dataset.searchResultItem);
         const title = titleFor(card, resultItem, mediaType === "tv" ? "this show" : "this movie");
         if (mediaType === "tv") {
-          popup?.remove();
+          closeFourKPopup(popup);
           void ui.showSeasonSelectionModal?.(tmdbId, "tv", title, resultItem, true);
           return;
         }
         if (api.shouldShowAdvanced()) {
-          popup?.remove();
+          closeFourKPopup(popup);
           void ui.showMovieRequestModal?.(tmdbId, title, resultItem, true);
           return;
         }
@@ -887,7 +892,7 @@
           if (!origin.current()) return;
           console.debug(`${LOG} Seerr 4K request response:`, response);
           JE.toast?.("4K request submitted successfully!", 3e3);
-          popup?.remove();
+          closeFourKPopup(popup);
           const query = hashQuery(window2.location);
           if (query) {
             window2.setTimeout(() => {

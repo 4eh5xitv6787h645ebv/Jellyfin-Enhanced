@@ -670,9 +670,14 @@ export function installSearch(host: SeerrCoreHost): void {
                 document.querySelectorAll('.jellyseerr-card.is-touch').forEach(card => card.classList.remove('is-touch'));
             }
         }, { passive: true });
+        /** Closes the 4K popup through the shared helper, so the arrow's toggle forgets it too. */
+        const closeFourKPopup = (popup?: Element | null): void => {
+            if (internals.hide4KPopup) internals.hide4KPopup();
+            else (popup ?? document.querySelector('.jellyseerr-4k-popup'))?.remove();
+        };
         document.body.addEventListener('click', event => {
             const target = event.target instanceof Element ? event.target : null;
-            if (!target?.closest('.jellyseerr-button-group') && !target?.closest('.jellyseerr-4k-popup')) document.querySelector('.jellyseerr-4k-popup')?.remove();
+            if (!target?.closest('.jellyseerr-button-group') && !target?.closest('.jellyseerr-4k-popup')) closeFourKPopup();
         });
 
         const titleFor = (card: Element | null, item: SeerrMediaItem | null, fallback: string): string =>
@@ -693,16 +698,18 @@ export function installSearch(host: SeerrCoreHost): void {
             const popup = item.closest('.jellyseerr-4k-popup');
             item.disabled = true;
             item.innerHTML = `<span>${JE.t('jellyseerr_btn_requesting')}</span><span class="jellyseerr-button-spinner"></span>`;
-            const card = event.target instanceof Element ? event.target.closest('.jellyseerr-card') : null;
-            const resultItem = parseItemAttribute(card?.querySelector<HTMLElement>('.jellyseerr-request-button')?.dataset.searchResultItem);
+            // The item the popup was opened for; the button's JSON in the card only as a fallback.
+            const source = popup ? internals.fourKSources?.get(popup) : undefined;
+            const card = source?.card ?? (event.target instanceof Element ? event.target.closest('.jellyseerr-card') : null);
+            const resultItem = source?.item ?? parseItemAttribute(card?.querySelector<HTMLElement>('.jellyseerr-request-button')?.dataset.searchResultItem);
             const title = titleFor(card, resultItem, mediaType === 'tv' ? 'this show' : 'this movie');
             if (mediaType === 'tv') {
-                popup?.remove();
+                closeFourKPopup(popup);
                 void ui.showSeasonSelectionModal?.(tmdbId, 'tv', title, resultItem, true);
                 return;
             }
             if (api.shouldShowAdvanced()) {
-                popup?.remove();
+                closeFourKPopup(popup);
                 void ui.showMovieRequestModal?.(tmdbId, title, resultItem, true);
                 return;
             }
@@ -712,7 +719,7 @@ export function installSearch(host: SeerrCoreHost): void {
                 if (!origin.current()) return;
                 console.debug(`${LOG} Seerr 4K request response:`, response);
                 JE.toast?.('4K request submitted successfully!', 3000);
-                popup?.remove();
+                closeFourKPopup(popup);
                 // The results row shows the new 4K status once the box still shows this query.
                 const query = hashQuery(window.location);
                 if (query) {

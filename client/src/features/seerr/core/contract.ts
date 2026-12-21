@@ -120,6 +120,8 @@ export interface SeerrUiInternals {
     positionHoverPopover?(element: HTMLElement, x: number, y: number): void;
     createInlineProgress?(downloadStatus: InlineProgressInput | null | undefined): HTMLElement | null;
     hide4KPopup?(): void;
+    /** What each 4K popup was opened for: it lives on document.body, away from its card and button group. */
+    fourKSources?: WeakMap<Element, { group: HTMLElement; card: Element | null; item: SeerrMediaItem }>;
     show4KPopup?(buttonGroup: HTMLElement, item: SeerrMediaItem): void;
     addDownloadProgressHover?(button: HTMLElement, item: SeerrMediaItem): void;
     clearDownloadProgressHover?(button: HTMLElement): void;

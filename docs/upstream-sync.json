@@ -7600,8 +7600,9 @@
         "tests/frontend/fixtures/plugin-configuration.json",
         "tests/frontend/requests/seerr-4k-popup.test.mjs"
       ],
-      "status": "pending",
-      "rewriteCommits": []
+      "status": "ported",
+      "rewriteCommits": [],
+      "notes": "Seerr part re-implemented in client/src/features/seerr/core: show4KPopup (ui/popover.ts) records what the popup was opened for (its button group, card and item) in a WeakMap on the group's shared internals (contract.ts SeerrUiInternals.fourKSources) instead of upstream's jeSourceGroup/jeSourceCard/jeSourceItem element properties; the arrow (ui/buttons.ts) toggles by that group rather than parentElement; search.ts's 4K click handler takes the card and item from it (the button's JSON only as a fallback) and closes through closeFourKPopup (the shared hide4KPopup, so state.active4KPopup is cleared), also on an outside click. The rest of upstream's diff removes 9b4b9c2e's subtitle-off action (shortcut, playback, events, settings panel, admin list, en.json, docs, tests), which this tree never took (not-applicable); nothing to remove here. Test: upstream's tests/frontend/requests/seerr-4k-popup.test.mjs unchanged (3 failing before: title 'this movie', the popup not forgotten, no toggle; passing after); coverage-matrix's Seerr row mentions it."
     },
     {
       "sha": "616ed62119ec773f27638350393d9b8406cb707a",
