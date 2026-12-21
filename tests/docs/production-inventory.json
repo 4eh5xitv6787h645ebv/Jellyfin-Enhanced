@@ -338,6 +338,10 @@
       "category": "Features"
     },
     {
+      "path": "Jellyfin.Plugin.JellyfinEnhanced/Features/MediaTags/JeMediaTagsController.QualityImages.cs",
+      "category": "Features"
+    },
+    {
       "path": "Jellyfin.Plugin.JellyfinEnhanced/Features/MediaTags/JeMediaTagsController.Reclaimerr.cs",
       "category": "Features"
     },
@@ -1047,6 +1051,10 @@
     },
     {
       "path": "Jellyfin.Plugin.JellyfinEnhanced/Shared/MediaTags/PosterTags/PosterTagSettings.cs",
+      "category": "Shared"
+    },
+    {
+      "path": "Jellyfin.Plugin.JellyfinEnhanced/Shared/MediaTags/PosterTags/QualityTagImages.cs",
       "category": "Shared"
     },
     {
@@ -3155,6 +3163,45 @@
       "following_attributes": [
         "Authorize",
         "Produces(\"application/json\")"
+      ]
+    },
+    {
+      "verb": "GET",
+      "path": "/JellyfinEnhanced/quality-tag-images",
+      "method": "ListQualityTagImages",
+      "file": "Jellyfin.Plugin.JellyfinEnhanced/Features/MediaTags/JeMediaTagsController.QualityImages.cs",
+      "following_attributes": [
+        "Authorize",
+        "ResponseCache(NoStore = true, Location = ResponseCacheLocation.None)"
+      ]
+    },
+    {
+      "verb": "POST",
+      "path": "/JellyfinEnhanced/quality-tag-images/{slug}",
+      "method": "UploadQualityTagImage",
+      "file": "Jellyfin.Plugin.JellyfinEnhanced/Features/MediaTags/JeMediaTagsController.QualityImages.cs",
+      "following_attributes": [
+        "Authorize",
+        "RequestSizeLimit(QualityTagImageStore.MaxFileBytes + (64 * 1024))",
+        "RequestFormLimits(MultipartBodyLengthLimit = QualityTagImageStore.MaxFileBytes + (64 * 1024))"
+      ]
+    },
+    {
+      "verb": "DELETE",
+      "path": "/JellyfinEnhanced/quality-tag-images/{slug}",
+      "method": "RemoveQualityTagImage",
+      "file": "Jellyfin.Plugin.JellyfinEnhanced/Features/MediaTags/JeMediaTagsController.QualityImages.cs",
+      "following_attributes": [
+        "Authorize"
+      ]
+    },
+    {
+      "verb": "GET",
+      "path": "/JellyfinEnhanced/quality-tag-image/{slug}",
+      "method": "GetQualityTagImage",
+      "file": "Jellyfin.Plugin.JellyfinEnhanced/Features/MediaTags/JeMediaTagsController.QualityImages.cs",
+      "following_attributes": [
+        "AllowAnonymous"
       ]
     },
     {
@@ -11613,8 +11660,8 @@
   ],
   "counts": {
     "build_targets": 1,
-    "files": 576,
-    "routes": 233,
+    "files": 578,
+    "routes": 237,
     "configuration_properties": 815,
     "storage_references": 101,
     "scheduled_tasks": 17,

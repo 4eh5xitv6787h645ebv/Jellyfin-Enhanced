@@ -500,6 +500,30 @@ export const bootstrapSchema = {
       ],
       "additionalProperties": false
     },
+    "BootstrapQualityTagImage": {
+      "type": "object",
+      "properties": {
+        "Height": {
+          "type": "integer"
+        },
+        "Slug": {
+          "type": "string"
+        },
+        "Version": {
+          "type": "string"
+        },
+        "Width": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "Height",
+        "Slug",
+        "Version",
+        "Width"
+      ],
+      "additionalProperties": false
+    },
     "Shortcut": {
       "type": "object",
       "properties": {
@@ -1996,6 +2020,19 @@ export const bootstrapSchema = {
         "QualityMinimumResolution": {
           "type": "string"
         },
+        "QualityTagImages": {
+          "anyOf": [
+            {
+              "type": "object",
+              "additionalProperties": {
+                "$ref": "#/$defs/BootstrapQualityTagImage"
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
         "QualityTagsAudioLanguageFromUser": {
           "type": "boolean"
         },
@@ -2684,6 +2721,7 @@ export const bootstrapSchema = {
         "QualityHdrDisplayMode",
         "QualityHideSdr",
         "QualityMinimumResolution",
+        "QualityTagImages",
         "QualityTagsAudioLanguageFromUser",
         "QualityTagsEnabled",
         "QualityTagsPosition",
