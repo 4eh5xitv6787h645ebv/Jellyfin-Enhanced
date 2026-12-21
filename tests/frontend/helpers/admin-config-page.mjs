@@ -26,12 +26,14 @@ export const settle = async (window, rounds = 40) => { for (let i = 0; i < round
  * @param {object} [options.saved] The stored configuration.
  * @param {(() => Promise<object>)} [options.getConfig] Replaces the configuration read.
  * @param {(request: object) => unknown} [options.ajax] Answers ApiClient.ajax first.
+ * @param {(url: string) => unknown} [options.getJSON] Answers ApiClient.getJSON (default: an empty list).
+ * @param {() => unknown} [options.getUsers] Answers ApiClient.getUsers (default: no users).
  * @param {(body: object) => void} [options.onPut] Runs once a configuration write has landed.
  * @param {object} [options.globals] Further browser globals, such as JellyfinEnhanced.
  * @param {string} [options.hash] The address the page opens at (default: the page itself, nothing more).
  * @param {object} [options.session] sessionStorage entries the browser kept, such as the tab shown last.
  */
-export function bootGenerated({ engine = 'ok', saved = {}, getConfig, ajax, onPut, globals = {}, hash = '#/configurationpage?name=Jellyfin%20Enhanced', session = {} } = {}) {
+export function bootGenerated({ engine = 'ok', saved = {}, getConfig, ajax, getJSON, getUsers, onPut, globals = {}, hash = '#/configurationpage?name=Jellyfin%20Enhanced', session = {} } = {}) {
     const logged = [];
     const virtualConsole = new VirtualConsole();
     virtualConsole.on('jsdomError', e => logged.push(String(e?.detail?.stack || e?.stack || e)));
@@ -81,7 +83,7 @@ export function bootGenerated({ engine = 'ok', saved = {}, getConfig, ajax, onPu
                     if (ajax) { const r = await ajax(request); if (r !== undefined) return r; }
                     return request.type === 'GET' || !request.type ? [] : {};
                 },
-                getJSON: async () => [], fetch: async () => ({}), getUsers: async () => [],
+                getJSON: async url => (getJSON ? getJSON(url) : []), fetch: async () => ({}), getUsers: async () => (getUsers ? getUsers() : []),
                 accessToken: () => identity.token, getCurrentUserId: () => identity.userId, serverId: () => identity.serverId,
                 serverAddress: () => identity.serverAddress, serverVersion: () => '12.0.0',
             };

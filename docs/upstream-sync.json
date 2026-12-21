@@ -6793,7 +6793,7 @@
       "sha": "ab096caf1d997a9baa9d954c19e09fbd6ecab81e",
       "date": "2026-12-08T22:25:23+05:30",
       "subject": "refactor(config): move the settings page script out of the page into page/*.js",
-      "class": "unclassified",
+      "class": "ci",
       "features": [
         "admin",
         "media-tags"
@@ -6828,11 +6828,12 @@
         "tests/frontend/helpers/config-page.mjs",
         "tests/host/run.py"
       ],
-      "status": "pending",
+      "status": "ported",
       "rewriteCommits": [],
       "unmappedPaths": [
         "Jellyfin.Plugin.JellyfinEnhanced/Controllers/JellyfinEnhancedController.cs"
-      ]
+      ],
+      "notes": "The move does not apply: the rewrite's page script already lives in client/src/admin/config/page/*.ts and is inlined into the generated configPage.html, whose build already refuses an unescaped ${ (scripts/client/html-entries.mjs), so there is no GET Configuration/page.js route, page loader, WhatsNewService page-file scan or script path change. Ported: the load-and-save round trip (tests/frontend/admin/config/features-admin-config-round-trip.test.mjs over the generated page through tests/frontend/helpers/config-page.mjs) and ConfigurationDefaultsFixtureTests (tests/backend/Core/). This tree's fixtures differ from upstream's by the deferred 05e8b337: plugin-configuration.json lacks its six Arr* settings (and has the rewrite-only TagKindLooks), the edited list lacks its four, and the test's instances carry no PathMappings; porting 05e8b337 adds them back."
     },
     {
       "sha": "89b776d1358e70c8ea46ec14c46f47dfb0fcbe3e",
