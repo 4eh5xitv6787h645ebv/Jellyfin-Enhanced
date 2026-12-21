@@ -8049,8 +8049,9 @@
       "paths": [
         "docs/getting-started/compatibility.md"
       ],
-      "status": "pending",
-      "rewriteCommits": []
+      "status": "ported",
+      "rewriteCommits": [],
+      "notes": "Applied as is; it holds here too: scripts/client-build.mjs builds the client for es2020, so optional chaining and nullish coalescing reach the browser unchanged."
     },
     {
       "sha": "412f7c725a6d2b5f803d1e37200e976260636621",
