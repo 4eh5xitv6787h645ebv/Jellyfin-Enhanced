@@ -6756,7 +6756,8 @@
       ],
       "status": "ported",
       "rewriteCommits": [
-        "cff79b2bc70cc84e24c15cd5d82e0964ec72cbf3"
+        "cff79b2bc70cc84e24c15cd5d82e0964ec72cbf3",
+        "4fc534e93b89e0702d69dbc9a9fd65176e631876"
       ],
       "unmappedPaths": [
         "Jellyfin.Plugin.JellyfinEnhanced/Controllers/JellyfinEnhancedController.cs"
