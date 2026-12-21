@@ -7144,8 +7144,9 @@
       "paths": [
         "tests/frontend/core/core-tag-pipeline.test.mjs"
       ],
-      "status": "pending",
-      "rewriteCommits": []
+      "status": "ported",
+      "rewriteCommits": [],
+      "notes": "Upstream's test hunk applied as is at tests/frontend/features/media-tags/core-tag-pipeline.test.mjs; the rewrite's scan slices (client/src/features/media-tags/pipeline/scan.ts) time cards with the same performance.now() the test fixes."
     },
     {
       "sha": "135bd1cd284674e6ce48e8a4a7993f4f44cd9abb",
