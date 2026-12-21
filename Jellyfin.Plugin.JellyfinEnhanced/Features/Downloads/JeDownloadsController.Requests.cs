@@ -490,7 +490,9 @@ namespace Jellyfin.Plugin.JellyfinEnhanced.Features.Downloads
             }
 
             if (normalized != "processing" && normalized != "approved") return false;
-            return IsFuture(digitalReleaseDate, today) || IsFuture(theatricalReleaseDate, today);
+            if (IsFuture(digitalReleaseDate, today) || IsFuture(theatricalReleaseDate, today)) return true;
+            // In cinemas already but no digital date yet: still coming soon until the digital release.
+            return string.IsNullOrEmpty(digitalReleaseDate) && !string.IsNullOrEmpty(theatricalReleaseDate);
         }
 
         [HttpPost("arr/requests/{requestId}/approve")]

@@ -6473,11 +6473,12 @@
         "Jellyfin.Plugin.JellyfinEnhanced/Controllers/JellyfinEnhancedController.cs",
         "Jellyfin.Plugin.JellyfinEnhanced/js/arr/requests/requests-page-render-helpers.js"
       ],
-      "status": "pending",
+      "status": "ported",
       "rewriteCommits": [],
       "unmappedPaths": [
         "Jellyfin.Plugin.JellyfinEnhanced/Controllers/JellyfinEnhancedController.cs"
-      ]
+      ],
+      "notes": "Backend rule in Features/Downloads/JeDownloadsController.Requests.cs, client rule in client/src/features/downloads/render-helpers.ts. Upstream has no test; ApiDownloadsTests.AMovieInCinemasStaysComingSoonUntilItsDigitalRelease and a features-requests.test.mjs case cover both."
     },
     {
       "sha": "44800bfff8b82e5cc7a6f3567866f0a3e4243aa9",

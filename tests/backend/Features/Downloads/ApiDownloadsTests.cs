@@ -199,6 +199,26 @@ public class ApiDownloadsTests
     private static async Task<string?> DigitalDate(SeerrFixture f) =>
         Rows(await f.Downloads().GetRequests(), "requests")[0].GetProperty("digitalReleaseDate").GetString();
 
+    // An approved movie already in cinemas with no digital date yet stays Coming Soon until its digital release
+    // (upstream 04a56b8f, #1145); a past digital date ends it.
+    [Theory]
+    [InlineData(false, true)]
+    [InlineData(true, false)]
+    public async Task AMovieInCinemasStaysComingSoonUntilItsDigitalRelease(bool digitalOut, bool comingSoon)
+    {
+        using var f = GuardedSeerr(out _);
+        f.Plugin.Plugin.Configuration.DEFAULT_REGION = "US";
+        var dates = digitalOut ? new[] { (3, "2025-12-01"), (4, "2026-01-15") } : new[] { (3, "2025-12-01") };
+        var movie = "{\"title\":\"Film\",\"releaseDate\":\"2025-12-01\",\"releases\":{\"results\":[" + Country("US", dates) + "]}}";
+        f.Reply = request => IntegrationTransport.Response(request.RequestUri!.AbsolutePath == "/api/v1/movie/603" ? movie : MovieRequest);
+        f.SetUser(f.OtherUserId, admin: true);
+
+        var row = Rows(await f.Downloads().GetRequests(), "requests")[0];
+
+        Assert.Equal("2025-12-01", row.GetProperty("theatricalReleaseDate").GetString());
+        Assert.Equal(comingSoon, row.GetProperty("isComingSoon").GetBoolean());
+    }
+
     // FR comes first and is earliest, so neither TMDB's order nor "earliest anywhere" can pass for the region order.
     [Theory]
     [InlineData("GB", "2026-03-01")]
