@@ -1,4 +1,6 @@
-import { assetVersion, clientOrigin, mediaTagsSurface } from '../../../host/admin-config-host';
+import {
+    assetVersion, clientOrigin, mediaTagsModulesKey, mediaTagsSurface, publishMediaTagsModulesKey,
+} from '../../../host/admin-config-host';
 import type { PageModules } from './modules';
 import { isAbortError } from '../domain/http';
 import { createWriteScope, type WriteScope } from '../domain/write-scope';
@@ -27,6 +29,7 @@ export function createMediaTagsTab(m: MediaTagsTabDeps) {
             ];
 
             var _jeMtLoaded: Promise<unknown> | null = null;
+            var JE_MT_STALE = 'Jellyfin Enhanced was updated since this browser tab was opened';
 
             var _jeMtMounting: Promise<MediaTagsTabContext | null> | null = null;
 
@@ -43,6 +46,12 @@ export function createMediaTagsTab(m: MediaTagsTabDeps) {
              */
             function jeLoadMediaTags() : Promise<unknown> {
                 if (_jeMtLoaded) return _jeMtLoaded;
+                // The tab's modules stay in memory for the life of the browser tab. Ones loaded before an update cannot
+                // be replaced in place, so only a reload gets the new editor.
+                var je0 = mediaTagsSurface();
+                if (je0 && je0.adminTags && je0.adminTags.mountTab && mediaTagsModulesKey() !== assetVersion()) {
+                    return Promise.reject(new Error(JE_MT_STALE));
+                }
                 const version = assetVersion();
             var query = version ? { v: version } : undefined;
                 var started = Date.now();
@@ -67,7 +76,7 @@ export function createMediaTagsTab(m: MediaTagsTabDeps) {
                     var scripted = je && je.adminTags && je.adminTags.mountTab ? Promise.resolve() : new Promise<void>(function (resolve, reject) {
                         var sc = document.createElement('script');
                         sc.src = ApiClient.getUrl('/JellyfinEnhanced/js/enhanced/admintags/admin-tags.js', query);
-                        sc.onload = function () { resolve(); };
+                        sc.onload = function () { publishMediaTagsModulesKey(assetVersion()); resolve(); };
                         sc.onerror = function () { reject(new Error('could not load admin-tags.js')); };
                         document.head.appendChild(sc);
                     });
@@ -82,15 +91,19 @@ export function createMediaTagsTab(m: MediaTagsTabDeps) {
                 return String(text).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
             }
 
-            /** The tab could not be drawn: say so in it, with Retry. */
-            function jeMediaTagsUnavailable() : void {
+            /** The tab could not be drawn: say so in it, with Retry, or with Reload when its loaded modules are outdated. */
+            function jeMediaTagsUnavailable(stale: boolean) : void {
                 var root = page && asHtml(page.querySelector('#' + JE_MT_TAB + ' > .je-tag-admin'));
                 if (!root) return;
                 root.innerHTML = '<div class="je-ta-wait" role="alert">'
-                    + jeMtEsc('Jellyfin Enhanced has not finished loading in this browser, so the Media Tags settings cannot be shown. '
+                    + jeMtEsc(stale ? JE_MT_STALE + '. Reload the page to see the Media Tags settings.'
+                    : 'Jellyfin Enhanced has not finished loading in this browser, so the Media Tags settings cannot be shown. '
                     + 'Retry, and if this stays, check that the plugin is active and see the browser console.')
-                    + ' <button type="button" class="jea-btn" data-je-mt-retry>' + jeMtEsc('Retry') + '</button></div>';
-                needHtml(root.querySelector('[data-je-mt-retry]')).addEventListener('click', function () { jeMountMediaTags(); }, { once: true });
+                    + ' <button type="button" class="jea-btn" data-je-mt-retry>' + jeMtEsc(stale ? 'Reload' : 'Retry') + '</button></div>';
+                needHtml(root.querySelector('[data-je-mt-retry]')).addEventListener('click', function () {
+                    if (stale) window.location.reload();
+                    else jeMountMediaTags();
+                }, { once: true });
             }
 
             /**
@@ -110,7 +123,7 @@ export function createMediaTagsTab(m: MediaTagsTabDeps) {
                 return mountTab(tabElement, assetVersion() || '');
                 }).catch(function (err) {
                     console.error('🪼 Jellyfin Enhanced: the Media Tags tab failed to load', err);
-                    jeMediaTagsUnavailable();
+                    jeMediaTagsUnavailable(err instanceof Error && err.message === JE_MT_STALE);
                     return null;
                 }).then(function (ctx) {
                     _jeMtMounting = null;

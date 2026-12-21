@@ -18,6 +18,12 @@
   function publishEngine(value) {
     window.JEAdmin = value;
   }
+  function pluginVersion() {
+    return document.querySelector('script[plugin="Jellyfin Enhanced"]')?.getAttribute("version") ?? null;
+  }
+  function assetVersion() {
+    return globals().jeCssVersion ?? null;
+  }
 
   // client/src/admin/config/engine/address.ts
   var PAGE_NAME = "Jellyfin Enhanced";
@@ -589,9 +595,9 @@
     toggle.innerHTML = '<i class="material-icons" aria-hidden="true">menu</i><span class="jea-nav-current"></span>';
     const main = document.createElement("div");
     main.className = "jea-main";
-    const version = document.querySelector('script[plugin="Jellyfin Enhanced"]')?.getAttribute("version");
+    const version = assetVersion() || pluginVersion();
     const title = header.querySelector("h2.sectionTitle");
-    if (version && title && !title.querySelector(".jea-ver")) {
+    if (version && version.includes(".") && title && !title.querySelector(".jea-ver")) {
       const chip = document.createElement("span");
       chip.className = "jea-ver";
       chip.textContent = "v" + version.split("-")[0];

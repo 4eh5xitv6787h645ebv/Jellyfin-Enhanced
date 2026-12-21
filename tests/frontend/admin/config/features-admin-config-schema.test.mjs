@@ -135,3 +135,45 @@ test('linked copies show the analytics icon like their originals', (t) => {
     }
     assert.equal(icon('mdblistRatingsScale--mirror'), null);
 });
+
+// Runs the page's head loader and returns the URLs it asked for. serverKey null means the cache-key request fails.
+// The rewrite's page never makes a synchronous request (ADMIN-CONFIG-01): it reads the key with fetch and loads
+// jeAdmin.js with a script element (client/src/admin/config/startup.ts), so the loader is awaited.
+async function runLoader(t, { tagVersion, serverKey }) {
+    const source = new JSDOM(readFileSync(join(config, 'configPage.html'), 'utf8')).window.document
+        .querySelector('#JellyfinEnhancedPage > script').textContent;
+    const tag = tagVersion ? `<script plugin="Jellyfin Enhanced" version="${tagVersion}"></script>` : '';
+    const dom = new JSDOM(`<!doctype html><head>${tag}</head><body></body>`, { runScripts: 'outside-only' });
+    t.after(() => dom.window.close());
+    dom.window.console.warn = () => {};
+    const urls = [];
+    dom.window.ApiClient = { getUrl: (path, query) => (query ? `${path}?v=${query.v}` : path) };
+    dom.window.fetch = async (url) => {
+        urls.push(url);
+        if (url === '/JellyfinEnhanced/cache-key' && serverKey === null) throw new Error('offline');
+        return { status: 200, text: async () => (url === '/JellyfinEnhanced/cache-key' ? serverKey : '') };
+    };
+    dom.window.eval(source);
+    for (let i = 0; i < 10 && !dom.window.document.querySelector('link[rel="stylesheet"]'); i++) await new Promise(r => dom.window.setTimeout(r, 0));
+    urls.push(dom.window.document.querySelector('link[rel="stylesheet"]').getAttribute('href'));
+    for (const script of dom.window.document.head.querySelectorAll('script[src]')) urls.push(script.getAttribute('src'));
+    return { urls, window: dom.window };
+}
+
+test('the page asks for the running build\'s assets when the tab\'s script tag is from before an update (#1150)', async (t) => {
+    const { urls, window } = await runLoader(t, { tagVersion: '12.18.0.0-1', serverKey: '12.19.0.0-2' });
+    assert.ok(urls.includes('/JellyfinEnhanced/Configuration/jeAdmin.js?v=12.19.0.0-2'));
+    assert.ok(urls.includes('/JellyfinEnhanced/Configuration/jeAdmin.css?v=12.19.0.0-2'));
+    // The Media Tags tab loads its files with this same value.
+    assert.equal(window.jeCssVersion, '12.19.0.0-2');
+});
+
+test('without a cache key from the server the assets still carry a ?v=', async (t) => {
+    const tagged = await runLoader(t, { tagVersion: '12.18.0.0-1', serverKey: null });
+    assert.equal(tagged.window.jeCssVersion, '12.18.0.0-1');
+    const bare = await runLoader(t, { serverKey: null });
+    assert.match(bare.window.jeCssVersion, /^\d+$/);
+    assert.ok(bare.urls.includes(`/JellyfinEnhanced/Configuration/jeAdmin.js?v=${bare.window.jeCssVersion}`));
+    const html = await runLoader(t, { tagVersion: '12.18.0.0-1', serverKey: '<!DOCTYPE html><title>Sign in</title>' });
+    assert.equal(html.window.jeCssVersion, '12.18.0.0-1');
+});

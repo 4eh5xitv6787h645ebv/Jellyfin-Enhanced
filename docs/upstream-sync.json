@@ -6732,11 +6732,12 @@
         "tests/frontend/features/features-admin-config-media-tags-tab.test.mjs",
         "tests/frontend/features/features-admin-config-schema.test.mjs"
       ],
-      "status": "pending",
+      "status": "ported",
       "rewriteCommits": [],
       "unmappedPaths": [
         "Jellyfin.Plugin.JellyfinEnhanced/Controllers/JellyfinEnhancedController.cs"
-      ]
+      ],
+      "notes": "GetCacheKey is on JePlatformController (anonymous, no-store; new route, added in the final contract commit). The rewrite's page never makes a synchronous request (ADMIN-CONFIG-01), so client/src/admin/config/startup.ts reads the key with fetch and then adds the stylesheet and font and loads jeAdmin.js; upstream's loader tests mock fetch and await. The rewrite also keeps the settings engine in memory between visits, so an engine loaded under another key is discarded and loaded again (upstream runs jeAdmin.js on every visit), and the page script waits for the startup's engine. Media Tags: stale modules ask for a reload (jeAdminTagsKey via host accessors). The version chip reads the asset key. PARENT_DEPS lists mdblistRatingsScaleOnPosters."
     },
     {
       "sha": "19846ef81830d29e83ede396d2b49916fdfabbf0",

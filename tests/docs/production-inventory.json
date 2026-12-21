@@ -3483,6 +3483,13 @@
       "following_attributes": []
     },
     {
+      "verb": "GET",
+      "path": "/JellyfinEnhanced/cache-key",
+      "method": "GetCacheKey",
+      "file": "Jellyfin.Plugin.JellyfinEnhanced/Features/Platform/JePlatformController.cs",
+      "following_attributes": []
+    },
+    {
       "verb": "POST",
       "path": "/JellyfinEnhanced/usage/track",
       "method": "TrackUsage",
@@ -11569,7 +11576,7 @@
   "counts": {
     "build_targets": 1,
     "files": 573,
-    "routes": 231,
+    "routes": 232,
     "configuration_properties": 813,
     "storage_references": 101,
     "scheduled_tasks": 17,

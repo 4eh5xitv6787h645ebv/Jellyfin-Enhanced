@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { resolve } from 'node:path';
 import { createHarness, plain, jsRoot } from '../../../helpers/harness.mjs';
-import { bootGenerated, settle } from '../../../helpers/admin-config-page.mjs';
+import { bootGenerated, HARNESS_CACHE_KEY, settle } from '../../../helpers/admin-config-page.mjs';
 import { setup, OLD_FORM, POSITION_GROUPS, ALSO_WRITES, PAGE_FIELDS } from '../../../helpers/admin-tags-page.mjs';
 
 const require = createRequire(import.meta.url);
@@ -295,7 +295,8 @@ test('What\'s New on the main page lists new Media Tags settings with a link to 
   const opened = [];
   const page = bootGenerated({
     saved: {},
-    globals: { JellyfinEnhanced: { t: key => key, core: { tagLayout: {} }, mediaTagsSettingsUi: { registry: {} }, adminTags: { mountTab: async () => ({ openTab: (section, options) => opened.push([section, options]) }), holdSaves: fn => fn() } } },
+    // The tab's modules are already loaded, under the running build's key (#1150).
+    globals: { jeAdminTagsKey: HARNESS_CACHE_KEY, JellyfinEnhanced: { t: key => key, core: { tagLayout: {} }, mediaTagsSettingsUi: { registry: {} }, adminTags: { mountTab: async () => ({ openTab: (section, options) => opened.push([section, options]) }), holdSaves: fn => fn() } } },
     ajax: request => (/\/whats-new$/.test(request.url) && request.type === 'GET' ? {
       pluginVersion: '9.9.9',
       newSettings: { showFileSizes: '9.9.9', tagLayout: '9.9.9', ratingTagsOnNextUp: '9.9.9', tagDrawnAlready: '9.9.9', notOnAnyPage: '9.9.9' },

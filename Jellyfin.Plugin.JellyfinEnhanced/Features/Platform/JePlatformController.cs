@@ -70,6 +70,17 @@ namespace Jellyfin.Plugin.JellyfinEnhanced.Features.Platform
         public ActionResult GetVersion() => Content(JellyfinEnhanced.Instance?.Version.ToString() ?? "unknown");
 
         /// <summary>
+        /// The ?v= value for assets served as immutable: the same key the injected script tag carries, read live so
+        /// that a tab opened before an update can still ask for the new files. Anonymous like the tag itself.
+        /// </summary>
+        [HttpGet("cache-key")]
+        public ActionResult GetCacheKey()
+        {
+            Response.Headers["Cache-Control"] = "no-store";
+            return Content(JellyfinEnhanced.Instance?.ScriptCacheKey ?? "unknown");
+        }
+
+        /// <summary>
         /// Award wins/nominations for a title or a person, keyed by TMDB id.
         /// "movie"/"tv" return awards the title itself (or a cast/crew member,
         /// "for" that title) received; "person" returns that person's own

@@ -1731,7 +1731,7 @@
       "source": "client/src/admin/config/startup-entry.ts",
       "template": "client/html/admin-config/configPage.html",
       "manifest": "client/html-entries/admin-config.json",
-      "sha256": "39574f81b7cedbfdb06f8e875d712439c4570c8a85a0241b1823271a3be02c32"
+      "sha256": "414552d420f6caeffb0e77fb789f1481acae4bbb30c391e1134e73e71c70a609"
     },
     {
       "path": "Configuration/configPage.html",
@@ -1741,7 +1741,7 @@
       "source": "client/src/admin/config/page-entry.ts",
       "template": "client/html/admin-config/configPage.html",
       "manifest": "client/html-entries/admin-config.json",
-      "sha256": "0d7b8dba919d06363607bb57466e32e0d4e915d1f62d6d3273aedea0ff8563b1"
+      "sha256": "ccad21d413b8d41975b1c5fe0bbfefdd1fb13538fa66b5eb78a90c3a06c0912c"
     },
     {
       "path": "Configuration/mediaTagsPage.html",

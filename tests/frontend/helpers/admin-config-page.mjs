@@ -14,6 +14,8 @@ export function servedEngine() {
 }
 
 export const clone = value => JSON.parse(JSON.stringify(value));
+/** What GET /JellyfinEnhanced/cache-key answers in the generated page: the running build's asset key (#1150). */
+export const HARNESS_CACHE_KEY = '12.0.0.0-1';
 export const settle = async (window, rounds = 40) => { for (let i = 0; i < rounds; i++) await new Promise(r => window.setTimeout(r, 0)); };
 
 /**
@@ -65,7 +67,7 @@ export function bootGenerated({ engine = 'ok', saved = {}, getConfig, ajax, onPu
             window.scrollTo = () => {};
             window.HTMLElement.prototype.scrollIntoView = function () {};
             window.XMLHttpRequest = class { constructor() { calls.xhr++; } open() {} send() {} };
-            window.fetch = async () => ({ ok: true, status: 200, json: async () => ({}), text: async () => '' });
+            window.fetch = async url => ({ ok: true, status: 200, json: async () => ({}), text: async () => (/\/JellyfinEnhanced\/cache-key$/.test(String(url)) ? HARNESS_CACHE_KEY : '') });
             window.Dashboard = {
                 showLoadingMsg() { calls.loading++; }, hideLoadingMsg() { calls.hidden++; },
                 processPluginConfigurationUpdateResult() {}, alert() {}, confirm() {},
