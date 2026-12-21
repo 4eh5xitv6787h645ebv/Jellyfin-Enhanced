@@ -5910,8 +5910,9 @@
         "tests/backend/PosterTags/PosterEdgeSpacingTests.cs",
         "tests/backend/PosterTags/PosterTokenTests.cs"
       ],
-      "status": "pending",
-      "rewriteCommits": []
+      "status": "ported",
+      "rewriteCommits": [],
+      "notes": "Planner hunk applies at Features/MediaTags/PosterTags/Rendering/PosterTagPlan.cs. CompositionVersion goes 6 to 7 here (upstream 7 to 8: its 7 is ca32aa70, deferred), so PosterTokenTests assert 9.7; ca32aa70's side branch takes 8, upstream's final value. Upstream's PosterEdgeSpacingTests applied and recorded failing first."
     },
     {
       "sha": "2123b0e04ec4798e29918f5cd000289649385cf2",
