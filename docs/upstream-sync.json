@@ -5768,7 +5768,7 @@
         "tests/frontend/regressions/perf-round2-discovery.test.mjs",
         "tests/frontend/requests/request-more-check.test.mjs"
       ],
-      "status": "pending",
+      "status": "deferred",
       "rewriteCommits": [],
       "unmappedPaths": [
         "Jellyfin.Plugin.JellyfinEnhanced/Controllers/JellyfinEnhancedController.cs",
@@ -5777,7 +5777,9 @@
         "Jellyfin.Plugin.JellyfinEnhanced/js/component-groups.json",
         "Jellyfin.Plugin.JellyfinEnhanced/js/component-scripts.json",
         "Jellyfin.Plugin.JellyfinEnhanced/js/extras/leavingsoon-custom-tab.js"
-      ]
+      ],
+      "reason": "Thirty performance changes in one commit (165 files, about 25,000 lines). It adds seven shipped modules to js/component-scripts.json (the calendar, requests, bookmarks, hidden-content, discovery, More Info and recommendations entry stand-ins) and reorganises js/component-groups.json (the seerr group split into seerr, seerr-more-info and seerr-discovery). AGENTS.md allows a new component-scripts entry only with the maintainer's approval, and the restructured client loads groups through JE.loader, so the split is a design decision, not a mechanical port. The server half (idle tag cache, lean wire, string sharing, response and identity caches) touches TagCacheService.cs, which is capped at its current size.",
+      "needs": "The maintainer's decision on the seven new entry modules (approve them in scripts/component-outputs-approved.json, or fold them into existing outputs) and on the seerr group split; then port it as separate commits per change, with the server parts first."
     },
     {
       "sha": "2c7f5dcbd3a0fcabced80925395d8e8c3be4d0d9",
