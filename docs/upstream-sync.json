@@ -8229,11 +8229,12 @@
         "docs/enhanced/tags.md",
         "tests/frontend/features/features-admin-tags-page-overview-layout.test.mjs"
       ],
-      "status": "pending",
+      "status": "ported",
       "rewriteCommits": [],
       "unmappedPaths": [
         "Jellyfin.Plugin.JellyfinEnhanced/js/enhanced/admintags/admin-tags.css"
-      ]
+      ],
+      "notes": "Ported at client/src/features/media-tags/admin/sections/layout.ts: slotPickerHtml, capHtml and rowSummary (the group rows now use them), anchorKeys shared by both sections, wireLook (recommendedWire builds on it), the per-view open-editor map, shapeView, shapeSelectHtml, shapeEditorHtml, shapeFocusSelector and editShape, the editor element under each shape's choice, its click, change and keydown handling, the redraw on refresh, and the \"Custom\" option label. Differences: the shape and group read from an editor are checked (shapeOf, normalizeGroup) before anything is saved, and a select's property is applied by an explicit editShapeKey (layout, density, tagScale, tagGap; any other key saves nothing) instead of an indexed write. The new markup helpers escape the ids, slot ids and group ids they interpolate, and the stepper shows Number(cap), for the escape guard; the HTML is unchanged for those values, and the X1 baseline falls (capOf 2 to 0, rowHtml 6 to 4). wireLook drops unset entries of a partial look's slots and caps (typing only). The section is a named constant, so render's redraw calls its refresh instead of `this`. CSS added to the hand-written js/enhanced/admintags/admin-tags.css as upstream. Docs: tags-layouts.md as upstream; in tags.md the rewrite's Layout defaults row also lists Size and opacity per tag, so the Card shapes clause was edited by hand to upstream's words. Test: upstream's \"each card shape has its own editor\" test, appended at the moved path unchanged."
     },
     {
       "sha": "7e106f04ae7bd031c11db3d1a72edfb1b5956d8d",
