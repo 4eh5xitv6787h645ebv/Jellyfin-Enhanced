@@ -4647,7 +4647,7 @@
       "class": "feature",
       "features": [
         "admin",
-        "platform"
+        "settings-panel"
       ],
       "issues": [
         "#1121"
@@ -4669,8 +4669,9 @@
         "docs/getting-started/compatibility.md",
         "docs/getting-started/index.md"
       ],
-      "status": "pending",
-      "rewriteCommits": []
+      "status": "ported",
+      "rewriteCommits": [],
+      "notes": "Re-implemented in client/src/admin/config (page/plugins.ts probes TheIntroDB beside Intro Skipper; page/dependencies.ts unlocks the five Auto-Skip toggles with either; page/overview-cards.ts lists TheIntroDB and warns only with neither; sections/playback.ts descriptions). en.json, README and docs applied as is. Upstream added no test; the new tests/frontend/admin/config/admin-config-segment-providers.test.mjs boots the generated page with TheIntroDB alone (unlocked) and with neither provider (locked, the hint names both)."
     },
     {
       "sha": "b4476284fca6ba5a96fc675e43723bfadfadc119",

@@ -694,7 +694,7 @@
             type: "toggle",
             perUser: true,
             label: "Auto-skip Intro",
-            desc: "Automatically skip detected intros. Requires the Intro Skipper plugin."
+            desc: "Automatically skip detected intros. Requires a media segment provider such as Intro Skipper or TheIntroDB."
           },
           {
             id: "autoSkipOutro",
@@ -702,7 +702,7 @@
             type: "toggle",
             perUser: true,
             label: "Auto-skip Outro",
-            desc: "Automatically skip detected outros (end credits). Requires the Intro Skipper plugin."
+            desc: "Automatically skip detected outros (end credits). Requires a media segment provider such as Intro Skipper or TheIntroDB."
           },
           {
             id: "autoSkipRecap",
@@ -710,7 +710,7 @@
             type: "toggle",
             perUser: true,
             label: "Auto-skip Recap",
-            desc: 'Automatically skip detected recaps ("previously on"). Requires a media segment provider such as Intro Skipper.'
+            desc: 'Automatically skip detected recaps ("previously on"). Requires a media segment provider such as Intro Skipper or TheIntroDB.'
           },
           {
             id: "autoSkipPreview",
@@ -718,7 +718,7 @@
             type: "toggle",
             perUser: true,
             label: "Auto-skip Preview",
-            desc: "Automatically skip detected previews of what comes next. Requires a media segment provider such as Intro Skipper."
+            desc: "Automatically skip detected previews of what comes next. Requires a media segment provider such as Intro Skipper or TheIntroDB."
           },
           {
             id: "autoSkipCommercial",
@@ -726,7 +726,7 @@
             type: "toggle",
             perUser: true,
             label: "Auto-skip Commercial",
-            desc: "Automatically skip detected commercials. Requires a media segment provider such as Intro Skipper."
+            desc: "Automatically skip detected commercials. Requires a media segment provider such as Intro Skipper or TheIntroDB."
           }
         ]
       },
