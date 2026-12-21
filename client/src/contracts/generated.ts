@@ -239,6 +239,7 @@ export interface BootstrapPublicConfig {
   "JellyseerrSingleSeasonRequestOnly": boolean;
   "JellyseerrUrlMappings": string;
   "JellyseerrUseMoreInfoModal": boolean;
+  "JumpBackButtonEnabled": boolean;
   "LanguageTagsCountBadge": string;
   "LanguageTagsEnabled": boolean;
   "LanguageTagsMergeRegions": boolean;
@@ -278,6 +279,7 @@ export interface BootstrapPublicConfig {
   "PauseScreenDelaySeconds": number;
   "PauseScreenEnabled": boolean;
   "PeopleTagsEnabled": boolean;
+  "PipButtonEnabled": boolean;
   "PluginIconsEnabled": boolean;
   "QualityAudioDisplayMode": string;
   "QualityHdrDisplayMode": string;
@@ -457,6 +459,7 @@ export interface BootstrapSettings {
   "GenreTagsEnabled": boolean;
   "GenreTagsPosition": string;
   "IsAdmin": boolean;
+  "JumpBackButtonEnabled": boolean;
   "LanguageTagsCountBadge": string;
   "LanguageTagsEnabled": boolean;
   "LanguageTagsPosition": string;
@@ -474,6 +477,7 @@ export interface BootstrapSettings {
   "PauseScreenDelaySeconds": number;
   "PauseScreenEnabled": boolean;
   "PeopleTagsEnabled": boolean;
+  "PipButtonEnabled": boolean;
   "QualityAudioDisplayMode": string | null;
   "QualityHdrDisplayMode": string | null;
   "QualityHideSdr": boolean | null;
@@ -645,6 +649,7 @@ export interface JellyfinEnhancedUserSettings {
   "FrameRateTagOrder": number | null;
   "GenreTagsEnabled": boolean;
   "GenreTagsPosition": string;
+  "JumpBackButtonEnabled": boolean;
   "LanguageTagsCountBadge": string;
   "LanguageTagsEnabled": boolean;
   "LanguageTagsPosition": string;
@@ -662,6 +667,7 @@ export interface JellyfinEnhancedUserSettings {
   "PauseScreenDelaySeconds": number;
   "PauseScreenEnabled": boolean;
   "PeopleTagsEnabled": boolean;
+  "PipButtonEnabled": boolean;
   "QualityAudioDisplayMode": string | null;
   "QualityHdrDisplayMode": string | null;
   "QualityHideSdr": boolean | null;

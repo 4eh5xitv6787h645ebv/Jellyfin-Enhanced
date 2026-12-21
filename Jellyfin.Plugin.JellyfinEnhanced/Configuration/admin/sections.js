@@ -668,6 +668,22 @@
             desc: "Long-press anywhere on the player to temporarily play at 2x speed; release to return to normal speed. Beta, touch devices only."
           },
           {
+            id: "pipButtonEnabled",
+            prop: "PipButtonEnabled",
+            type: "toggle",
+            perUser: true,
+            label: "Show Picture-in-Picture Button in the Player",
+            desc: "Adds a Picture-in-Picture button to the player controls on touch devices where the player has none (browser support required)."
+          },
+          {
+            id: "jumpBackButtonEnabled",
+            prop: "JumpBackButtonEnabled",
+            type: "toggle",
+            perUser: true,
+            label: "Show Jump to Last Position Button in the Player",
+            desc: "Adds a button to the player controls that returns to the position before the last seek. Touch devices only."
+          },
+          {
             id: "showPlaybackRatingBadge",
             prop: "ShowPlaybackRatingBadge",
             type: "toggle",
@@ -2788,6 +2804,8 @@
    *  { id: 'autoResumeEnabled', type: 'toggle' }
    *  { id: 'autoPipEnabled', type: 'toggle' }
    *  { id: 'longPress2xEnabled', type: 'toggle' }
+   *  { id: 'pipButtonEnabled', type: 'toggle' }
+   *  { id: 'jumpBackButtonEnabled', type: 'toggle' }
    *  { id: 'showPlaybackRatingBadge', type: 'toggle' }
    *  { id: 'pauseScreenEnabled', type: 'toggle' }
    *  { id: 'autoSkipIntro', type: 'toggle' }

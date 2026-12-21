@@ -5108,11 +5108,12 @@
         "tests/frontend/features/features-tag-styles.test.mjs",
         "tests/poster/parity/PosterTagParity/Program.cs"
       ],
-      "status": "pending",
+      "status": "ported",
       "rewriteCommits": [],
       "unmappedPaths": [
         "Jellyfin.Plugin.JellyfinEnhanced/Controllers/JellyfinEnhancedController.cs"
-      ]
+      ],
+      "notes": "Re-implemented in this tree. The buttons are upstream's code in a new module, client/src/features/player/player-buttons.ts (installed from playback.ts; frame-seek.ts, where jumpToLastPosition lives, is near its size cap), with one difference: the icon span is built with DOM calls rather than markup (escape guard). chrome/events.ts calls JE.addPlayerButtons on a video-page update and the settings panel calls it through a new addPlayerButtons peer when a toggle changes. PipButtonEnabled and JumpBackButtonEnabled are in PluginConfiguration, UserConfiguration, Transport/BootstrapConfig.cs, the platform bootstrap, the settings controller, Shared/Settings/SettingsDefaults.cs and the poster parity harness, with the contracts regenerated; the admin rows in client/src/admin/config/sections/playback.ts (per-user-props.ts and config-flag-groups.json regenerated), the What's New index (sections-entry.ts), the Overview cards and tests/fixtures/admin-config-baseline.json; the panel toggles in ui-panel-template.ts (colours through the panel's CSS custom properties, as the other new toggles) and ui-panel-settings.ts; settings/defaults.ts; en.json's seven strings; docs/advanced/api.md as upstream, and two rows in this tree's admin settings table (docs/enhanced/enhanced-settings.md). Upstream's test applies to tests/frontend/features/player/features-playback.test.mjs and failed before the port; the checkbox lists in the bootstrap, tag-style, settings-panel and browser helper tests gain the two ids as upstream's. Upstream's bundle ceiling change is its own; this tree's player group budget is raised, with measurements, in this branch's budget commit."
     },
     {
       "sha": "4f5474ffc37693348beb15b330697b40fb1fc324",

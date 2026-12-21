@@ -30,7 +30,7 @@ export interface EventsBridge {
     resetPlaybackSpeed?(): void; adjustPlaybackSpeed?(direction: 'increase' | 'decrease'): void;
     skipIntroOutro?(): void; frameStep?(direction: 'back' | 'forward'): void;
     adjustSubtitleOffset?(deltaSeconds: number): void;
-    toggleSubtitleSync?(): void; addSubtitleSyncButton?(): void;
+    toggleSubtitleSync?(): void; addSubtitleSyncButton?(): void; addPlayerButtons?(): void;
     jumpToLastPosition?(): void; jumpToPercentage?(percent: number): void;
     addOsdSettingsButton?(): void; initializeAutoSkipObserver?(): void; applySavedStylesWhenReady?(): void;
     attachSeekTracker?(video: HTMLVideoElement): void; stopAutoSkip?(): void;
@@ -204,6 +204,7 @@ export function createEvents(ctx: EventsContext) {
             if (JE.isVideoPage()) {
                 JE.addOsdSettingsButton?.();
                 JE.addSubtitleSyncButton?.();
+                JE.addPlayerButtons?.();
                 JE.initializeAutoSkipObserver?.();
                 JE.applySavedStylesWhenReady?.();
                 // A player without a <video> (mpv in Jellyfin Desktop) is tracked through the OSD's position text.

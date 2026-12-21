@@ -207,6 +207,7 @@
         if (JE.isVideoPage()) {
           JE.addOsdSettingsButton?.();
           JE.addSubtitleSyncButton?.();
+          JE.addPlayerButtons?.();
           JE.initializeAutoSkipObserver?.();
           JE.applySavedStylesWhenReady?.();
           const video = document.querySelector("video");

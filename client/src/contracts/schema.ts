@@ -1842,6 +1842,9 @@ export const bootstrapSchema = {
         "JellyseerrUseMoreInfoModal": {
           "type": "boolean"
         },
+        "JumpBackButtonEnabled": {
+          "type": "boolean"
+        },
         "LanguageTagsCountBadge": {
           "type": "string"
         },
@@ -1964,6 +1967,9 @@ export const bootstrapSchema = {
           "type": "boolean"
         },
         "PeopleTagsEnabled": {
+          "type": "boolean"
+        },
+        "PipButtonEnabled": {
           "type": "boolean"
         },
         "PluginIconsEnabled": {
@@ -2614,6 +2620,7 @@ export const bootstrapSchema = {
         "JellyseerrSingleSeasonRequestOnly",
         "JellyseerrUrlMappings",
         "JellyseerrUseMoreInfoModal",
+        "JumpBackButtonEnabled",
         "LanguageTagsCountBadge",
         "LanguageTagsEnabled",
         "LanguageTagsMergeRegions",
@@ -2653,6 +2660,7 @@ export const bootstrapSchema = {
         "PauseScreenDelaySeconds",
         "PauseScreenEnabled",
         "PeopleTagsEnabled",
+        "PipButtonEnabled",
         "PluginIconsEnabled",
         "QualityAudioDisplayMode",
         "QualityHdrDisplayMode",
@@ -3316,6 +3324,9 @@ export const bootstrapSchema = {
         "IsAdmin": {
           "type": "boolean"
         },
+        "JumpBackButtonEnabled": {
+          "type": "boolean"
+        },
         "LanguageTagsCountBadge": {
           "type": "string"
         },
@@ -3396,6 +3407,9 @@ export const bootstrapSchema = {
           "type": "boolean"
         },
         "PeopleTagsEnabled": {
+          "type": "boolean"
+        },
+        "PipButtonEnabled": {
           "type": "boolean"
         },
         "QualityAudioDisplayMode": {
@@ -3937,6 +3951,7 @@ export const bootstrapSchema = {
         "GenreTagsEnabled",
         "GenreTagsPosition",
         "IsAdmin",
+        "JumpBackButtonEnabled",
         "LanguageTagsCountBadge",
         "LanguageTagsEnabled",
         "LanguageTagsPosition",
@@ -3954,6 +3969,7 @@ export const bootstrapSchema = {
         "PauseScreenDelaySeconds",
         "PauseScreenEnabled",
         "PeopleTagsEnabled",
+        "PipButtonEnabled",
         "QualityAudioDisplayMode",
         "QualityHdrDisplayMode",
         "QualityHideSdr",
@@ -4356,6 +4372,9 @@ export const bootstrapSchema = {
         "GenreTagsPosition": {
           "type": "string"
         },
+        "JumpBackButtonEnabled": {
+          "type": "boolean"
+        },
         "LanguageTagsCountBadge": {
           "type": "string"
         },
@@ -4436,6 +4455,9 @@ export const bootstrapSchema = {
           "type": "boolean"
         },
         "PeopleTagsEnabled": {
+          "type": "boolean"
+        },
+        "PipButtonEnabled": {
           "type": "boolean"
         },
         "QualityAudioDisplayMode": {
@@ -4976,6 +4998,7 @@ export const bootstrapSchema = {
         "FrameRateTagOrder",
         "GenreTagsEnabled",
         "GenreTagsPosition",
+        "JumpBackButtonEnabled",
         "LanguageTagsCountBadge",
         "LanguageTagsEnabled",
         "LanguageTagsPosition",
@@ -4993,6 +5016,7 @@ export const bootstrapSchema = {
         "PauseScreenDelaySeconds",
         "PauseScreenEnabled",
         "PeopleTagsEnabled",
+        "PipButtonEnabled",
         "QualityAudioDisplayMode",
         "QualityHdrDisplayMode",
         "QualityHideSdr",

@@ -1438,6 +1438,72 @@
     listen();
   }
 
+  // client/src/features/shared/dom.ts
+  function createCustomElement(tag, is) {
+    const create = document.createElement;
+    const element = create.call(document, tag, is);
+    if (element.getAttribute("is") !== is) element.setAttribute("is", is);
+    return element;
+  }
+
+  // client/src/features/player/player-buttons.ts
+  function installPlayerButtons(context2) {
+    const { JE: JE2, getVideo: getVideo2, tWithFallback: tWithFallback2 } = context2;
+    const PLAYER_BUTTONS = [
+      {
+        id: "je-pip-button",
+        setting: "pipButtonEnabled",
+        icon: "picture_in_picture_alt",
+        label: () => tWithFallback2("player_pip_button", "Picture-in-Picture"),
+        available: () => {
+          const video = getVideo2();
+          return !!video && document.pictureInPictureEnabled && !video.disablePictureInPicture && !document.querySelector(".videoOsdBottom .btnPip:not(.hide)");
+        },
+        press: () => {
+          const request = document.pictureInPictureElement ? document.exitPictureInPicture() : getVideo2()?.requestPictureInPicture();
+          request?.catch((err) => console.error("🪼 Jellyfin Enhanced: PiP Error:", err));
+        }
+      },
+      {
+        id: "je-jump-back-button",
+        setting: "jumpBackButtonEnabled",
+        icon: "undo",
+        label: () => tWithFallback2("shortcut_JumpToLastPosition", "Jump to Last Position"),
+        available: () => true,
+        press: () => JE2.jumpToLastPosition()
+      }
+    ];
+    JE2.addPlayerButtons = () => {
+      const settingsButton = document.querySelector(".videoOsdBottom .btnVideoOsdSettings");
+      const touch = window.matchMedia?.("(pointer: coarse)").matches === true;
+      for (const spec of PLAYER_BUTTONS) {
+        const existing = document.getElementById(spec.id);
+        if (!touch || JE2.currentSettings?.[spec.setting] !== true || !spec.available()) {
+          existing?.remove();
+          continue;
+        }
+        if (!settingsButton || existing?.parentElement === settingsButton.parentElement) continue;
+        existing?.remove();
+        const label = spec.label();
+        const button = createCustomElement("button", "paper-icon-button-light");
+        button.id = spec.id;
+        button.type = "button";
+        button.classList.add("autoSize", "paper-icon-button-light");
+        button.title = label;
+        button.setAttribute("aria-label", label);
+        const icon = document.createElement("span");
+        icon.className = `xlargePaperIconButton material-icons ${spec.icon}`;
+        icon.setAttribute("aria-hidden", "true");
+        button.appendChild(icon);
+        button.addEventListener("click", (e) => {
+          e.stopPropagation();
+          spec.press();
+        });
+        settingsButton.insertAdjacentElement("beforebegin", button);
+      }
+    };
+  }
+
   // client/src/features/player/osd-seek-history.ts
   var OSD_SEEK_RATE_ALLOWANCE = 4;
   var OSD_ITEM_END_SECONDS = 30;
@@ -1888,6 +1954,7 @@
   installAspect(context, osdMenu.cycleAspect);
   installPlaybackInfo(context, tracks.probeOwnSession, tracks.trackDisplayName, menu);
   installLongPress(context);
+  installPlayerButtons(context);
   ctx.own.player = Object.assign(ctx.own.player || {}, {
     getVideo,
     getCurrentVideoItemId,

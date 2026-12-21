@@ -4829,6 +4829,22 @@
     },
     {
       "class": "PluginConfiguration",
+      "name": "PipButtonEnabled",
+      "type": "bool",
+      "initializer": null,
+      "constructor_assignment": "false",
+      "file": "Jellyfin.Plugin.JellyfinEnhanced/Configuration/PluginConfiguration.cs"
+    },
+    {
+      "class": "PluginConfiguration",
+      "name": "JumpBackButtonEnabled",
+      "type": "bool",
+      "initializer": null,
+      "constructor_assignment": "false",
+      "file": "Jellyfin.Plugin.JellyfinEnhanced/Configuration/PluginConfiguration.cs"
+    },
+    {
+      "class": "PluginConfiguration",
       "name": "RandomButtonEnabled",
       "type": "bool",
       "initializer": null,
@@ -8941,6 +8957,22 @@
     },
     {
       "class": "JellyfinEnhancedUserSettings",
+      "name": "PipButtonEnabled",
+      "type": "bool",
+      "initializer": null,
+      "constructor_assignment": null,
+      "file": "Jellyfin.Plugin.JellyfinEnhanced/Configuration/UserConfiguration.cs"
+    },
+    {
+      "class": "JellyfinEnhancedUserSettings",
+      "name": "JumpBackButtonEnabled",
+      "type": "bool",
+      "initializer": null,
+      "constructor_assignment": null,
+      "file": "Jellyfin.Plugin.JellyfinEnhanced/Configuration/UserConfiguration.cs"
+    },
+    {
+      "class": "JellyfinEnhancedUserSettings",
       "name": "PauseScreenEnabled",
       "type": "bool",
       "initializer": null,
@@ -11426,7 +11458,7 @@
     "build_targets": 1,
     "files": 572,
     "routes": 228,
-    "configuration_properties": 799,
+    "configuration_properties": 803,
     "storage_references": 101,
     "scheduled_tasks": 17,
     "locales": 33

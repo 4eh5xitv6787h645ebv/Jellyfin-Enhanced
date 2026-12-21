@@ -8,6 +8,7 @@ import { installTrackControls } from './track-controls';
 import { installAspect } from './normal-aspect';
 import { installPlaybackInfo } from './playback-info';
 import { installLongPress } from './long-press';
+import { installPlayerButtons } from './player-buttons';
 import { installOsdSeekHistory, type SeekHistory } from './osd-seek-history';
 import { createOsdSettingsMenu } from './osd-settings-menu';
 import { osdPlayback } from '../shared/osd-playback';
@@ -122,6 +123,7 @@ const tracks = installTrackControls(context, menu.cycleTrackMenu);
 installAspect(context, osdMenu.cycleAspect);
 installPlaybackInfo(context, tracks.probeOwnSession, tracks.trackDisplayName, menu);
 installLongPress(context);
+installPlayerButtons(context);
 // Shared with the sibling player modules (auto-skip.ts, subtitle-sync/) so the video-element lookup, the
 // video-page item-id parse and the own-session probe live in exactly one place.
 ctx.own.player = Object.assign(ctx.own.player || {}, {

@@ -19,6 +19,8 @@ namespace Jellyfin.Plugin.JellyfinEnhanced.Shared.Settings
                 AutoPipEnabled = defaultConfig.AutoPipEnabled,
                 LongPress2xEnabled = defaultConfig.LongPress2xEnabled,
                 SubtitleSyncButtonEnabled = defaultConfig.SubtitleSyncButtonEnabled,
+                PipButtonEnabled = defaultConfig.PipButtonEnabled,
+                JumpBackButtonEnabled = defaultConfig.JumpBackButtonEnabled,
                 PauseScreenEnabled = defaultConfig.PauseScreenEnabled,
                 PauseScreenDelaySeconds = defaultConfig.PauseScreenDelaySeconds,
                 AutoSkipIntro = defaultConfig.AutoSkipIntro,

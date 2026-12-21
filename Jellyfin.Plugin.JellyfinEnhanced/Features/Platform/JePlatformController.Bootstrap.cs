@@ -207,6 +207,8 @@ namespace Jellyfin.Plugin.JellyfinEnhanced.Features.Platform
                 AutoSkipCommercial = config.AutoSkipCommercial,
                 LongPress2xEnabled = config.LongPress2xEnabled,
                 SubtitleSyncButtonEnabled = config.SubtitleSyncButtonEnabled,
+                PipButtonEnabled = config.PipButtonEnabled,
+                JumpBackButtonEnabled = config.JumpBackButtonEnabled,
                 RandomButtonEnabled = config.RandomButtonEnabled,
                 RandomIncludeMovies = config.RandomIncludeMovies,
                 RandomIncludeShows = config.RandomIncludeShows,

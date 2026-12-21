@@ -161,6 +161,8 @@ export function createOverviewCards(m: OverviewCardsDeps) {
             feat('Age Rating on Playback Start', bool('showPlaybackRatingBadge'), 'playback', 'Enabled');
             feat('Long press for 2x speed', bool('longPress2xEnabled'), 'playback', 'Enabled (touch devices)');
             feat('Subtitle sync button', bool('subtitleSyncButtonEnabled'), 'playback', 'Enabled');
+            feat('Picture-in-Picture button', bool('pipButtonEnabled'), 'playback', 'Enabled');
+            feat('Jump to last position button', bool('jumpBackButtonEnabled'), 'playback', 'Enabled');
             var autoSkip = ['Intro', 'Outro', 'Recap', 'Preview', 'Commercial'].some(function(t) { return bool('autoSkip' + t); });
             var autoSkipWarn = autoSkip && m.plugins.hasIntroSkipper !== true && m.plugins.hasTheIntroDb !== true;
             feat('Auto-skip segments', autoSkip, 'playback',

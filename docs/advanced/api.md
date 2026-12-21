@@ -452,6 +452,8 @@ The table below gives the `UserSettings` **model defaults** used when properties
 | `AutoPipEnabled` | Boolean | `false` |
 | `LongPress2xEnabled` | Boolean | `false` |
 | `SubtitleSyncButtonEnabled` | Boolean | `false` |
+| `PipButtonEnabled` | Boolean | `false` |
+| `JumpBackButtonEnabled` | Boolean | `false` |
 | `PauseScreenEnabled` | Boolean | `false` |
 | `PauseScreenDelaySeconds` | Integer | `5` |
 | `AutoSkipIntro` | Boolean | `false` |
@@ -1554,7 +1556,7 @@ Neither configuration endpoint exposes provider API keys. `TmdbEnabled` and `Mdb
     | Fields | JSON type |
     |---|---|
     | `TmdbEnabled`, `EnableCustomSplashScreen`, `ElsewhereEnabled`, `ElsewhereSeasonProviders`, `ElsewhereUseSeerrRegion`, `AutoPauseEnabled`, `AutoResumeEnabled`, `AutoPipEnabled`, `AutoSkipIntro` | Boolean |
-    | `AutoSkipOutro`, `AutoSkipRecap`, `AutoSkipPreview`, `AutoSkipCommercial`, `LongPress2xEnabled`, `SubtitleSyncButtonEnabled`, `RandomButtonEnabled`, `RandomIncludeMovies`, `RandomIncludeShows`, `RandomUnwatchedOnly`, `RandomScopeCurrentContainer`, `ShowWatchProgress` | Boolean |
+    | `AutoSkipOutro`, `AutoSkipRecap`, `AutoSkipPreview`, `AutoSkipCommercial`, `LongPress2xEnabled`, `SubtitleSyncButtonEnabled`, `PipButtonEnabled`, `JumpBackButtonEnabled`, `RandomButtonEnabled`, `RandomIncludeMovies`, `RandomIncludeShows`, `RandomUnwatchedOnly`, `RandomScopeCurrentContainer`, `ShowWatchProgress` | Boolean |
     | `ShowFileSizes`, `RemoveContinueWatchingEnabled`, `ShowAudioLanguages`, `ShowReviews`, `ShowUserReviews`, `ReviewsExpandedByDefault`, `HideReviewsFromHiddenUsers`, `HideReviewsFromDisabledUsers` | Boolean |
     | `ShowAwards`, `DoesTheDogDieEnabled`, `MdblistEnabled`, `MdblistRatingsEnabled`, `MdblistRatingsShowOnItemDetails`, `MdblistRatingsShowPercentSymbol`, `ShowReleaseDates`, `ShowUserRatingOnPosters`, `ShowUserRatingDash` | Boolean |
     | `PauseScreenEnabled`, `ShowPlaybackRatingBadge`, `NativePosterTagsEnabled`, `TagStyleWebActive`, `QualityTagsEnabled`, `ShowResolutionTag`, `ShowSourceTag`, `ShowEditionTag`, `ShowLowQualitySourceTag`, `ShowDynamicRangeTag` | Boolean |

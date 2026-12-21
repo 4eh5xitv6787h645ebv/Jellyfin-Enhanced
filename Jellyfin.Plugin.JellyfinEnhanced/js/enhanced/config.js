@@ -1875,6 +1875,9 @@
           "JellyseerrUseMoreInfoModal": {
             "type": "boolean"
           },
+          "JumpBackButtonEnabled": {
+            "type": "boolean"
+          },
           "LanguageTagsCountBadge": {
             "type": "string"
           },
@@ -1997,6 +2000,9 @@
             "type": "boolean"
           },
           "PeopleTagsEnabled": {
+            "type": "boolean"
+          },
+          "PipButtonEnabled": {
             "type": "boolean"
           },
           "PluginIconsEnabled": {
@@ -2647,6 +2653,7 @@
           "JellyseerrSingleSeasonRequestOnly",
           "JellyseerrUrlMappings",
           "JellyseerrUseMoreInfoModal",
+          "JumpBackButtonEnabled",
           "LanguageTagsCountBadge",
           "LanguageTagsEnabled",
           "LanguageTagsMergeRegions",
@@ -2686,6 +2693,7 @@
           "PauseScreenDelaySeconds",
           "PauseScreenEnabled",
           "PeopleTagsEnabled",
+          "PipButtonEnabled",
           "PluginIconsEnabled",
           "QualityAudioDisplayMode",
           "QualityHdrDisplayMode",
@@ -3349,6 +3357,9 @@
           "IsAdmin": {
             "type": "boolean"
           },
+          "JumpBackButtonEnabled": {
+            "type": "boolean"
+          },
           "LanguageTagsCountBadge": {
             "type": "string"
           },
@@ -3429,6 +3440,9 @@
             "type": "boolean"
           },
           "PeopleTagsEnabled": {
+            "type": "boolean"
+          },
+          "PipButtonEnabled": {
             "type": "boolean"
           },
           "QualityAudioDisplayMode": {
@@ -3970,6 +3984,7 @@
           "GenreTagsEnabled",
           "GenreTagsPosition",
           "IsAdmin",
+          "JumpBackButtonEnabled",
           "LanguageTagsCountBadge",
           "LanguageTagsEnabled",
           "LanguageTagsPosition",
@@ -3987,6 +4002,7 @@
           "PauseScreenDelaySeconds",
           "PauseScreenEnabled",
           "PeopleTagsEnabled",
+          "PipButtonEnabled",
           "QualityAudioDisplayMode",
           "QualityHdrDisplayMode",
           "QualityHideSdr",
@@ -4389,6 +4405,9 @@
           "GenreTagsPosition": {
             "type": "string"
           },
+          "JumpBackButtonEnabled": {
+            "type": "boolean"
+          },
           "LanguageTagsCountBadge": {
             "type": "string"
           },
@@ -4469,6 +4488,9 @@
             "type": "boolean"
           },
           "PeopleTagsEnabled": {
+            "type": "boolean"
+          },
+          "PipButtonEnabled": {
             "type": "boolean"
           },
           "QualityAudioDisplayMode": {
@@ -5009,6 +5031,7 @@
           "FrameRateTagOrder",
           "GenreTagsEnabled",
           "GenreTagsPosition",
+          "JumpBackButtonEnabled",
           "LanguageTagsCountBadge",
           "LanguageTagsEnabled",
           "LanguageTagsPosition",
@@ -5026,6 +5049,7 @@
           "PauseScreenDelaySeconds",
           "PauseScreenEnabled",
           "PeopleTagsEnabled",
+          "PipButtonEnabled",
           "QualityAudioDisplayMode",
           "QualityHdrDisplayMode",
           "QualityHideSdr",
@@ -5541,6 +5565,8 @@
       disableAllShortcuts: false,
       longPress2xEnabled: false,
       subtitleSyncButtonEnabled: false,
+      pipButtonEnabled: false,
+      jumpBackButtonEnabled: false,
       lastOpenedTab: "shortcuts"
     };
     const pluginDefaultAliases = {

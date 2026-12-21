@@ -476,6 +476,8 @@ Open [**Playback** → **Player Behaviour**](../open-in-jellyfin.md?tab=playback
 | **Auto-resume on tab switch** | Off | Starts personal **Auto-resume** enabled. |
 | **Auto Picture-in-Picture on tab switch** | Off | Starts personal **Auto Picture-in-Picture** enabled. Browser restrictions still apply. |
 | **Long press/hold for 2x speed β** | Off | Starts personal **Long Press for 2x Speed (β)** enabled. Supports mouse and touch. |
+| **Show Picture-in-Picture Button in the Player** | Off | Starts personal **Picture-in-Picture Button** enabled: a button before Settings in the player controls, on touch devices whose browser supports Picture-in-Picture, and not where the player shows its own. |
+| **Show Jump to Last Position Button in the Player** | Off | Starts personal **Jump to Last Position Button** enabled: a button before Settings in the player controls that returns to the position before the last seek, on touch devices. |
 | **Enable Custom Pause Screen** | On | Starts personal **Custom Pause Screen** enabled. |
 | **Show Age Rating When Playback Starts** | Off | Shows the official age rating, up to three recognized advisory tags and up to three genres for five seconds when playback starts. No personal-panel toggle. |
 

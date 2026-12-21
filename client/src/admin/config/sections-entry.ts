@@ -94,6 +94,8 @@ import { defineAllSections } from './sections';
  *  { id: 'autoResumeEnabled', type: 'toggle' }
  *  { id: 'autoPipEnabled', type: 'toggle' }
  *  { id: 'longPress2xEnabled', type: 'toggle' }
+ *  { id: 'pipButtonEnabled', type: 'toggle' }
+ *  { id: 'jumpBackButtonEnabled', type: 'toggle' }
  *  { id: 'showPlaybackRatingBadge', type: 'toggle' }
  *  { id: 'pauseScreenEnabled', type: 'toggle' }
  *  { id: 'autoSkipIntro', type: 'toggle' }
