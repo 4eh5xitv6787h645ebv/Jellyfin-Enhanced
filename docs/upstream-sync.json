@@ -6087,8 +6087,9 @@
       "paths": [
         "manifest.json"
       ],
-      "status": "pending",
-      "rewriteCommits": []
+      "status": "ported",
+      "rewriteCommits": [],
+      "notes": "manifest.json is byte-identical to upstream's at fb3f3ced: the two catalog entries the plugin catalog sync added for JavaScript Injector 4.2.0.0 (its Jellyfin 12 and Jellyfin 10.11 builds). Release data about another plugin, not code; applied as is."
     },
     {
       "sha": "05e8b3376ac6c4106b182405e19adf61cc95b703",
