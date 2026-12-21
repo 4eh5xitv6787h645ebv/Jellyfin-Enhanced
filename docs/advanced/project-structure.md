@@ -343,7 +343,7 @@ These indexes group client modules and relevant supporting server files by web f
 | `features-random-button.js` | Random-item selection and header entry point. |
 | `icons.js` | Emoji, Lucide and Material icon selection/rendering. |
 | `native-tabs.js` | Registry for JE Home tabs. Reconciles positions against live tabs and other plugins' claimed indexes, and handles stable `jeTab=<id>` deep links. |
-| `themer.js`, `ui-styles.js` | Theme detection, panel styling and responsive injected UI. |
+| `themer.js`, `ui-styles.js` | Theme detection (Jellyfish, ElegantFin and its descendants, Zesty and Zombie, plus Catppuccin, Evergreen, Scyfin, Flow, Finity, Jamfin, Abyss, Finimalism, infinitv, JellySkin, Ultrachromic and Glassmorphism from `client/src/features/shared/themer-themes.ts`, part of `themer.js` here where upstream loads `themer-themes.js` on demand), panel styling and responsive injected UI. |
 | `translations.js` | Dedicated translation loader/cache, outside the component manifest. `js/locales/en.json` is the English string reference. |
 | `bookmarks/` | `bookmarks.js` handles playback bookmark creation with ++b++, timeline markers and navigation. Seven `bookmarks-library-*` modules cover styles, page, rendering, item management, modals, replacements and initialization, including orphan cleanup, duplicate detection and time-offset adjustment. |
 | `hiddencontent/` | Sixteen modules covering data, saving, filtering, hide controls, dialogs, panel wiring and the management page's state, admin operations, cards, rendering, navigation and mounting. |
