@@ -8151,8 +8151,9 @@
         "docs/other/other-features.md",
         "tests/frontend/core/core-theme.test.mjs"
       ],
-      "status": "pending",
-      "rewriteCommits": []
+      "status": "ported",
+      "rewriteCommits": [],
+      "notes": "The rewrite had already fixed the bug its own way (f8601ccc9): it kept the user's CSS and put its import in a marked block ahead of it. Upstream's approach replaces that, at client/src/features/chrome/theme-selector.ts: the leading-statement reader (HEAD_ITEM, COLOR_IMPORT and TRAILING_COMMENT, copied as is), themeIn (upstream's getCurrentTheme) and withTheme, which put the colour import after the last leading import or statement and recognise older and hand-written colour imports. setTheme reads storage directly and changes nothing when that read fails. Difference: a value written by this tree's selector, with its marked block, is still read as that theme, and the block's two marker comments are removed along with the import. Tests: upstream's five core-theme tests are appended as is. The rewrite's own block test now expects upstream's format (the bare import line first, then the user's CSS) and also checks that a marked-block value is taken over. Docs as upstream."
     },
     {
       "sha": "9cb01809e5007963f50718521898038869f07d33",
