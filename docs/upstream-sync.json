@@ -7052,8 +7052,10 @@
         "tests/frontend/features/features-admin-config-selections.test.mjs",
         "tests/frontend/helpers/config-page-autosave.mjs"
       ],
-      "status": "pending",
-      "rewriteCommits": []
+      "status": "deferred",
+      "rewriteCommits": [],
+      "reason": "It splits the settings page tests as they stand after deferred 7d80e3b2 and 36f894dc: features-admin-config-autosave.test.mjs and config-page-autosave.mjs exist only there, and the apply and history files hold autosave tests. Here the round-trip file holds only the tests of ab096caf and 89b776d1 (about 35 s for the file, far inside the per-file limit).",
+      "needs": "7d80e3b2 and 36f894dc ported; then apply the split with the moved test paths."
     },
     {
       "sha": "83b32f50060bfd55d4a02f466ec15a36d19dfdbd",
