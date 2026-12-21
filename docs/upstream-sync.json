@@ -7114,7 +7114,7 @@
         "tests/frontend/features/features-arr-progress-cards.test.mjs",
         "tests/frontend/features/features-arr-progress-polling-docs.test.mjs"
       ],
-      "status": "pending",
+      "status": "deferred",
       "rewriteCommits": [],
       "unmappedPaths": [
         "Jellyfin.Plugin.JellyfinEnhanced/Services/ArrSearch/ArrArrivalService.cs",
@@ -7122,7 +7122,9 @@
         "Jellyfin.Plugin.JellyfinEnhanced/Services/ArrSearch/ArrQueueSnapshot.cs",
         "Jellyfin.Plugin.JellyfinEnhanced/js/arr/progress/progress-core.js",
         "Jellyfin.Plugin.JellyfinEnhanced/js/arr/progress/progress-styles.js"
-      ]
+      ],
+      "reason": "Every file it changes is code that deferred 05e8b337 adds: ArrArrivalService, ArrProgressService and ArrQueueSnapshot (Services/ArrSearch), the download ring's progress-core.js and progress-styles.js, its docs (arr-features.md, the api.md progress field) and that commit's tests (ApiArrProgressTests, IntegrationArrArrivalServiceTests, features-arr-progress-*.test.mjs). This tree has none of them.",
+      "needs": "05e8b337 ported (its new component-scripts modules need the maintainer's approval); then this ports on top as is, at the moved paths, with its en.json key."
     },
     {
       "sha": "19028cb3cd31a9348ba905b5a5fa415e3e2bbe12",
