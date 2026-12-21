@@ -7928,8 +7928,9 @@
         "tests/browser/flows.spec.cjs",
         "tests/frontend/regressions/history-recent-regressions.test.mjs"
       ],
-      "status": "pending",
-      "rewriteCommits": []
+      "status": "ported",
+      "rewriteCommits": [],
+      "notes": "The history test's change applied as is: renderPage skips an identical render here too (it came with c930a60b), so each render now changes the title. The tests/browser/flows.spec.cjs hunk (the advanced request options list only servers of the request's 4K mode) follows 616ed621's Seerr server filter, which this sync defers to its contract side branch; it goes with that port."
     },
     {
       "sha": "38d4e04627975c46062372d9352871aae207546f",
