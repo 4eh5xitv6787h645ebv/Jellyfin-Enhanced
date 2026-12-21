@@ -4935,8 +4935,9 @@
       "paths": [
         "Jellyfin.Plugin.JellyfinEnhanced/Configuration/jeAdmin.css"
       ],
-      "status": "pending",
-      "rewriteCommits": []
+      "status": "ported",
+      "rewriteCommits": [],
+      "notes": "Applied as is (git apply --3way, clean): the search-mode margin rule in Jellyfin.Plugin.JellyfinEnhanced/Configuration/jeAdmin.css now spaces every block of a tab, not only fieldsets. This tree's search-mode rules match upstream's, so the result is the same: the Overview banner, the dependency banners and the tab headings get the cards' 20 px bottom margin. Upstream added no test; the new browser test in tests/browser/admin-config-rewrite.spec.cjs searches for 'service' and checks every shown block's bottom margin. It failed on the old stylesheet in all three projects and passes now."
     },
     {
       "sha": "b3f4c2ba823e1a53c9ee7e0c4f43d0b8ff4eec6e",
