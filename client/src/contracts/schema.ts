@@ -3297,6 +3297,9 @@ export const bootstrapSchema = {
         "CalendarDisplayMode": {
           "type": "string"
         },
+        "ContentWarningsExpanded": {
+          "type": "boolean"
+        },
         "CustomSubtitleBgColor": {
           "type": "string"
         },
@@ -3986,6 +3989,7 @@ export const bootstrapSchema = {
         "BitrateTagOrder",
         "CalendarDefaultViewMode",
         "CalendarDisplayMode",
+        "ContentWarningsExpanded",
         "CustomSubtitleBgColor",
         "CustomSubtitleTextColor",
         "CustomTagsEnabled",
@@ -4377,6 +4381,9 @@ export const bootstrapSchema = {
         },
         "CalendarDisplayMode": {
           "type": "string"
+        },
+        "ContentWarningsExpanded": {
+          "type": "boolean"
         },
         "CustomSubtitleBgColor": {
           "type": "string"
@@ -5064,6 +5071,7 @@ export const bootstrapSchema = {
         "BitrateTagOrder",
         "CalendarDefaultViewMode",
         "CalendarDisplayMode",
+        "ContentWarningsExpanded",
         "CustomSubtitleBgColor",
         "CustomSubtitleTextColor",
         "CustomTagsEnabled",

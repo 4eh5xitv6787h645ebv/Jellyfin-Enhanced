@@ -453,6 +453,7 @@ export interface BootstrapSettings {
   "BitrateTagOrder": number | null;
   "CalendarDefaultViewMode": string;
   "CalendarDisplayMode": string;
+  "ContentWarningsExpanded": boolean;
   "CustomSubtitleBgColor": string;
   "CustomSubtitleTextColor": string;
   "CustomTagsEnabled": boolean;
@@ -648,6 +649,7 @@ export interface JellyfinEnhancedUserSettings {
   "BitrateTagOrder": number | null;
   "CalendarDefaultViewMode": string;
   "CalendarDisplayMode": string;
+  "ContentWarningsExpanded": boolean;
   "CustomSubtitleBgColor": string;
   "CustomSubtitleTextColor": string;
   "CustomTagsEnabled": boolean;

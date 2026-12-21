@@ -3300,6 +3300,9 @@
           "CalendarDisplayMode": {
             "type": "string"
           },
+          "ContentWarningsExpanded": {
+            "type": "boolean"
+          },
           "CustomSubtitleBgColor": {
             "type": "string"
           },
@@ -3989,6 +3992,7 @@
           "BitrateTagOrder",
           "CalendarDefaultViewMode",
           "CalendarDisplayMode",
+          "ContentWarningsExpanded",
           "CustomSubtitleBgColor",
           "CustomSubtitleTextColor",
           "CustomTagsEnabled",
@@ -4380,6 +4384,9 @@
           },
           "CalendarDisplayMode": {
             "type": "string"
+          },
+          "ContentWarningsExpanded": {
+            "type": "boolean"
           },
           "CustomSubtitleBgColor": {
             "type": "string"
@@ -5067,6 +5074,7 @@
           "BitrateTagOrder",
           "CalendarDefaultViewMode",
           "CalendarDisplayMode",
+          "ContentWarningsExpanded",
           "CustomSubtitleBgColor",
           "CustomSubtitleTextColor",
           "CustomTagsEnabled",
