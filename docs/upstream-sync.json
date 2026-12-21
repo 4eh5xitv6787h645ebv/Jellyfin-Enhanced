@@ -7027,8 +7027,9 @@
       "paths": [
         "tests/browser/tag-whole-pixels.spec.cjs"
       ],
-      "status": "pending",
-      "rewriteCommits": []
+      "status": "ported",
+      "rewriteCommits": [],
+      "notes": "Applied as is to tests/browser/tag-whole-pixels.spec.cjs: the snap passes are read in the same evaluate that draws the cards. A race in the test, so there is no failing run to record; the browser gate runs it."
     },
     {
       "sha": "31bcb18578a296846e1fd3bd05ddb91c2b5ce9df",
