@@ -7900,13 +7900,14 @@
         "tests/docs/production-inventory.json",
         "tests/frontend/features/features-leavingsoon-overview.test.mjs"
       ],
-      "status": "pending",
+      "status": "ported",
       "rewriteCommits": [],
       "unmappedPaths": [
         "Jellyfin.Plugin.JellyfinEnhanced/Controllers/ReclaimerrController.cs",
         "Jellyfin.Plugin.JellyfinEnhanced/Services/ReclaimerrOverview.cs",
         "Jellyfin.Plugin.JellyfinEnhanced/js/extras/leavingsoon-page.js"
-      ]
+      ],
+      "notes": "Services applied at the moved paths (Features/MediaTags/Services); ReclaimerrApi's doc-comment hunk edited by hand (the rewrite's comment has one more sentence). ReclaimerrOverview.cs is in Features/MediaTags/Services (namespace Features.MediaTags.Services) and registered in MediaTagsServiceRegistration.cs; the route is GetReclaimerrOverview in JeMediaTagsController.Reclaimerr.cs, which takes the service with [FromServices] (the controller's constructor is unchanged) and finds the item with FindMaintainerrItem. The route's route/auth, auth-helper and auth-read lines and the registration line are in this sync's contract commit. The page's On hold and Recently removed sections are in client/src/features/media-tags/leaving-soon/leaving-soon-overview.ts, shipped in tags/tag-item-menu.js (no new output). Differences there: the answer is read through overviewOf (unknown fields dropped, a wrong shape is an empty part); the sections' slot is kept from the draw instead of looked up (the R5 interval-DOM guard); a row with no Jellyfin item gets no click handlers (upstream attached ones that did nothing); and the late overview answer also checks the session lease. Admin texts in client/src/admin/config/sections/arr.ts, the audit's notes in page/service-status.ts; jeAdmin.css as upstream. Docs: api.md's rows applied by hand (its count is 232 -> 233 here), tags-status.md's third hunk placed by hand. .notes/resources.md does not exist here. Tests: the backend tests as upstream; the frontend test at tests/frontend/features/media-tags/ loading tags/tag-item-menu.js; an extra test in admin-config-reclaimerr-audit.test.mjs draws the audit's notes."
     },
     {
       "sha": "ef8b7a542e4f0f14cc49c50522d9fac5a144b3b7",

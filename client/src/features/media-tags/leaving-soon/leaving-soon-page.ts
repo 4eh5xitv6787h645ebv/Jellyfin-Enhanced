@@ -1,6 +1,7 @@
 import { apiClient, type TagRuntimeBridge } from '../host';
 import { isRecord } from '../pipeline/dto';
 import CSS from './leaving-soon-page.css';
+import { loadOverview, paintOverview, type OverviewPainter, type ReclaimerrOverview } from './leaving-soon-overview';
 
 // The Leaving soon page (upstream da0ea773, extras/leavingsoon-page.js): everything the removal tool (Maintainerr or
 // Reclaimerr, whichever is on) will remove, with the days left, for every user (only items they can see: the server's
@@ -217,6 +218,10 @@ export function createLeavingSoonPage(JE: TagRuntimeBridge): LeavingSoonPage | n
     let drawnHost: HTMLElement | null = null;
     /** Which Reclaimerr the drawn requests came from (the list's `source`); every review sends it back (upstream da3d9ee9). */
     let requestSource: string | null = null;
+    /** Reclaimerr's holds and recent removals for administrators (the last answer), drawn under the lists; null for everyone else (upstream c917329b). */
+    let overview: ReclaimerrOverview | null = null;
+    /** Where the last draw put those sections (kept, so filling them in after the list looks nothing up). */
+    let overviewSlot: HTMLElement | null = null;
 
     const t = (key: string, params?: Readonly<Record<string, unknown>>): string => {
         try { return JE.t(key, params); } catch { return key; }
@@ -352,7 +357,7 @@ export function createLeavingSoonPage(JE: TagRuntimeBridge): LeavingSoonPage | n
     }
 
     /** What exactly a request would delete when that is less than the whole title: a season, an episode or one movie version. */
-    function scopeLabel(r: LeavingRequest): string {
+    function scopeLabel(r: Pick<LeavingRequest, 'scope' | 'seasonNumber' | 'episodeNumber' | 'versionResolution' | 'versionSize'>): string {
         if (r.scope === 'season' && r.seasonNumber != null) return t('leavingsoon_scope_season', { season: r.seasonNumber });
         if (r.scope === 'episode' && r.episodeNumber != null && r.seasonNumber != null) return t('leavingsoon_scope_episode', { season: r.seasonNumber, episode: r.episodeNumber });
         if (r.scope === 'movie_version') return [t('leavingsoon_scope_version'), r.versionResolution, formatSize(r.versionSize)].filter(Boolean).join(' · ');
@@ -491,6 +496,9 @@ export function createLeavingSoonPage(JE: TagRuntimeBridge): LeavingSoonPage | n
         return el;
     }
 
+    /** What the On hold and Recently removed sections borrow from the page. */
+    const painter: OverviewPainter = { t, esc, scopeLabel, relativeDate, formatSize, linkTo };
+
     function section(icon: string, title: string, rows: readonly LeavingRequest[], admin: boolean, data?: LeavingList): HTMLElement {
         const sec = document.createElement('div');
         sec.className = 'je-ls-section';
@@ -583,6 +591,13 @@ export function createLeavingSoonPage(JE: TagRuntimeBridge): LeavingSoonPage | n
         }
         if (data.admin && data.requests.length) root.appendChild(section('inbox', t('leavingsoon_requests_title', { count: data.requests.length }), data.requests, true, data));
         if (!data.admin && data.mine.length) root.appendChild(section('outbox', t('leavingsoon_my_requests'), data.mine, false));
+        // Reclaimerr's holds and recent removals (administrators): filled in after the list, so a slow answer never delays it.
+        if (!(data.admin && data.provider === 'reclaimerr')) overview = null;
+        const overviewHost = document.createElement('div');
+        overviewHost.className = 'je-ls-overview';
+        paintOverview(overviewHost, overview, painter);
+        root.appendChild(overviewHost);
+        overviewSlot = overviewHost;
         host.appendChild(root);
         drawnHost = host;
     }
@@ -599,6 +614,14 @@ export function createLeavingSoonPage(JE: TagRuntimeBridge): LeavingSoonPage | n
             // A poll that finished while an Approve form is open leaves the list for the next one (upstream c930a60b).
             if (polled && openForms.size) return;
             draw(mounted, data);
+            if (data.admin && data.provider === 'reclaimerr') {
+                // A manual refresh or an action taken here asks Reclaimerr afresh; the timer-driven one may reuse a few seconds' answer.
+                const answer = await loadOverview(!polled, LOG);
+                if (ticket !== loadTicket || !mounted || (lease && !lease.isCurrent())) return;
+                // A failed answer clears the sections instead of leaving an old one that looks current.
+                overview = answer;
+                if (overviewSlot) paintOverview(overviewSlot, overview, painter);
+            }
         } catch (err: unknown) {
             console.warn(LOG, 'could not load the list:', err);
             // Unknown is not "nothing": a failed first load says so; a failed reload keeps the last list.

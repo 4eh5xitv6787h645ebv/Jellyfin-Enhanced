@@ -15,15 +15,62 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace Jellyfin.Plugin.JellyfinEnhanced.Features.MediaTags
 {
-    // Reclaimerr's item-menu actions, request reviews, user import and user audit (upstream da0ea773's and da3d9ee9's
-    // ReclaimerrController, here as a partial of the feature's one controller). item answers the administrator or, for
-    // anyone who can see the item, whether they may request a removal; mark, unmark, postpone, the request reviews,
-    // import-users and user-audit are administrator-only; request is any signed-in user who can open the item. Answers 404
+    // Reclaimerr's item-menu actions, request reviews, user import, user audit and overview (upstream da0ea773's,
+    // da3d9ee9's and c917329b's ReclaimerrController, here as a partial of the feature's one controller). item answers the
+    // administrator or, for anyone who can see the item, whether they may request a removal; mark, unmark, postpone, the
+    // request reviews, import-users, user-audit and overview are administrator-only; request is any signed-in user who can open the item. Answers 404
     // while Reclaimerr is not the tool in use (import-users and user-audit: 400 while it is not set up), 400 with {error}
     // for a refusal and 502 with {error} when Reclaimerr failed. The Reclaimerr address and token stay on the server.
     // Maintainerr keeps its own routes (JeMediaTagsController.Maintainerr.cs).
     public partial class JeMediaTagsController
     {
+        /// <summary>
+        /// What Reclaimerr holds back and what it removed lately, for the Leaving soon page: deletions on hold (with why) and the last
+        /// removals. Administrators only; each half is skipped with a reason in <c>problems</c> when the token may not read it.
+        /// </summary>
+        /// <param name="fresh">Read the lists as Reclaimerr has them now instead of the few-seconds-old copy.</param>
+        /// <param name="overview">The Reclaimerr overview reader.</param>
+        /// <param name="token">The request's cancellation.</param>
+        /// <returns><c>{ held, removed, problems }</c>.</returns>
+        [HttpGet("reclaimerr/overview")]
+        [Authorize]
+        [Produces("application/json")]
+        public async Task<IActionResult> GetReclaimerrOverview([FromQuery] bool fresh, [FromServices] ReclaimerrOverview overview, CancellationToken token)
+        {
+            if (!IsAdminUser()) return Forbid();
+            var config = JellyfinEnhanced.Instance?.Configuration;
+            if (config == null || !config.LeavingSoonPageEnabled || !ReclaimerrActions.Enabled(config)) return NotFound();
+            // A manual refresh or a change made here asks for the lists as Reclaimerr has them now, not as read a few seconds ago.
+            if (fresh) overview.Forget();
+            var problems = new System.Collections.Generic.List<string>();
+            try
+            {
+                var held = (await overview.HeldAsync(config, problems, token).ConfigureAwait(false))
+                    // Only an item this server has can be opened: the first of Reclaimerr's Jellyfin ids that exists here.
+                    .Select(h => h.ItemIds.FirstOrDefault(id => FindMaintainerrItem(id) != null) is var found && found != Guid.Empty ? h with { ItemId = found.ToString("N") } : h)
+                    .ToList();
+                System.Collections.Generic.IReadOnlyList<ReclaimerrOverview.RemovedEntry> removed = Array.Empty<ReclaimerrOverview.RemovedEntry>();
+                try
+                {
+                    removed = await overview.RemovedAsync(config, token).ConfigureAwait(false);
+                }
+                catch (Exception ex) when (ex is not OperationCanceledException || !token.IsCancellationRequested)
+                {
+                    problems.Add("Recent removals could not be read: " + MaintainerrHttp.Describe(ex));
+                }
+
+                return Ok(new { held, removed, problems });
+            }
+            catch (OperationCanceledException) when (HttpContext.RequestAborted.IsCancellationRequested)
+            {
+                throw;
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(502, new { error = "Reclaimerr: " + MaintainerrHttp.Describe(ex) });
+            }
+        }
+
         /// <summary>The item's state as of the last read. Administrators; anyone else who can see the item only learns whether they may request.</summary>
         /// <param name="itemId">The item.</param>
         /// <param name="reclaimerr">The Reclaimerr actions.</param>

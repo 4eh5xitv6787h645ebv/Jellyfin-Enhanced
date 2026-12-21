@@ -498,6 +498,10 @@
       "category": "Features"
     },
     {
+      "path": "Jellyfin.Plugin.JellyfinEnhanced/Features/MediaTags/Services/ReclaimerrOverview.cs",
+      "category": "Features"
+    },
+    {
       "path": "Jellyfin.Plugin.JellyfinEnhanced/Features/MediaTags/Services/Status/NativeStatusRefreshService.cs",
       "category": "Features"
     },
@@ -3152,6 +3156,16 @@
       "path": "/JellyfinEnhanced/maintainerr/postpone",
       "method": "PostponeMaintainerrRemoval",
       "file": "Jellyfin.Plugin.JellyfinEnhanced/Features/MediaTags/JeMediaTagsController.Maintainerr.cs",
+      "following_attributes": [
+        "Authorize",
+        "Produces(\"application/json\")"
+      ]
+    },
+    {
+      "verb": "GET",
+      "path": "/JellyfinEnhanced/reclaimerr/overview",
+      "method": "GetReclaimerrOverview",
+      "file": "Jellyfin.Plugin.JellyfinEnhanced/Features/MediaTags/JeMediaTagsController.Reclaimerr.cs",
       "following_attributes": [
         "Authorize",
         "Produces(\"application/json\")"
@@ -11587,8 +11601,8 @@
   ],
   "counts": {
     "build_targets": 1,
-    "files": 576,
-    "routes": 232,
+    "files": 577,
+    "routes": 233,
     "configuration_properties": 813,
     "storage_references": 101,
     "scheduled_tasks": 17,

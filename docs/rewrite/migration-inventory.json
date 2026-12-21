@@ -1741,7 +1741,7 @@
       "source": "client/src/admin/config/page-entry.ts",
       "template": "client/html/admin-config/configPage.html",
       "manifest": "client/html-entries/admin-config.json",
-      "sha256": "93632b6995c2bcdf377c318e8447c4b788bfd01ae04658da55ce474a940045e0"
+      "sha256": "6e5e9cf6d644c7449b1e3333919fe80ae035240606de618d3b46e1b6b6dc8f46"
     },
     {
       "path": "Configuration/mediaTagsPage.html",

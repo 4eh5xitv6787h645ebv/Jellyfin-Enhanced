@@ -514,6 +514,8 @@ export function createServiceStatus(m: ServiceStatusDeps) {
         function paint(out: HTMLElement, data: JsonObject): void {
             var users = Array.isArray(data.users) ? data.users.map(asObject) : [];
             var setup = issuesOf(data);
+            // What the audit did not check and why (the token path skips the sign-in checks; upstream c917329b): said, not a problem.
+            var notes = Array.isArray(data.notes) ? data.notes.filter(function(n): n is string { return typeof n === 'string'; }) : [];
             var version = text(data.version);
             var flagged = users.filter(function(u) { return issuesOf(u).length > 0; });
             var unchecked = users.filter(function(u) { return !issuesOf(u).length && u.checked === false; });
@@ -538,6 +540,11 @@ export function createServiceStatus(m: ServiceStatusDeps) {
                 summary.append(chips);
             }
             out.append(summary);
+            if (notes.length) {
+                var noteBox = node('div', 'je-audit-note');
+                notes.forEach(function(n) { noteBox.append(node('div', null, n)); });
+                out.append(noteBox);
+            }
             var cards = node('div', 'je-audit-cards');
             if (setup.length) {
                 var card = node('div', 'je-audit-card je-audit-card-warn');

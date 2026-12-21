@@ -2343,7 +2343,7 @@
             showIf: "ReclaimerrEnabled",
             toConfig: (v) => String(v || "").trim(),
             fromConfig: (v) => String(v || ""),
-            desc: "Create it in Reclaimerr under <em>Settings &gt; Integrations</em> with manage access to <strong>candidates</strong>, <strong>scheduled deletions</strong>, <strong>delete requests</strong> and <strong>users</strong>, and read access to <strong>media</strong>."
+            desc: "Create it in Reclaimerr under <em>Settings &gt; Integrations</em> with manage access to <strong>candidates</strong>, <strong>scheduled deletions</strong>, <strong>delete requests</strong> and <strong>users</strong>, and read access to <strong>media</strong>. Also add read access to <strong>events</strong> (the Leaving soon page's Recently removed list). On Reclaimerr 0.6.25 or newer add <strong>delete requests: create</strong> too (users' requests then need no sign-in below)."
           },
           {
             id: "ReclaimerrUserRequests",
@@ -2352,7 +2352,7 @@
             default: false,
             label: "Let users request removals",
             showIf: "ReclaimerrEnabled",
-            desc: "Adds <strong>Request removal</strong> to the &#8942; menu (needs <strong>Mark, keep and postpone from the item menu</strong> on), filed as the user's linked Reclaimerr account. In Reclaimerr, set <code>FORWARD_AUTH_ENABLED=true</code> and add this server's IP to <code>FORWARD_AUTH_TRUSTED_PROXIES</code>. Anything that reaches Reclaimerr from that IP can sign in as any Reclaimerr user, so use one only this server uses."
+            desc: "Adds <strong>Request removal</strong> to the &#8942; menu (needs <strong>Mark, keep and postpone from the item menu</strong> on), filed as the user's linked Reclaimerr account. With Reclaimerr 0.6.25 or newer and the token's <strong>delete requests: create</strong> scope that is all it takes, except for a single season. Otherwise, in Reclaimerr, set <code>FORWARD_AUTH_ENABLED=true</code> and add this server's IP to <code>FORWARD_AUTH_TRUSTED_PROXIES</code>. Anything that reaches Reclaimerr from that IP can sign in as any Reclaimerr user, so use one only this server uses."
           },
           {
             id: "ReclaimerrUserHeader",
