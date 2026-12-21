@@ -41,6 +41,9 @@
     const loadAllData = P.loadAllData;
     const handleRequestAction = P.handleRequestAction;
     const handleRemoveRequest = P.handleRemoveRequest;
+    function loadErrorHtml(message) {
+      return `<div class="je-empty-state je-load-error" role="alert"><div>${JE.escapeHtml(message)}</div><button is="emby-button" type="button" class="emby-button" onclick="window.JellyfinEnhanced.downloadsPage.refresh()">${JE.escapeHtml(JE.t?.("discovery_retry") || "Try again")}</button></div>`;
+    }
     function buildRequestsSection() {
       let html = "";
       if (JE.pluginConfig?.JellyseerrEnabled) {
@@ -64,7 +67,7 @@
         if (state.isLoading && state.requests.length === 0) {
           html += JE.core.ui.skeletonGridHtml(6);
         } else if (state.requestsError) {
-          html += `<div class="je-empty-state">${JE.t?.("requests_requests_load_failed") || "Unable to load requests"}</div>`;
+          html += loadErrorHtml(JE.t?.("requests_requests_load_failed") || "Unable to load requests");
         } else if (state.requests.length === 0) {
           html += `
                     <div class="je-empty-state">
@@ -164,7 +167,7 @@
         if (state.isLoading && state.history.length === 0) {
           html += JE.core.ui.skeletonGridHtml(6);
         } else if (state.historyError) {
-          html += `<div class="je-empty-state">${JE.t?.("requests_history_load_failed") || "Unable to load history"}</div>`;
+          html += loadErrorHtml(JE.t?.("requests_history_load_failed") || "Unable to load history");
         } else if (state.history.length === 0) {
           const labelNoHistory = JE.t && JE.t("requests_no_history_found") || "No history found";
           html += `
@@ -221,7 +224,7 @@
         if (state.isLoading && state.downloads.length === 0) {
           html += JE.core.ui.skeletonGridHtml(6);
         } else if (state.downloadsError) {
-          html += `<div class="je-empty-state">${JE.t?.("requests_downloads_load_failed") || "Unable to load downloads"}</div>`;
+          html += loadErrorHtml(JE.t?.("requests_downloads_load_failed") || "Unable to load downloads");
         } else if (state.downloads.length === 0) {
           const labelNoActiveDownloads = JE.t && JE.t("requests_no_active_downloads") || "No active downloads";
           html += `

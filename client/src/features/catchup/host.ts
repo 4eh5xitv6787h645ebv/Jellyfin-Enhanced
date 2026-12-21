@@ -3,7 +3,7 @@ import type { SocialApi, SocialSession, RequestOptions } from '../activity/publi
 import { featureContext, type FeatureContext } from '../../host/context';
 export interface CatchHost {
  pluginConfig?: {CatchUpEnabled?: boolean; CatchUpUseCustomTabs?: boolean; CatchUpUseNativeTab?: boolean};
- themer?: {getThemeVariables(): {primaryAccent?: string; panelBg?: string; secondaryBg?: string}};
+ themer?: {getThemeVariables(): {primaryAccent?: string; panelBg?: string; secondaryBg?: string; textColor?: string}};
  internals: {catchUp?: CatchRuntime}; session?: SocialSession;
  t(key: string, params?: Record<string, string | number>): string; toast(message: string): void;
  core: {api: {jf(path: string, options?: RequestOptions): Promise<unknown>; plugin(path: string, options?: RequestOptions): Promise<unknown>}; ui?: {swallowTvBack?(): void}};

@@ -467,7 +467,7 @@ export function install(deps: Dependencies) {
       console.error(`${logPrefix} Failed to ${action} request ${requestId}:`, err);
       life.mutations.set(mutationKey,record(err) && typeof err.status==='number' && err.status>=400 && err.status<500 ? 'failed' : 'uncertain');
       if(!lease.current() || !btn.isConnected)return;
-      JE.toast?.('Request action failed. Refresh to check its current status.');
+      JE.toast?.(JE.escapeHtml((action === 'approve' ? JE.t?.('requests_approve_failed') : JE.t?.('requests_decline_failed')) || 'Could not update the request'), 4000);
       btn.disabled = false;
       if (icon) icon.textContent = action === 'approve' ? 'check' : 'close';
     }

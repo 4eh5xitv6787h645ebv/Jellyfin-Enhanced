@@ -23,6 +23,21 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const SEARCH_DEBOUNCE = 300;
 
 /**
+ * Closes the page when the test ends. node:test keeps every hook until the file ends, and a hook made inside boot()
+ * would share boot's scope (the window, the document, the tab), keeping each test's whole page in memory; this one
+ * holds only the harness, and lets it go once closed.
+ */
+function closeAfter(t, h) {
+  t.after(() => {
+    const page = h;
+    h = null;
+    const ctx = page.JE.adminTags?.current?.();
+    if (ctx) ctx.dispose();
+    page.close();
+  });
+}
+
+/**
  * Boot the configuration page with the Media Tags tab available.
  * @param {import('node:test').TestContext} t
  * @param {{url?: string, config?: object, patch?: Function, put?: Function, lazy?: boolean, session?: Object<string, string>, whatsNew?: object}} [options]
@@ -87,7 +102,7 @@ function boot(t, { url = PAGE_URL, config: extra = {}, patch, put, lazy = false,
       Dashboard: { showLoadingMsg() {}, hideLoadingMsg() {}, processPluginConfigurationUpdateResult() {}, alert() {}, confirm() {}, navigate() {} },
     },
   });
-  t.after(() => { const ctx = h.JE.adminTags?.current?.(); if (ctx) ctx.dispose(); h.close(); });
+  closeAfter(t, h);
   const { window, document } = h;
   window.ResizeObserver = class { observe() {} unobserve() {} disconnect() {} };
   window.scrollTo = () => {};
