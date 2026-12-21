@@ -8678,8 +8678,9 @@
         "Jellyfin.Plugin.JellyfinEnhanced/js/locales/ca.json",
         "Jellyfin.Plugin.JellyfinEnhanced/js/locales/sv.json"
       ],
-      "status": "pending",
-      "rewriteCommits": []
+      "status": "ported",
+      "rewriteCommits": [],
+      "notes": "Applied as is: Weblate's Swedish and Catalan strings in js/locales/sv.json and ca.json, which this tree shares with upstream."
     },
     {
       "sha": "1991000f6029a70f87c0ce4b90ced17debc9cc38",
