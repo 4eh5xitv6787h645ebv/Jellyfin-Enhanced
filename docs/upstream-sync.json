@@ -6424,7 +6424,9 @@
         "tests/frontend/regressions/history-early-events.test.mjs"
       ],
       "status": "ported",
-      "rewriteCommits": [],
+      "rewriteCommits": [
+        "a461c3d1aee74da0a588ca10cad0230e42203918"
+      ],
       "notes": "JE.openTrackMenu lives in features/player/track-controls.ts and is a player group export (group-rules.ts). The no-tracks toast key passes through an allow-list of the two plugin-owned keys (escape guard X1 cannot prove a parameter safe). Extra test: a hidden button shows the toast and the shown button of several opens the menu."
     },
     {
@@ -6446,7 +6448,9 @@
         "Jellyfin.Plugin.JellyfinEnhanced/Controllers/JellyfinEnhancedController.cs"
       ],
       "status": "ported",
-      "rewriteCommits": [],
+      "rewriteCommits": [
+        "d1bb8279192bfbdfbdea10325512ae60dd72a247"
+      ],
       "unmappedPaths": [
         "Jellyfin.Plugin.JellyfinEnhanced/Controllers/JellyfinEnhancedController.cs"
       ],
@@ -6474,7 +6478,9 @@
         "Jellyfin.Plugin.JellyfinEnhanced/js/arr/requests/requests-page-render-helpers.js"
       ],
       "status": "ported",
-      "rewriteCommits": [],
+      "rewriteCommits": [
+        "069a0a38e069ddec0b894271e45c78a958b1e9bd"
+      ],
       "unmappedPaths": [
         "Jellyfin.Plugin.JellyfinEnhanced/Controllers/JellyfinEnhancedController.cs"
       ],
@@ -6499,7 +6505,9 @@
         "Jellyfin.Plugin.JellyfinEnhanced/js/enhanced/settingspanel/ui-panel-shortcut-editor.js"
       ],
       "status": "ported",
-      "rewriteCommits": [],
+      "rewriteCommits": [
+        "30aa99d2f13a3549862f36917750197570f955ee"
+      ],
       "notes": "In client/src/features/settings-panel/ui-panel-shortcut-editor.ts; the ? check sits beside rejectsBinding. Upstream has no test; a bootstrap-shortcuts.test.mjs case simulates the panel's focus guard and checks ? with and without Shift."
     },
     {
@@ -6530,7 +6538,9 @@
         "tests/backend/Integrations/IntegrationReclaimerrTests.cs"
       ],
       "status": "ported",
-      "rewriteCommits": [],
+      "rewriteCommits": [
+        "1b138487aa47985ece55cf41ef360d1b7fb1e043"
+      ],
       "unmappedPaths": [
         "Jellyfin.Plugin.JellyfinEnhanced/Controllers/LeavingSoonController.cs",
         "Jellyfin.Plugin.JellyfinEnhanced/Controllers/ReclaimerrController.cs"
@@ -6554,7 +6564,9 @@
         "tests/docs/production-inventory.json"
       ],
       "status": "ported",
-      "rewriteCommits": [],
+      "rewriteCommits": [
+        "1b138487aa47985ece55cf41ef360d1b7fb1e043"
+      ],
       "with": "253bdf78dae18220243d3930c34bc98077077612",
       "notes": "Upstream's bot regenerating its production inventory for 253bdf78 (routes 239 to 240). This tree's tests/docs/production-inventory.json is generated (je12 regen) in that entry's commit, with the same GET JellyfinEnhanced/reclaimerr/item/{itemId}/copies route at its file here (Features/MediaTags/JeMediaTagsController.Reclaimerr.cs, action GetReclaimerrItemCopies) and this tree's count (230 to 231)."
     },
@@ -6580,7 +6592,9 @@
         "tests/frontend/requests/request-submission.test.mjs"
       ],
       "status": "ported",
-      "rewriteCommits": [],
+      "rewriteCommits": [
+        "871edec9966fceb682d0f5e7523f6c9c5e065277"
+      ],
       "notes": "In client/src/features/seerr/core/ui/season-modal.ts. The rewrite still unticks a season that becomes unrequestable (its earlier rule), with the checkbox kept."
     },
     {
@@ -6600,7 +6614,9 @@
         "docs/advanced/api.md"
       ],
       "status": "ported",
-      "rewriteCommits": [],
+      "rewriteCommits": [
+        "118d69f7088c5d288a9d8c0de6ba3ad014c7016d"
+      ],
       "notes": "The same two rows in docs/advanced/api.md; the entry counts are this tree's (230 to 231, as in 253bdf78's commit here) rather than upstream's 239 to 240."
     },
     {
@@ -6624,7 +6640,9 @@
         "tests/poster/pipeline/Program.cs"
       ],
       "status": "ported",
-      "rewriteCommits": [],
+      "rewriteCommits": [
+        "adb4987adac89a1a27b05d92e4122f89e0443b17"
+      ],
       "notes": "tests/history/recent-mutations.json takes upstream's new anchor for history-659. The case anchors upstream's hand-written js/tags/qualitytags.js, which this tree builds from client/src, so it stays the recorded 0x anchor in artifacts/restructure-plan/baselines/mutation-check.txt (the tool gate passes). The other two changes were already here: the poster pipeline flag-bit check (1da1d112f) and the rating-source logos without AniList (b3a951865)."
     },
     {
@@ -6651,7 +6669,9 @@
         "tests/poster/parity/README.md"
       ],
       "status": "ported",
-      "rewriteCommits": [],
+      "rewriteCommits": [
+        "7b2fa2e353f901eacfc5f3a7659a9025f5672cad"
+      ],
       "notes": "regression.yml is upstream's new file with this tree's differences replayed: the jf12 target only (no Backend or Real server job for 10.11, .NET 10 only, the jf12 lock-file text) and the browser path filter that also counts client/, css/ and scripts/client* (the web files are built from them). Upstream's new poster job runs on every change, so this tree's tag-code path filter for the old parity job goes with it. inventory-sync.yml as is (it runs only in upstream's repository). The four docs say Jellyfin 12 where upstream names both targets."
     },
     {
@@ -6673,7 +6693,9 @@
         ".github/workflows/ (9 files)"
       ],
       "status": "ported",
-      "rewriteCommits": [],
+      "rewriteCommits": [
+        "99362af5ce8fb834444535511afedefd01e9cd48"
+      ],
       "notes": "The same two pins (step-security/harden-runner 2.24.0, a0aec960; actions/setup-node 7.2.0, 8fccf151) in every workflow upstream changed, plus the actions/setup-node pin in rewrite-validation.yml, which only the rewrite has, and codeql.yml's setup-node step, which only the rewrite's codeql.yml has."
     },
     {
@@ -6733,7 +6755,9 @@
         "tests/frontend/features/features-admin-config-schema.test.mjs"
       ],
       "status": "ported",
-      "rewriteCommits": [],
+      "rewriteCommits": [
+        "cff79b2bc70cc84e24c15cd5d82e0964ec72cbf3"
+      ],
       "unmappedPaths": [
         "Jellyfin.Plugin.JellyfinEnhanced/Controllers/JellyfinEnhancedController.cs"
       ],
@@ -6763,7 +6787,9 @@
         "tests/frontend/pages/pages-recommendations.test.mjs"
       ],
       "status": "ported",
-      "rewriteCommits": [],
+      "rewriteCommits": [
+        "f2563276421561b744d4e4a2d14f79f440000977"
+      ],
       "notes": "In features/seerr/recommendations/recommendations-render.ts: makeTileFocusable takes the tile's image and finds its card; the TV check is JE.core.ui.isTvLayout (DiscoveryCore.ui gains it). Upstream's tests applied; the tile test also loads core/ui-kit.js."
     },
     {
@@ -6786,7 +6812,9 @@
         "tests/frontend/features/features-admin-config-schema.test.mjs"
       ],
       "status": "ported",
-      "rewriteCommits": [],
+      "rewriteCommits": [
+        "b0bd4b6181e8ed84841fe53243b37ec8983ed933"
+      ],
       "notes": "keepOneLiveCopy runs first in client/src/admin/config/startup.ts (beginStartup); the page source client/html/admin-config/configPage.html gets data-je-config-page. The held content stays on the element (jeParked), so either copy's script can bring its own back. Upstream's test reads the key with a fetch stub here."
     },
     {
@@ -6829,7 +6857,9 @@
         "tests/host/run.py"
       ],
       "status": "ported",
-      "rewriteCommits": [],
+      "rewriteCommits": [
+        "a31cbb6da33869a5aeef766da5d7e85080a23360"
+      ],
       "unmappedPaths": [
         "Jellyfin.Plugin.JellyfinEnhanced/Controllers/JellyfinEnhancedController.cs"
       ],
@@ -6859,7 +6889,9 @@
         "tests/frontend/helpers/config-page.mjs"
       ],
       "status": "ported",
-      "rewriteCommits": [],
+      "rewriteCommits": [
+        "05d79c4b02bf7aafa755c093692cbecdb92ad48c"
+      ],
       "notes": "Upstream's tests ran on the generated page (tests/frontend/helpers/config-page.mjs gains lists/respond); seven already passed here (lists failing or still loading, late answers, the language list, the auto-request choice across quality modes). Ported: save refusals (client/src/admin/config/page/save.ts, SaveRefusal; saveConfig resolves with whether it saved, so Import Users Now stops), an empty stored user selection shown as All users (maintenanceUserIds in domain/config-values.ts), selectStoredValue for the auto-request selects, an empty user or library list keeping the stored value, an all-deleted Spoiler Guard selection kept until a box changes, and JEAdmin.onDocument (engine/index.ts) for the page modules' document listeners. The engine's own listeners stay plain: a mount disposes the one before it. The helper no longer silences alerts: the refusal tests read them in the document. The source-scan test covers client/src/admin/config/page/*.ts."
     },
     {
@@ -7028,7 +7060,9 @@
         "tests/browser/tag-whole-pixels.spec.cjs"
       ],
       "status": "ported",
-      "rewriteCommits": [],
+      "rewriteCommits": [
+        "f841ed4dc53dde6e2161e85551fcf8776ed5b71f"
+      ],
       "notes": "Applied as is to tests/browser/tag-whole-pixels.spec.cjs: the snap passes are read in the same evaluate that draws the cards. A race in the test, so there is no failing run to record; the browser gate runs it."
     },
     {
@@ -7079,7 +7113,9 @@
         "tests/backend/Api/ApiSeerrTests.cs"
       ],
       "status": "ported",
-      "rewriteCommits": [],
+      "rewriteCommits": [
+        "aba547b0dcbaace0702d7dfc8921576f879e4fd6"
+      ],
       "unmappedPaths": [
         "Jellyfin.Plugin.JellyfinEnhanced/Controllers/JellyfinEnhancedController.cs"
       ],
@@ -7145,7 +7181,9 @@
         "tests/frontend/core/core-tag-pipeline.test.mjs"
       ],
       "status": "ported",
-      "rewriteCommits": [],
+      "rewriteCommits": [
+        "aab6805aad58d5cba71fbe7fd20e581d6b90a2e0"
+      ],
       "notes": "Upstream's test hunk applied as is at tests/frontend/features/media-tags/core-tag-pipeline.test.mjs; the rewrite's scan slices (client/src/features/media-tags/pipeline/scan.ts) time cards with the same performance.now() the test fixes."
     },
     {
@@ -7169,7 +7207,9 @@
         "tests/frontend/features/features-discovery-filters.test.mjs"
       ],
       "status": "ported",
-      "rewriteCommits": [],
+      "rewriteCommits": [
+        "f5525bfc0e7c68adc54d2572e188f390f4a401ec"
+      ],
       "notes": "Re-implemented in client/src/features/seerr/discovery: upstream's row navigation (rowOf, the Left/Right move along a row, the Up/Down stop past it) is in the new menu-remote.ts (rowOf, alongRow, nextStop) and called from menu.ts's key handler, which would otherwise pass the 800-line cap (it is at 800). Upstream's test is merged into tests/frontend/pages/pages-discovery-filters.test.mjs as is (failing before, passing after), and its coverage-matrix sentence names that file."
     },
     {
@@ -7194,7 +7234,9 @@
         "tests/frontend/features/features-discovery-filters.test.mjs"
       ],
       "status": "ported",
-      "rewriteCommits": [],
+      "rewriteCommits": [
+        "ce554cf3c5ee4c327e953743064da6fc2502b666"
+      ],
       "notes": "Re-implemented in client/src/features/seerr/discovery: the fields built by filter-groups.ts (upstream's discovery-filter-panel.js field) and profiles.ts (the saved filter's name) start read-only on the TV layout (menu-remote.ts fieldsStartLocked); upstream's unlock, its OK-only-opens check and the pointer click are menu-remote.ts unlock, takeFieldKey and isLockedField, called from menu.ts's key and click handlers, with upstream's two readOnly conditions in alongRow and the out-of-group check. To keep menu.ts within the 800-line cap its TV scroll hold moved unchanged to menu-remote.ts (holdInSight). Upstream's test changes merged into tests/frontend/pages/pages-discovery-filters.test.mjs (its load of discovery-address.js dropped: bundled here); both failed before and pass after. Coverage-matrix sentence as upstream."
     },
     {
@@ -7218,7 +7260,9 @@
         "tests/frontend/features/features-discovery-filters.test.mjs"
       ],
       "status": "ported",
-      "rewriteCommits": [],
+      "rewriteCommits": [
+        "3f2a0d45cac5e21dc9d147e005d434863f039281"
+      ],
       "notes": "Upstream's two key-handler changes (a repeated OK in a Filters field does nothing; the TV keyboard's Done and Cancel, keyCodes 65376 and 65385, make the field read-only again) are in client/src/features/seerr/discovery/menu-remote.ts takeFieldKey, which now takes the TV flag from menu.ts. Upstream's test changes merged into tests/frontend/pages/pages-discovery-filters.test.mjs (failing before, passing after); coverage-matrix sentence as upstream."
     },
     {
@@ -7249,7 +7293,9 @@
         "tests/frontend/features/features-hidden-save.test.mjs"
       ],
       "status": "ported",
-      "rewriteCommits": [],
+      "rewriteCommits": [
+        "6bc09f4f348ef48e9910b6856a07799da764f221"
+      ],
       "notes": "Re-implemented: client/src/features/chrome/native-tabs.ts gets upstream's backWithinJe (More Info through history, the open category page by its back arrow, Home from our tabs, nothing when the router can go back), used by the Android NavigationHelper wrapper and by a TV keydown listener (onTvBack: TV layout and a TV Back key, not default-prevented, no window that takes Back open, then swallowTvBack). The listener's AbortController is tracked with its own core lifetime 'native-tabs-tv-back' (observeTabContainers tears the 'native-tabs' one down), so teardownAll() removes it and the leak guard's count stays. hidden-content-dialogs.ts and catchup-activity.ts take core/ui/tv-back.ts isTvBackKey, preventDefault and JE.core.ui.swallowTvBack as upstream (host types gain the optional ui members). Upstream's 'trim core under its budget' half is about its own core file and has no counterpart. Tests: upstream's three bootstrap-native-tabs tests and the features-hidden-save test, with the setup options tv and nav added beside the rewrite's appBack (all four failed before, pass after); the rewrite's own test 'the Android app's Back closes an open category page or More Info modal through history' is restated for upstream's new behaviour (the category page closes by its back arrow). Coverage-matrix sentence as upstream."
     },
     {
@@ -7283,7 +7329,9 @@
         "tests/backend/Integrations/IntegrationAnilistReviewsTests.cs"
       ],
       "status": "ported",
-      "rewriteCommits": [],
+      "rewriteCommits": [
+        "926f6387696c7c10765284e420746ba271a8acbc"
+      ],
       "unmappedPaths": [
         "Jellyfin.Plugin.JellyfinEnhanced/Controllers/JellyfinEnhancedController.cs"
       ],
@@ -7352,7 +7400,9 @@
         "tests/frontend/pages/pages-downloads.test.mjs"
       ],
       "status": "ported",
-      "rewriteCommits": [],
+      "rewriteCommits": [
+        "e38b40f3ead51df63151b4c144c7ed589afeceea"
+      ],
       "notes": "Admin page (client/src/admin/config/engine): render.ts gives each setting's description an id and its control (toggle, position group, select, textarea, number and text input) aria-describedby, and position cells aria-pressed; index.ts has upstream's clampNumber, rangeText and checkNumber (capture-phase input/change listeners on the mount's signal flag and correct out-of-range numbers), collect clamps numbers to min/max, and syncPos writes aria-pressed only when it changes; jeAdmin.css gains .jea-invalid and .jea-num-hint. tests/fixtures/admin-config-baseline.json renderedIds regenerated for the 322 new -desc ids (nothing removed; docs/rewrite/admin-config.md). Features/Seerr/Services/AutoSeasonRequestService.cs clamps the threshold to 1..20 where used. Downloads page (client/src/features/downloads): the poll interval is clamped to 5..300 s (30 for a missing or bad value); the requests, history and downloads load failures keep this tree's specific messages and gain a Try again button (role=alert, discovery_retry), so upstream's generic page_load_failed is added to en.json but unused here; approve/decline failures toast requests_approve_failed/requests_decline_failed; the cards' approve, decline, view-issue and open-in-app titles and aria-labels are translated (requests_approve comes from upstream a66d70c5's en.json line, read here). Calendar: this tree already shows a load error with Try again (state.error, calendar_load_failed); the filter and display labels are translated. Catch Up text and panel colours follow the theme (--je-catchup-text from catchup-styles.ts). Tests failing before, passing after: upstream's features-admin-config-number-aria (tests/frontend/admin/config/), its pages-calendar and pages-downloads tests (setup adapted: approve needs a loaded pending request, polling needs #je-downloads-container, the calendar error is state.error), and TaskAutoRequestTests' threshold 9 row (a threshold parameter, default 2). features-admin-config-media-tags-tab: its after hook moved out of boot() (closeAfter); node:test keeps every hook until the file ends and the old one shared boot's scope, keeping each test's page (about 80 MB) alive, so the file reached the 2 GB heap limit once the page grew."
     },
     {
@@ -7376,7 +7426,9 @@
         "Jellyfin.Plugin.JellyfinEnhanced/js/arr/requests/requests-page-render.js"
       ],
       "status": "ported",
-      "rewriteCommits": [],
+      "rewriteCommits": [
+        "1f4bc1cc1d3a8bd2e0d3f0e1193e72949e23e45f"
+      ],
       "notes": "client/src/features/downloads/render.ts: the load error's Try again (from 87c20b8c) gains je-requests-tab, as upstream. Calendar: this tree's load error is its own (.je-calendar-error with calendar_retry, not upstream's je-calendar-empty with page_load_failed); its button takes upstream's type=button, je-calendar-nav-btn je-calendar-nav-today and stopPropagation. Tests failing before, passing after (upstream has none): pages-downloads-boundaries' load-failure test checks each section's Try again has je-requests-tab emby-button; pages-calendar-regressions 'the calendar load error offers Try again as one of its own buttons'."
     },
     {
@@ -7400,7 +7452,9 @@
         "Jellyfin.Plugin.JellyfinEnhanced/js/locales/ (32 files)"
       ],
       "status": "ported",
-      "rewriteCommits": [],
+      "rewriteCommits": [
+        "de997b9dfd944c06ab0e6047a7a7fb747b34cdbd"
+      ],
       "notes": "Applied as is (git show deb535d6 | git apply, clean): the 32 locale files under Jellyfin.Plugin.JellyfinEnhanced/js/locales/ are byte-identical to upstream's at deb535d6. No key goes. Of the 16 new keys only arr_progress_warning is missing from this tree's en.json: it belongs to upstream's item-menu arr search (05e8b337, deferred here) and waits unused like that port's other keys. Difference from upstream: among the 530 changed values, the Danish status_tag_new_episode, status_tag_leaving_days and the compact leaving-days, remux and new-episode labels are captions the server also draws on posters (StatusRules reads js/locales), so PosterTagSettings.ResolverVersion goes from 43 to 44 (the four tests that pin it follow), as the genre-icon data change did; without it a Danish poster already composited, and its URL, would keep the old caption. Upstream does not bump it for translations (filed with je12 found-bug)."
     },
     {
@@ -7429,7 +7483,9 @@
         "tests/backend/ScheduledTasks/TaskVisibilityTests.cs"
       ],
       "status": "ported",
-      "rewriteCommits": [],
+      "rewriteCommits": [
+        "21be996edc0f25fcf802e2ac5a1325a3da33af33"
+      ],
       "unmappedPaths": [
         "Jellyfin.Plugin.JellyfinEnhanced/ScheduledTasks/FeatureTaskTriggers.cs"
       ],
@@ -7458,7 +7514,9 @@
         "tests/docs/production-inventory.json"
       ],
       "status": "ported",
-      "rewriteCommits": [],
+      "rewriteCommits": [
+        "ed9f034ee54d8342adebf32446f0a08cfaa2c07a"
+      ],
       "unmappedPaths": [
         "Jellyfin.Plugin.JellyfinEnhanced/ScheduledTasks/FeatureTaskTriggers.cs"
       ],
@@ -7490,7 +7548,9 @@
         "tests/docs/production-inventory.json"
       ],
       "status": "ported",
-      "rewriteCommits": [],
+      "rewriteCommits": [
+        "59307e4383ac7c004b6275d9fdff4b3249be2b11"
+      ],
       "notes": "Shared/SpoilerGuard/SpoilerFieldStripFilter.cs gains the optional IDtoService constructor parameter, the item-update branch at the top of OnActionExecutionAsync and StripItem's fullStrip switch (CategoryReveal.None instead of the advanced-mode reveal); the check itself (IsItemUpdateRoute, the 409 refusal, KeepHiddenFieldsOnUpdate, KeepPlaceholderOverview, RevealableFields, MarkUnwatched) is upstream's, in a new partial SpoilerFieldStripFilter.ItemUpdate.cs because the main file is at the 1,500-line cap (1,495 now). Upstream's SpoilerItemUpdateMerge.cs is Shared/SpoilerGuard/SpoilerItemUpdateMerge.cs unchanged but for its namespace. Adaptation: this tree's StripItem(item, userState, cfg, userId) has no UserLookupMemo or MovieScopeBatch arguments (upstream's perf commit 1764418f, deferred here), so the check calls it without them; nothing else in the port needs them. Docs: the project-structure rows (with the new partial) and upstream's Metadata editor row in docs/spoiler-guard/spoiler-guard-features.md. Test: upstream's PrivacySpoilerItemUpdateTests as tests/backend/Features/SpoilerGuard/PrivacySpoilerItemUpdateTests.cs (namespace JE.Tests.Features.SpoilerGuard, this tree's Shared.SpoilerGuard and Infrastructure.Identity usings, SpoilerIdentityService with the fixture's paths); it needs the constructor parameter to compile, so it was run before the port with only that parameter added: 20 of 32 cases failed (the stripped values were saved), all 32 pass after. No route, registration or contract line changes (POST /Items/{itemId} is Jellyfin's route)."
     },
     {
@@ -7517,7 +7577,9 @@
         "tests/backend/Integrations/IntegrationMaintainerrActionsTests.cs"
       ],
       "status": "ported",
-      "rewriteCommits": [],
+      "rewriteCommits": [
+        "a2879bb54e631d0131e16ec3023e528d4d3b997c"
+      ],
       "notes": "Applied at the moved path (Features/MediaTags/Services/MaintainerrActions.cs; the patch's namespace context line adjusted): MaintainerrCollection gains RulesOff, Mark reads GET /api/rules through GetCollectionsWithRulesAsync and MarkRulelessAsManual (a failed or slow read keeps the collections as listed and says so in the no-collection reason), a Use rules off collection wins over a Custom one on the same library, and the hint names 'Use rules' off. docs/enhanced/tags-status.md: upstream's sentence, keeping this tree's '(movie, show or season)'. Not applicable: the .notes/resources.md line (upstream's maintainer notes; no .notes/ here). Tests: upstream's four in tests/backend/Features/MediaTags/IntegrationMaintainerrActionsTests.cs (applied clean); they need MarkRulelessAsManual, so the before run had it return the collections unchanged and the Custom-collection preference switched off: 3 failed; all 23 in the class pass after."
     },
     {
@@ -7601,7 +7663,9 @@
         "tests/frontend/requests/seerr-4k-popup.test.mjs"
       ],
       "status": "ported",
-      "rewriteCommits": [],
+      "rewriteCommits": [
+        "57e81c5ac7df9c7d86b01c2a803421bfe8052e5e"
+      ],
       "notes": "Seerr part re-implemented in client/src/features/seerr/core: show4KPopup (ui/popover.ts) records what the popup was opened for (its button group, card and item) in a WeakMap on the group's shared internals (contract.ts SeerrUiInternals.fourKSources) instead of upstream's jeSourceGroup/jeSourceCard/jeSourceItem element properties; the arrow (ui/buttons.ts) toggles by that group rather than parentElement; search.ts's 4K click handler takes the card and item from it (the button's JSON only as a fallback) and closes through closeFourKPopup (the shared hide4KPopup, so state.active4KPopup is cleared), also on an outside click. The rest of upstream's diff removes 9b4b9c2e's subtitle-off action (shortcut, playback, events, settings panel, admin list, en.json, docs, tests), which this tree never took (not-applicable); nothing to remove here. Test: upstream's tests/frontend/requests/seerr-4k-popup.test.mjs unchanged (3 failing before: title 'this movie', the popup not forgotten, no toggle; passing after); coverage-matrix's Seerr row mentions it."
     },
     {
@@ -7682,7 +7746,9 @@
         "tests/backend/Privacy/ReviewActivityVisibilityTests.cs"
       ],
       "status": "ported",
-      "rewriteCommits": [],
+      "rewriteCommits": [
+        "277a1194d10b6257ecfe2c2fbf17aa50ae9f4624"
+      ],
       "notes": "Applied at the moved paths: Features/Activity/Services/ActivityFeedBuilder.cs passes whether the candidate is a review (ActivityType Reviewed, the literal the builder already uses) to ShouldHideAuthor, which applies the hidden/disabled author settings to reviews only (the missing-author fallback and the admin/self exceptions unchanged); the summary as upstream; docs/enhanced/enhanced-settings.md as upstream. Tests: upstream's two hunks went to tests/backend/Features/Activity/ActivityFeedTests.cs, where this tree keeps the ActivityFeedBuilder cases of upstream's ReviewActivityVisibilityTests (the hidden author's watched entry now stays, and HiddenAndDisabledAuthorSettingsOnlyFilterReviews): 3 failing before, all 24 Activity tests pass after."
     },
     {
@@ -7706,7 +7772,9 @@
         "Jellyfin.Plugin.JellyfinEnhanced/js/locales/ (32 files)"
       ],
       "status": "ported",
-      "rewriteCommits": [],
+      "rewriteCommits": [
+        "8bd5a6716c24c58fd874d25ebab3b4b2bcec20d6"
+      ],
       "notes": "Applied as is (git show c358aca2 | git apply, clean): the 32 locale files under Jellyfin.Plugin.JellyfinEnhanced/js/locales/ are byte-identical to upstream's at c358aca2. It only adds jellyseerr_toast_4k_requested and jellyseerr_err_4k_failed to each language: they are the 4K request toasts of upstream's Seerr request-flow commit 616ed621, deferred here (it changes a service-factory contract line), so this tree's en.json does not have them yet and nothing reads them; they wait like the other keys of deferred ports. No value changes or goes, so no poster caption changes."
     },
     {
@@ -7750,7 +7818,9 @@
         "tests/frontend/requests/requests-page-container.test.mjs"
       ],
       "status": "ported",
-      "rewriteCommits": [],
+      "rewriteCommits": [
+        "fee504bb38a403e74aa9282af5ca864f0da349e1"
+      ],
       "unmappedPaths": [
         "Jellyfin.Plugin.JellyfinEnhanced/js/component-groups.json",
         "Jellyfin.Plugin.JellyfinEnhanced/js/component-scripts.json",
@@ -7787,7 +7857,9 @@
         "tests/frontend/core/core-themer.test.mjs"
       ],
       "status": "ported",
-      "rewriteCommits": [],
+      "rewriteCommits": [
+        "20d45e0fc7fedb9f532fbdc5129c6cc8f97fe661"
+      ],
       "unmappedPaths": [
         "Jellyfin.Plugin.JellyfinEnhanced/js/component-groups.json",
         "Jellyfin.Plugin.JellyfinEnhanced/js/component-scripts.json",
@@ -7815,7 +7887,9 @@
         ".github/workflows/scorecards.yml"
       ],
       "status": "ported",
-      "rewriteCommits": [],
+      "rewriteCommits": [
+        "57bac09e650dab86af51f651df3cc85bb3531a91"
+      ],
       "notes": "Applied as is: the same pinned action updates in codeql.yml and scorecards.yml."
     },
     {
@@ -7839,7 +7913,9 @@
         "Jellyfin.Plugin.JellyfinEnhanced/js/locales/ (32 files)"
       ],
       "status": "ported",
-      "rewriteCommits": [],
+      "rewriteCommits": [
+        "e4faec85bde3ed6061f19b38fb03ec0421aecd83"
+      ],
       "notes": "Applied as is: the seven keys it adds to the 32 locales (catchup_hint_touch, common_refresh, common_show_more, common_show_less, activity_all_users, activity_direct_stream, activity_direct_play) are this tree's since the c930a60b port. No server-drawn caption changes."
     },
     {
@@ -7861,7 +7937,9 @@
         "Jellyfin.Plugin.JellyfinEnhanced/js/extras/active-streams.js"
       ],
       "status": "ported",
-      "rewriteCommits": [],
+      "rewriteCommits": [
+        "5ed241b6c370367f8226e320146c6ac3057099a4"
+      ],
       "notes": "Ported: the Active Streams panel labels a DirectStream session Direct Stream (translated, activity_direct_stream) with upstream's je-as-badge-stream colours. This tree's badges come from the exported sessionBadges(session), which now takes the panel's translate function as an optional second argument (it falls back to the English label). Upstream has no test; added one in chrome-streams.test.mjs."
     },
     {
@@ -7901,7 +7979,9 @@
         "tests/frontend/features/features-leavingsoon-overview.test.mjs"
       ],
       "status": "ported",
-      "rewriteCommits": [],
+      "rewriteCommits": [
+        "4eb87eb20fcc384b7c789dca15bedae324ffc402"
+      ],
       "unmappedPaths": [
         "Jellyfin.Plugin.JellyfinEnhanced/Controllers/ReclaimerrController.cs",
         "Jellyfin.Plugin.JellyfinEnhanced/Services/ReclaimerrOverview.cs",
@@ -7929,7 +8009,9 @@
         "tests/frontend/regressions/history-recent-regressions.test.mjs"
       ],
       "status": "ported",
-      "rewriteCommits": [],
+      "rewriteCommits": [
+        "b338eb32d3130ef72b7679d91461ee9d72659429"
+      ],
       "notes": "The history test's change applied as is: renderPage skips an identical render here too (it came with c930a60b), so each render now changes the title. The tests/browser/flows.spec.cjs hunk (the advanced request options list only servers of the request's 4K mode) follows 616ed621's Seerr server filter, which this sync defers to its contract side branch; it goes with that port."
     },
     {
@@ -7976,7 +8058,9 @@
         "tests/frontend/fixtures/plugin-configuration.json"
       ],
       "status": "ported",
-      "rewriteCommits": [],
+      "rewriteCommits": [
+        "73ab727db432340026c4b9d50c25653bd0fa8a1d"
+      ],
       "notes": "SeerrAllowedTagExclusions is in Shared/Parental/ParentalTagDecision.cs and the filter change in Shared/Parental/SeerrParentalFilter.cs, both as upstream; the property and its admin control (client/src/admin/config/sections/seerr.ts) as upstream, the control's text adding what an invalid line does here. Not ported, because this tree's settings page saves the whole configuration with Save and has no settings patch route or autosave (upstream 7d80e3b2, deferred): the PluginConfigurationPatch check that refuses an invalid pattern (this tree's patch endpoint saves only Media Tags settings, so it would never see the field), the JE_HELD line of 42-autosave.js, ApiMediaTagsPageTests' InvalidSeerrPatternsRejectTheWholeSettingsChange and the Apply test in features-admin-config-apply.test.mjs; they go with 7d80e3b2. Here an invalid pattern is saved, and the filter ignores every pattern and logs the line once a minute, as upstream does when a pattern times out; seerr-features.md says Save and that behaviour instead of Apply and the refusal. The round-trip test covers the control through upstream's fixture additions. ApiSeerrTests gains upstream 1764418f's NewController fixture helper (that commit is not ported here). config-flag-groups.json regenerated (the same four lines as upstream); coverage-matrix.md's sentence placed by hand. The control joins the What's New lexical index in client/src/admin/config/sections-entry.ts and tests/fixtures/admin-config-baseline.json (rendered ids, schema ids, collected defaults), as earlier settings did."
     },
     {
@@ -8001,7 +8085,9 @@
         "Jellyfin.Plugin.JellyfinEnhanced/js/jellyseerr/moreinfo/more-info-modal-styles.js"
       ],
       "status": "ported",
-      "rewriteCommits": [],
+      "rewriteCommits": [
+        "526770d6feaef99838c34333478e3e86014d1a60"
+      ],
       "notes": "Dates: upstream's formatFactDate is the existing longDate helper (details/domain/dates.ts), which now takes a locale. render-entry passes JE.core.mediaLanguage.uiLocale() (or undefined, the browser's own locale), and longDate falls back to en-US when the locale cannot format, as upstream's catch does. It keeps its calendar-day handling: TMDB dates are read as UTC days, and a value that is not a date is left out. The CSS (stat rows that keep long labels and values apart, stacked rows and start-aligned values and providers on the TV layout) is as upstream's, in more-info.css. Tests: upstream has none. New: pages-seerr-details-moreinfo.test.mjs \"facts panel dates are written in the UI language, and in English when that language cannot format\" (German and French UI, an unusable locale). The existing date-only test now names en-US as the UI language, so the machine's locale cannot change its result. This commit landed after 412f7c72 in this run, although upstream made it first."
     },
     {
@@ -8029,7 +8115,9 @@
         "tests/frontend/core-no-regexp-lookbehind.test.mjs"
       ],
       "status": "ported",
-      "rewriteCommits": [],
+      "rewriteCommits": [
+        "5524d4c94a7f13982ff25fe35fd868ea9b2dde28"
+      ],
       "notes": "The same three pattern rewrites, in client/src/features/media-tags/types/quality/quality-rules.ts (codecTitle, RELEASE_GROUP and its $1 replacement) and types/language/media-language.ts (the AD pattern); their comments sit on existing lines, as both files are at their size-ratchet baseline. Not ported: the 42-autosave.js JE_HELD change, since this tree's page has no autosave (upstream 7d80e3b2, deferred), and the JE_HELD half of the new test. The test is tests/frontend/core/core-no-regexp-lookbehind.test.mjs and reads the build outputs, min/ included, since those are what the browser runs here."
     },
     {
@@ -8051,7 +8139,9 @@
         "docs/getting-started/compatibility.md"
       ],
       "status": "ported",
-      "rewriteCommits": [],
+      "rewriteCommits": [
+        "345fdb110678a5aad5703ed47f3fa450b605db3a"
+      ],
       "notes": "Applied as is; it holds here too: scripts/client-build.mjs builds the client for es2020, so optional chaining and nullish coalescing reach the browser unchanged."
     },
     {
@@ -8125,7 +8215,9 @@
         "docs/other/other-features.md"
       ],
       "status": "ported",
-      "rewriteCommits": [],
+      "rewriteCommits": [
+        "f05f8473d6250849c2a8ceb4374b37a6eea7ea56"
+      ],
       "notes": "As upstream, at the rewrite's paths: the admin description (client/src/admin/config/sections/display.ts), the usage card's fallback limit before the API reports one (client/src/admin/config/page/service-status.ts, 1,000), the service's doc comment (Features/DetailsProviders/Services/DoesTheDogDieService.cs) and docs/other/other-features.md. Difference: docs/other/other-settings.md also said 5,000 and upstream left it as it was; it now says 1,000 too. Tests: upstream has none. New: tests/frontend/admin/config/admin-config-ddd-usage.test.mjs, where the card assumes 1,000 until the API reports a limit and then shows the reported one. The first test failed before the change."
     },
     {
@@ -8152,7 +8244,9 @@
         "tests/frontend/core/core-theme.test.mjs"
       ],
       "status": "ported",
-      "rewriteCommits": [],
+      "rewriteCommits": [
+        "3ef733105f7fa15a10982ef1c168b0caa43173e7"
+      ],
       "notes": "The rewrite had already fixed the bug its own way (f8601ccc9): it kept the user's CSS and put its import in a marked block ahead of it. Upstream's approach replaces that, at client/src/features/chrome/theme-selector.ts: the leading-statement reader (HEAD_ITEM, COLOR_IMPORT and TRAILING_COMMENT, copied as is), themeIn (upstream's getCurrentTheme) and withTheme, which put the colour import after the last leading import or statement and recognise older and hand-written colour imports. setTheme reads storage directly and changes nothing when that read fails. Difference: a value written by this tree's selector, with its marked block, is still read as that theme, and the block's two marker comments are removed along with the import. Tests: upstream's five core-theme tests are appended as is. The rewrite's own block test now expects upstream's format (the bare import line first, then the user's CSS) and also checks that a marked-block value is taken over. Docs as upstream."
     },
     {
@@ -8181,7 +8275,9 @@
         "tests/frontend/features/features-content-warnings.test.mjs"
       ],
       "status": "ported",
-      "rewriteCommits": [],
+      "rewriteCommits": [
+        "405113841c691d6613e3e85decbeab30d541f157"
+      ],
       "notes": "As upstream, at the rewrite's paths: UserConfiguration.ContentWarningsExpanded (the wire contracts were regenerated), the contentWarningsExpanded default in client/src/features/settings/defaults.ts, and the section in client/src/features/details-providers/doesthedogdie.ts, which starts closed unless the user last left it open and saves each change to settings.json. Difference: the toggle saves only while the account that saw the section is still signed in (the module's owner key, as the reviews section does), so a section left open does not write into another account's settings. Tests: upstream's features-content-warnings.test.mjs, moved to tests/frontend/features/details-providers/, plus one for the account check. Docs as upstream."
     },
     {
@@ -8201,7 +8297,9 @@
         "tests/docs/production-inventory.json"
       ],
       "status": "ported",
-      "rewriteCommits": [],
+      "rewriteCommits": [
+        "405113841c691d6613e3e85decbeab30d541f157"
+      ],
       "with": "9cb01809e5007963f50718521898038869f07d33",
       "notes": "Upstream's bot regenerating its production inventory for 9cb01809. This tree's tests/docs/production-inventory.json is generated (je12 regen) in that entry's commit, with the same changes: the user setting ContentWarningsExpanded and doesthedogdie.js's \"settings.json\" literal (this tree's counts: configuration properties 814 to 815, storage references 101 to 102)."
     },
@@ -8230,7 +8328,9 @@
         "tests/frontend/features/features-admin-tags-page-overview-layout.test.mjs"
       ],
       "status": "ported",
-      "rewriteCommits": [],
+      "rewriteCommits": [
+        "84f533974cb542e6f333b623e5434c1d84d8ad18"
+      ],
       "unmappedPaths": [
         "Jellyfin.Plugin.JellyfinEnhanced/js/enhanced/admintags/admin-tags.css"
       ],
@@ -8374,7 +8474,9 @@
         "tests/runner/mutations.py"
       ],
       "status": "ported",
-      "rewriteCommits": [],
+      "rewriteCommits": [
+        "5e7069f93fdbbf0f24fabe8cc478a35e2db0da7c"
+      ],
       "unmappedPaths": [
         "Jellyfin.Plugin.JellyfinEnhanced/Controllers/JellyfinEnhancedController.cs",
         "Jellyfin.Plugin.JellyfinEnhanced/Controllers/ReclaimerrController.cs",
@@ -8415,7 +8517,9 @@
         "docs/seerr/seerr-features.md"
       ],
       "status": "ported",
-      "rewriteCommits": [],
+      "rewriteCommits": [
+        "e5c3e8d76a041f48a4b4e5797a37a4161635a5c5"
+      ],
       "notes": "Ported into client/src/features/seerr/core/search.ts (cycleSearchMode, resetSearchMode, searchMode in place of isJellyseerrOnlyMode), ui/results.ts (icon source, alt, tooltips and is-filter-active by mode), contract.ts (SeerrSearchMode type; updateJellyseerrIcon takes the mode), ui/main.css (upstream's two rules), en.json (upstream's three keys added and jellyseerr_icon_active_filter_tooltip removed, other locales untouched as upstream), Features/Platform/Services/CdnAssetService.cs (svg/jellyfin.svg after svg/seerr.svg) and docs/seerr/seerr-features.md (upstream's hunks). Differences: resetSearchMode keeps this tree's owned-class restore (restoreNativeResults puts back only the sections and placeholder the Seerr-only mode hid or moved, so a section the host hid stays hidden) instead of upstream's removal of every .section-hidden on the page; the heading's text node was already replaced alone here, so upstream's refresh-button fix needed no change; the mode-to-key maps (NEXT_SEARCH_MODE, SEARCH_MODE_TOASTS, MODE_TOOLTIPS) are module constants. Upstream added no test: tests/frontend/requests/seerr-search-modes.test.mjs follows its follow-up eeb0ae82's features-seerr-search-modes.test.mjs on this tree's harness, without that commit's late-row check, and seerr-search-filter.test.mjs's explicit-toggle test now presses three times to return to mixed results. Both recorded failing before the change."
     },
     {
@@ -8442,7 +8546,9 @@
         "tests/frontend/features/features-seerr-search-modes.test.mjs"
       ],
       "status": "ported",
-      "rewriteCommits": [],
+      "rewriteCommits": [
+        "6588c7f38163e9f2f14dd5473cd3917edb9cbd73"
+      ],
       "notes": "Ported into client/src/features/seerr/core/search.ts (cycleSearchMode toggles je-search-seerr and je-search-library on #searchPage; resetSearchMode removes both; hiddenSections, the placeholder, the row move and restoreNativeResults are gone), ui/results.ts (isNoResultsMessageShown no longer counts section-hidden and looks past je-search-seerr by lifting the class for the computed-style read; the reposition observer watches childList only, so the class change does not re-run it) and ui/main.css (upstream's je-search-seerr rule added, .section-hidden removed). Upstream's features-seerr-search-modes.test.mjs is in tests/frontend/requests/seerr-search-modes.test.mjs (added with 8abc9132 from this commit's test); this commit adds its late-row check, a check that the Seerr row stays where the results put it, and a test that a row rendered in Seerr-only mode still finds Jellyfin's own empty message. seerr-search-filter.test.mjs now checks the page class and computed visibility instead of section-hidden, its host-hidden section uses Jellyfin's .hide class, its explicit-toggle test checks that no row moves, and 'removed row is not resurrected' drops the placeholder from its name. All recorded failing before the change. Difference: resetSearchMode clears both classes even when the mode is already 'all' (upstream returns early); it has no other state to keep."
     },
     {
@@ -8547,7 +8653,9 @@
         "docs/seerr/seerr-features.md"
       ],
       "status": "ported",
-      "rewriteCommits": [],
+      "rewriteCommits": [
+        "9f460699f679e84553345f95a8d7806b8d975050"
+      ],
       "notes": "Ported into client/src/features/seerr/core/ui/results.ts: loadLibraryIcon reads /JellyfinEnhanced/BrandingStatus through the core API (JE.core.api.plugin, one attempt) and, when icon-transparent.png is uploaded, fetches /JellyfinEnhanced/BrandingImage with the MediaBrowser auth header and shows it from a blob URL; otherwise, or on any failure, the icon pack's Jellyfin logo. Loaded once and applied to the icon if it is in library-only mode when the load finishes, as upstream. docs/seerr/seerr-features.md: upstream's hunk. Differences: the load starts once the modes can be cycled (server active and account linked) rather than on the first icon update, so an unlinked or disconnected viewer makes no branding requests; an account change (possibly on another server, with its own branding) revokes the blob URL and loads again, and a load from before the change is revoked instead of shown (the leak guard's L6 wants a revoke beside createObjectURL, and upstream never revokes). Tests in tests/frontend/requests/seerr-search-modes.test.mjs (upstream added none): the branding icon shown and loaded once with the auth header, the Jellyfin logo without one or on failure, and the release and reload on an account change. Recorded failing before the change (the account-change test with the loader alone)."
     },
     {
@@ -8594,6 +8702,30 @@
       ],
       "status": "pending",
       "rewriteCommits": []
+    },
+    {
+      "sha": "7e9612eea7ee61e08fbae3585b24aa5bebe6226c",
+      "date": "2026-12-21T16:17:43+07:00",
+      "subject": "chore(ci)(deps): bump the github-actions group with 4 updates (#1179)",
+      "class": "deps",
+      "features": [],
+      "issues": [
+        "#1179"
+      ],
+      "release": null,
+      "size": {
+        "files": 3,
+        "insertions": 4,
+        "deletions": 4
+      },
+      "paths": [
+        ".github/workflows/codeql.yml",
+        ".github/workflows/scorecards.yml",
+        ".github/workflows/security-scan.yml"
+      ],
+      "status": "ported",
+      "rewriteCommits": [],
+      "notes": "Applied as is: the same four pins (codeql-action init, analyze and upload-sarif 4.39.6 to 4.39.7, trufflehog 3.100.1 to 3.100.2) in .github/workflows/codeql.yml, scorecards.yml and security-scan.yml, which this tree shares with upstream. The ledger row was appended by upstream_sync.py update during this run."
     }
   ]
 }
