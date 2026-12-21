@@ -7306,11 +7306,13 @@
         "Jellyfin.Plugin.JellyfinEnhanced/Controllers/JellyfinEnhancedController.cs",
         "tests/frontend/features/features-arr-search-manage.test.mjs"
       ],
-      "status": "pending",
+      "status": "deferred",
       "rewriteCommits": [],
       "unmappedPaths": [
         "Jellyfin.Plugin.JellyfinEnhanced/Controllers/JellyfinEnhancedController.cs"
-      ]
+      ],
+      "reason": "The fix reads the caller's admin status in GetRequests' catch (Features/Downloads/JeDownloadsController.Requests.cs, the 502 requests_fetch_failed body), which changes GetRequests' existing line in tests/backend/Architecture/auth-helper-calls.snapshot.json ({IsAdminUser 3} to 4). A changed contract line needs the maintainer, so it is built on branch sync/contract-197e9916 from the landed main line. Its other half (three arr-search test stubs, CodeQL) belongs to deferred 05e8b337's tests, which this tree does not have.",
+      "needs": "A maintainer's review of branch sync/contract-197e9916: the port (a test, failing before, that a non-admin's 502 body omits the exception text and an admin's keeps it) with the changed snapshot line GetRequests {IsAdminUser 4, User 2, UserHelper.GetCurrentUserId 2}. Accepted, that branch lands and marks this entry ported."
     },
     {
       "sha": "87c20b8c4bda6debfb1ef9e45624ff3044b0c853",
