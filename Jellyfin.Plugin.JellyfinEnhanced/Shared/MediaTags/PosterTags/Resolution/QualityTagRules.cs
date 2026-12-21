@@ -128,7 +128,7 @@ namespace Jellyfin.Plugin.JellyfinEnhanced.Shared.MediaTags.PosterTags.Resolutio
         /// <summary>One video stream's dynamic range, Dolby Vision base layer and known-SDR flag.</summary>
         internal readonly record struct RangeFacts(string? Range, string? Base, bool Sdr);
 
-        // Jellyfin VideoRangeType names (both targets), lowercased; mirrors RANGE_TYPES in qualitytags.js.
+        // Jellyfin VideoRangeType names, lowercased; mirrors RANGE_TYPES in qualitytags.js.
         private static readonly Dictionary<string, RangeFacts> RangeTypes = new(StringComparer.Ordinal)
         {
             ["sdr"] = new(null, null, true),

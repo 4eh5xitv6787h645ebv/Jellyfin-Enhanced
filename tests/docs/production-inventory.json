@@ -850,10 +850,6 @@
       "category": "Infrastructure"
     },
     {
-      "path": "Jellyfin.Plugin.JellyfinEnhanced/Infrastructure/Extensions/UserManagerExtensions.cs",
-      "category": "Infrastructure"
-    },
-    {
       "path": "Jellyfin.Plugin.JellyfinEnhanced/Infrastructure/Hosting/EventConsumerRegistration.cs",
       "category": "Infrastructure"
     },
@@ -11299,10 +11295,6 @@
       "file": "Jellyfin.Plugin.JellyfinEnhanced/Shared/HiddenContent/HiddenContentResponseFilter.cs"
     },
     {
-      "literal": "https://raw.githubusercontent.com/n00bcodr/jellyfin-plugins/main/manifest.json",
-      "file": "Jellyfin.Plugin.JellyfinEnhanced/Shared/Host/HostCompatibilityService.cs"
-    },
-    {
       "literal": "maintenance-state.json",
       "file": "Jellyfin.Plugin.JellyfinEnhanced/Shared/Maintenance/MaintenanceModeService.cs"
     },
@@ -11621,10 +11613,10 @@
   ],
   "counts": {
     "build_targets": 1,
-    "files": 577,
+    "files": 576,
     "routes": 233,
     "configuration_properties": 815,
-    "storage_references": 102,
+    "storage_references": 101,
     "scheduled_tasks": 17,
     "locales": 33
   }

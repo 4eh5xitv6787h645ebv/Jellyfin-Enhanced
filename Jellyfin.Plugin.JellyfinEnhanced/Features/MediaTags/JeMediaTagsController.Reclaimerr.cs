@@ -243,7 +243,7 @@ namespace Jellyfin.Plugin.JellyfinEnhanced.Features.MediaTags
             if (config == null || !LeavingSoonSources.UsesReclaimerr(config) || !LeavingSoonSources.ApiConfigured(config)) return BadRequest(new { error = ReclaimerrSetUpFirst });
             try
             {
-                var users = _userManager.GetAllUsers().ToDictionary(u => u.Id, u => u.Username);
+                var users = _userManager.GetUsers().ToDictionary(u => u.Id, u => u.Username);
                 var result = await reclaimerr.ImportUsersAsync(config, users, request?.Permissions ?? Array.Empty<string>(), request?.Pages ?? Array.Empty<string>(), token).ConfigureAwait(false);
                 return Ok(new { created = result.Created, alreadyLinked = result.AlreadyLinked, needsReview = result.NeedsReview, skipped = result.Skipped });
             }
@@ -280,7 +280,7 @@ namespace Jellyfin.Plugin.JellyfinEnhanced.Features.MediaTags
             if (config == null || !LeavingSoonSources.UsesReclaimerr(config) || !LeavingSoonSources.ApiConfigured(config)) return BadRequest(new { error = ReclaimerrSetUpFirst });
             try
             {
-                var users = _userManager.GetAllUsers().Select(u => (u.Id, u.Username, u.HasPermission(Jellyfin.Database.Implementations.Enums.PermissionKind.IsAdministrator))).ToList();
+                var users = _userManager.GetUsers().Select(u => (u.Id, u.Username, u.HasPermission(Jellyfin.Database.Implementations.Enums.PermissionKind.IsAdministrator))).ToList();
                 return Ok(await reclaimerr.AuditUsersAsync(config, users, token).ConfigureAwait(false));
             }
             catch (OperationCanceledException) when (HttpContext.RequestAborted.IsCancellationRequested)

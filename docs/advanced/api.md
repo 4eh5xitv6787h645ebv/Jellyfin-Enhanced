@@ -63,7 +63,6 @@ curl -H "Authorization: MediaBrowser Token=\"$TOKEN\"" "$JE_URL/version"
 
     Use `Authorization: MediaBrowser Token="…"` on Jellyfin 12. Acceptance of legacy headers such as `X-Emby-Token` and `X-Emby-Authorization` is controlled by Jellyfin Server. Jellyfin 12 disables legacy authorization by default. JE does not require different header names for different features.
 
-    Install the JE artifact built for your Jellyfin version; shared controller source does not guarantee identical host serialization.
 
 ### As a normal user
 
@@ -1604,7 +1603,7 @@ Neither configuration endpoint exposes provider API keys. `TmdbEnabled` and `Mdb
 
 Private configuration is `no-store`. Admin fields are strings `SonarrUrl`, `RadarrUrl`, `BazarrUrl`, `SonarrUrlMappings`, `RadarrUrlMappings`, `BazarrUrlMappings`, `ShokoUrl`, `ShokoUrlMappings`; arrays `SonarrInstances`, `RadarrInstances` of `{Name,Url,UrlMappings,Enabled}` and `CustomTagRuleSources` of `{Id,Match,Value}` (what each Custom tag rule matches); and booleans `SonarrInstancesCorrupt`, `RadarrInstancesCorrupt`. This is selected link configuration and diagnostics, rather than the complete saved model. The separate admin `jellyseerr/settings/{type}` endpoint can return upstream API keys.
 
-Host compatibility returns `{builtFor,hostTarget,hostVersion,pluginVersion,mismatch,expectedAsset,manifestUrl,message}`. It diagnoses an installed artifact targeting a different Jellyfin version; no feature toggle is required. On Jellyfin 13 and newer, `hostTarget` is `unsupported`, `mismatch` is true and `expectedAsset` is absent, because no build of the release supports that host.
+Host compatibility returns `{builtFor,hostVersion,pluginVersion,unsupported,stale,message}`. `unsupported` is true on Jellyfin 13 and newer, `stale` is true when the plugin file on disk was replaced after Jellyfin loaded it, and `message` is null when neither applies. No feature toggle is required.
 
 ### Static-resource limits and caching
 

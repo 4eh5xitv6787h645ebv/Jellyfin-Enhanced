@@ -4153,7 +4153,6 @@ html:not(.layout-tv) .jellyseerr-sort-menu .jellyseerr-menu-clear { flex: 1 1 au
           headers: {
             "X-Jellyfin-User-Id": api.getCurrentUserId(),
             Authorization: `MediaBrowser Token="${token}"`,
-            "X-Emby-Token": token,
             Accept: "application/json"
           },
           ...signal ? { signal } : {}
@@ -4214,7 +4213,7 @@ html:not(.layout-tv) .jellyseerr-sort-menu .jellyseerr-menu-clear { flex: 1 1 au
   var POLL_MS = 100;
   var VISIBLE_DETAIL = ".itemDetailPage:not(.hide)";
   function detailAnchor(page) {
-    return page.querySelector(".detailPageContent") ?? page.querySelector(".detailPageSecondaryContainer") ?? page;
+    return page.querySelector(".detailPageSecondaryContainer") ?? page;
   }
   function createPageReady(JE) {
     let sequence = 0;

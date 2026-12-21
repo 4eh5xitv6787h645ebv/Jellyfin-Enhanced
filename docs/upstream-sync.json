@@ -8240,7 +8240,7 @@
       "sha": "7e106f04ae7bd031c11db3d1a72edfb1b5956d8d",
       "date": "2026-12-20T09:27:56+07:00",
       "subject": "Drop Jellyfin 10.11 support (#1170)",
-      "class": "unclassified",
+      "class": "ci",
       "features": [
         "activity",
         "admin",
@@ -8373,7 +8373,7 @@
         "tests/runner/coverage.py",
         "tests/runner/mutations.py"
       ],
-      "status": "pending",
+      "status": "ported",
       "rewriteCommits": [],
       "unmappedPaths": [
         "Jellyfin.Plugin.JellyfinEnhanced/Controllers/JellyfinEnhancedController.cs",
@@ -8385,7 +8385,8 @@
         "Jellyfin.Plugin.JellyfinEnhanced/packages.jf10.lock.json",
         "Jellyfin.Plugin.JellyfinEnhanced/packages.jf12.lock.json",
         "Jellyfin.Plugin.JellyfinEnhanced/packages.lock.json"
-      ]
+      ],
+      "notes": "This tree never had a Jellyfin 10.11 build, so the build-side half has no meaning here: the jf10 target and its #error checks, packages.jf10.lock.json, the lock-file rename (this csproj keeps packages.$(JellyfinTarget).lock.json and still accepts -p:JellyfinTarget=jf12 for its gates and lab tools), the CI jobs, the test runners (tests/run.py, tests/host, tests/runner, tests/inventory), JE.Tests.csproj, the poster harnesses' JellyfinTarget property and the tests/docs records; their jf12-only form here predates this commit. The source #if JF12 branches were already gone. Ported: HostCompatibilityService as upstream (unsupported means Jellyfin 13 and newer, no host target, expected asset or manifest URL; BuiltFor becomes a const), in Shared/Host. Difference: the rewrite also called hosts older than 12 unsupported with an upgrade message; a jf12 (.NET 10) build cannot load on those, so that branch is dropped with upstream's. GET host-compat answers {builtFor,hostVersion,pluginVersion,unsupported,stale,message} (route and authorization unchanged); the startup and plugin-load log lines say UNSUPPORTED JELLYFIN VERSION; the admin banner (template client/html/admin-config/configPage.html and page/whats-new.ts) drops the install row and its asset and manifest link, and its title says \"This Jellyfin version is not supported yet\". The Custom Tabs hint no longer checks for Jellyfin 12 (plugins.ts isJellyfin12 removed). The client drops the legacy X-Emby-Token and X-MediaBrowser-Token headers everywhere it still sent them (host api, avatar helper, branding, release dates, pause screen, Seerr ratings and discovery) and the .detailPageContent fallback (Seerr details rows and discovery). The Infrastructure GetAllUsers forwarder is removed and its callers use IUserManager.GetUsers(); their now-unused usings stay, as upstream left them. Comments that named 10.11 follow upstream's wording. ArrProgressService, UserIdentityCache, UserLookupMemo and arr/progress/arrival.js are not in this tree, and the rewrite's LeavingSoonService already read PrimaryVersionId as a Guid. Tests: upstream's admin host-compat test (at tests/frontend/admin/config/) and its CoreHostCompatibilityTests as is; the core, history-middle and downloads-regressions header assertions now check the Authorization header; the discovery-boundaries fixture uses Jellyfin 12's .detailPageSecondaryContainer; backend tests lose their NET9_0 branches. tests/fixtures/admin-config-baseline.json drops the three banner ids upstream removed. Docs: upstream's hunks where the rewrite's text matched; README, CONTRIBUTING, api.md, community-analytics.md and parts of installation.md had already been reworded for a jf12-only tree and keep that text; troubleshooting.md's unsupported-version section takes upstream's text; project-structure.md describes the new service and drops the forwarder."
     },
     {
       "sha": "8abc91324284801cbf84b7c25ebc0c1024129acd",

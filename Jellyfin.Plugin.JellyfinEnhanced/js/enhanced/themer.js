@@ -303,7 +303,7 @@
             secondaryBg: null,
             secondaryBgFallback: "rgba(0,0,0,0.2)",
             primaryAccent: "--jf-palette-primary-main",
-            // Jellyfin 12's own palette; absent on 10.11
+            // Jellyfin 12's own palette
             primaryAccentFallback: "#00A4DC",
             textColor: null,
             // not the palette's: Jellyfin 12's light schemes make it dark, on JE's dark panels

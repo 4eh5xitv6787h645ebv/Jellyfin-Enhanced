@@ -16,7 +16,7 @@ export function installTrackControls(context: PlayerContext, cycleTrackMenu: (se
     // Tracks are switched through the server's remote-control channel:
     // POST /Sessions/{id}/Command with SetAudioStreamIndex / SetSubtitleStreamIndex.
     // The web client routes both commands straight into its internal
-    // playbackManager (serverNotifications.js in both jellyfin-web 10.11 and 12,
+    // playbackManager (serverNotifications.js in jellyfin-web,
     // with Index -1 meaning "subtitles off"), so no action sheet ever opens.
     // The hardened OSD menu cycle above remains the fallback for an unmoved
     // surface when the session cannot be resolved or the command fails.
