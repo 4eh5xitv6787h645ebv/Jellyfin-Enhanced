@@ -6785,8 +6785,9 @@
         "Jellyfin.Plugin.JellyfinEnhanced/Configuration/configPage.html",
         "tests/frontend/features/features-admin-config-schema.test.mjs"
       ],
-      "status": "pending",
-      "rewriteCommits": []
+      "status": "ported",
+      "rewriteCommits": [],
+      "notes": "keepOneLiveCopy runs first in client/src/admin/config/startup.ts (beginStartup); the page source client/html/admin-config/configPage.html gets data-je-config-page. The held content stays on the element (jeParked), so either copy's script can bring its own back. Upstream's test reads the key with a fetch stub here."
     },
     {
       "sha": "ab096caf1d997a9baa9d954c19e09fbd6ecab81e",

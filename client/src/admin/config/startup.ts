@@ -76,11 +76,44 @@ function addCurrent(id: string, create: () => HTMLElement): void {
     document.head.appendChild(element);
 }
 
+/** A copy of this page, holding its content aside while another copy is the live one. */
+type PageCopy = HTMLElement & { jeParked?: DocumentFragment | null };
+
 /**
- * The page's first script: CDN route, the asset cache key, then stylesheet, icon font and the start of the engine
+ * jellyfin-web keeps up to three views, so an earlier copy of this page can still be in the document (opening it at a
+ * second address does that). Every id would then exist twice and lookups would hit the hidden copy: no new layout,
+ * and Save did nothing. Only one copy keeps its content; the others are set aside until jellyfin-web shows them
+ * again. The page elements themselves stay, as jellyfin-web removes them itself. The held content is kept on the
+ * element, so the script of whichever copy is shown can bring its own back.
+ */
+function keepOneLiveCopy(): void {
+    const copies = document.querySelectorAll<PageCopy>('[data-je-config-page]');
+    const mine = copies[copies.length - 1];
+    if (!mine) return;
+    const park = (copy: PageCopy): void => {
+        if (copy.jeParked) return;
+        const held = document.createDocumentFragment();
+        while (copy.firstChild) held.appendChild(copy.firstChild);
+        copy.jeParked = held;
+        copy.removeAttribute('id');
+    };
+    const show = (): void => {
+        document.querySelectorAll<PageCopy>('[data-je-config-page]').forEach(copy => { if (copy !== mine) park(copy); });
+        if (!mine.jeParked) return;
+        mine.id = 'JellyfinEnhancedPage';
+        mine.appendChild(mine.jeParked);
+        mine.jeParked = null;
+    };
+    show();
+    mine.addEventListener('viewbeforeshow', show);
+}
+
+/**
+ * The page's first script: one live copy of the page, CDN route, the asset cache key, then stylesheet, icon font and the start of the engine
  * load. The page script waits for that load, so nothing here blocks the main thread while the view is being inserted.
  */
 export function beginStartup(): void {
+    keepOneLiveCopy();
     const client = apiClient();
 
     // Every external CDN asset this page used to load directly is served from the plugin's own route.

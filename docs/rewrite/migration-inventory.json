@@ -1731,7 +1731,7 @@
       "source": "client/src/admin/config/startup-entry.ts",
       "template": "client/html/admin-config/configPage.html",
       "manifest": "client/html-entries/admin-config.json",
-      "sha256": "414552d420f6caeffb0e77fb789f1481acae4bbb30c391e1134e73e71c70a609"
+      "sha256": "b7012f932966e972d5e6f1252c50de55e8d16ce566d26f2fe93cc87b4ad08f47"
     },
     {
       "path": "Configuration/configPage.html",
