@@ -654,6 +654,10 @@
       "category": "Features"
     },
     {
+      "path": "Jellyfin.Plugin.JellyfinEnhanced/Features/Platform/Tasks/FeatureTaskTriggers.cs",
+      "category": "Features"
+    },
+    {
       "path": "Jellyfin.Plugin.JellyfinEnhanced/Features/Platform/Tasks/RefreshCdnAssetsTask.cs",
       "category": "Features"
     },
@@ -11575,7 +11579,7 @@
   ],
   "counts": {
     "build_targets": 1,
-    "files": 573,
+    "files": 574,
     "routes": 232,
     "configuration_properties": 813,
     "storage_references": 101,

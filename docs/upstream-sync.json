@@ -7428,11 +7428,12 @@
         "tests/backend/ScheduledTasks/FeatureTaskTriggersTests.cs",
         "tests/backend/ScheduledTasks/TaskVisibilityTests.cs"
       ],
-      "status": "pending",
+      "status": "ported",
       "rewriteCommits": [],
       "unmappedPaths": [
         "Jellyfin.Plugin.JellyfinEnhanced/ScheduledTasks/FeatureTaskTriggers.cs"
-      ]
+      ],
+      "notes": "The 14 feature-gated tasks (Features/<F>/Tasks/) report IsEnabled => !IsHidden, as upstream (Refresh Leaving Soon Tags follows its source, like its IsHidden). Upstream's ScheduledTasks/FeatureTaskTriggers.cs is Features/Platform/Tasks/FeatureTaskTriggers.cs here, namespace Features.Platform.Tasks (not a task type, so FolderNamespaceTests applies); Features/Platform/Services/StartupService.cs attaches it after EnsureScriptInjected. Tests: TaskVisibilityTests as upstream (14 cases failing before, passing after); upstream's FeatureTaskTriggersTests in tests/backend/ScheduledTasks/ (with the Platform.Tasks using) needs the new type, so it was run before the fix with the ConfigurationChanged subscription removed (fails: ReloadTriggerEvents never called) and passes with it."
     },
     {
       "sha": "3d8cadecca9dd19dd7ad2b6819a73a708aab4350",

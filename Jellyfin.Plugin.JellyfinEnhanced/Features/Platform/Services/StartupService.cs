@@ -14,6 +14,7 @@ using Jellyfin.Plugin.JellyfinEnhanced.Features.MediaTags.Services;
 using Jellyfin.Plugin.JellyfinEnhanced.Features.Seerr.Services;
 using Jellyfin.Plugin.JellyfinEnhanced.Shared.Host;
 using Jellyfin.Plugin.JellyfinEnhanced.Features.Platform.Services;
+using Jellyfin.Plugin.JellyfinEnhanced.Features.Platform.Tasks;
 
 namespace Jellyfin.Plugin.JellyfinEnhanced.Services
 {
@@ -75,6 +76,7 @@ namespace Jellyfin.Plugin.JellyfinEnhanced.Services
                     _logger.Warning($"STALE PLUGIN BUILD: {_hostCompatibility.GetCompatibilityMessage(isStale)}");
                 }
                 EnsureScriptInjected();
+                if (JellyfinEnhanced.Instance is { } plugin) FeatureTaskTriggers.Attach(_taskManager, plugin);
 
                 // Diffs the config page's settings against the previous startup's
                 // snapshot to auto-detect new ones for the What's New banner.
