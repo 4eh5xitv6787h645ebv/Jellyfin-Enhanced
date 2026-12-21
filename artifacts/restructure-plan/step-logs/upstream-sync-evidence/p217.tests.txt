@@ -1,0 +1,4 @@
+# je12 test --only runs of 2026-12-21 (branch sync/auto-20261221-1056) for fix(discovery): move along side-by-side Filters controls with a TV remote (f5525bfc0), from je12's test record; one line per test run.
+# A tree is <commit>[+dirty@<content hash>]: +dirty is the working tree at that commit, before the port was committed.
+2026-12-21 16:18:34  FAIL  tests/frontend/pages/pages-discovery-filters.test.mjs :: on a TV a range is one stop: left and right move along it, and in a field from its edge  on aab6805aa+dirty@f1b8fcd8  (AssertionError: Values have same structure but are not reference-equal:)
+2026-12-21 16:18:53  PASS  tests/frontend/pages/pages-discovery-filters.test.mjs :: on a TV a range is one stop: left and right move along it, and in a field from its edge  on aab6805aa+dirty@f3fb9921

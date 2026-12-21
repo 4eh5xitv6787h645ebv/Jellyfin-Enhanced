@@ -1,0 +1,4 @@
+# je12 test --only runs of 2026-12-21 (branch sync/auto-20261221-1056) for fix(active-streams): label direct stream sessions instead of calling them direct play (5ed241b6c), from je12's test record; one line per test run.
+# A tree is <commit>[+dirty@<content hash>]: +dirty is the working tree at that commit, before the port was committed.
+2026-12-21 19:06:17  FAIL  tests/frontend/chrome/chrome-streams.test.mjs :: active streams: a direct stream is labelled Direct Stream, direct play stays Direct Play  on e4faec85b+dirty@01b0e13a  (AssertionError: Expected values to be strictly equal:)
+2026-12-21 19:06:34  PASS  tests/frontend/chrome/chrome-streams.test.mjs :: active streams: a direct stream is labelled Direct Stream, direct play stays Direct Play  on e4faec85b+dirty@47773987

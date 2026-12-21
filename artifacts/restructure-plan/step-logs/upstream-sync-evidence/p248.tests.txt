@@ -1,0 +1,14 @@
+# je12 test --only runs of 2026-12-21 (branch sync/auto-20261221-1056) for fix(chrome): the theme selector changes only its own import in the user's Custom CSS (3ef733105), from je12's test record; one line per test run.
+# A tree is <commit>[+dirty@<content hash>]: +dirty is the working tree at that commit, before the port was committed.
+2026-12-21 20:22:04  FAIL  tests/frontend/core/core-theme.test.mjs :: theme selection changes only its own import and never drops the user's own custom CSS  on f05f8473d+dirty@c97a4371  (AssertionError: the theme import stays first so the browser applies it)
+2026-12-21 20:22:04  FAIL  tests/frontend/core/core-theme.test.mjs :: choosing a theme keeps the rest of the custom CSS and Default takes only the theme back out (#1173)  on f05f8473d+dirty@c97a4371  (AssertionError: Expected values to be strictly equal:)
+2026-12-21 20:22:04  FAIL  tests/frontend/core/core-theme.test.mjs :: the theme goes before style rules, after every leading statement (#1173)  on f05f8473d+dirty@c97a4371  (AssertionError: Expected values to be strictly equal:)
+2026-12-21 20:22:04  FAIL  tests/frontend/core/core-theme.test.mjs :: older and hand-added colour imports are recognised and replaced, other imports are not (#1173)  on f05f8473d+dirty@c97a4371  (AssertionError: Expected values to be strictly equal:)
+2026-12-21 20:22:04  FAIL  tests/frontend/core/core-theme.test.mjs :: comments around statements never put the theme inside a rule or stall the page (#1173)  on f05f8473d+dirty@c97a4371  (AssertionError: Expected values to be strictly equal:)
+2026-12-21 20:22:04  FAIL  tests/frontend/core/core-theme.test.mjs :: the theme lands where the browser applies it and nothing later overrides it (#1173)  on f05f8473d+dirty@c97a4371  (AssertionError: Expected values to be strictly equal:)
+2026-12-21 20:22:10  PASS  tests/frontend/core/core-theme.test.mjs :: theme selection changes only its own import and never drops the user's own custom CSS  on f05f8473d+dirty@669eaf58
+2026-12-21 20:22:10  PASS  tests/frontend/core/core-theme.test.mjs :: choosing a theme keeps the rest of the custom CSS and Default takes only the theme back out (#1173)  on f05f8473d+dirty@669eaf58
+2026-12-21 20:22:10  PASS  tests/frontend/core/core-theme.test.mjs :: the theme goes before style rules, after every leading statement (#1173)  on f05f8473d+dirty@669eaf58
+2026-12-21 20:22:10  PASS  tests/frontend/core/core-theme.test.mjs :: older and hand-added colour imports are recognised and replaced, other imports are not (#1173)  on f05f8473d+dirty@669eaf58
+2026-12-21 20:22:10  PASS  tests/frontend/core/core-theme.test.mjs :: comments around statements never put the theme inside a rule or stall the page (#1173)  on f05f8473d+dirty@669eaf58
+2026-12-21 20:22:10  PASS  tests/frontend/core/core-theme.test.mjs :: the theme lands where the browser applies it and nothing later overrides it (#1173)  on f05f8473d+dirty@669eaf58

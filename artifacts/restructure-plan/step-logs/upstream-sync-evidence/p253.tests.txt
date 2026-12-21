@@ -1,0 +1,8 @@
+# je12 test --only runs of 2026-12-21 (branch sync/auto-20261221-1056) for feat(seerr): three-way search toggle with a library-only mode (e5c3e8d76), from je12's test record; one line per test run.
+# A tree is <commit>[+dirty@<content hash>]: +dirty is the working tree at that commit, before the port was committed.
+2026-12-21 21:00:17  FAIL  tests/frontend/requests/seerr-search-filter.test.mjs :: explicit toggle retains host hiding and restores original row position  on 5e7069f93+dirty@86843759  (AssertionError: native section restored)
+2026-12-21 21:00:17  FAIL  tests/frontend/requests/seerr-search-modes.test.mjs :: the icon cycles mixed, Seerr-only and library-only results  on 5e7069f93+dirty@86843759  (AssertionError: Expected values to be strictly equal:)
+2026-12-21 21:00:17  FAIL  tests/frontend/requests/seerr-search-modes.test.mjs :: clearing the search box returns to mixed results  on 5e7069f93+dirty@86843759  (AssertionError: Expected values to be strictly equal:)
+2026-12-21 21:02:16  PASS  tests/frontend/requests/seerr-search-filter.test.mjs :: explicit toggle retains host hiding and restores original row position  on 5e7069f93+dirty@b7882dc8
+2026-12-21 21:02:16  PASS  tests/frontend/requests/seerr-search-modes.test.mjs :: the icon cycles mixed, Seerr-only and library-only results  on 5e7069f93+dirty@b7882dc8
+2026-12-21 21:02:16  PASS  tests/frontend/requests/seerr-search-modes.test.mjs :: clearing the search box returns to mixed results  on 5e7069f93+dirty@b7882dc8

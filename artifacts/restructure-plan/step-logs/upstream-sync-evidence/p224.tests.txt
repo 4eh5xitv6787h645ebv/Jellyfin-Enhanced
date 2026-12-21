@@ -1,0 +1,6 @@
+# je12 test --only runs of 2026-12-21 (branch sync/auto-20261221-1056) for fix(ui): make the Try again button readable on Requests and Calendar (1f4bc1cc1), from je12's test record; one line per test run.
+# A tree is <commit>[+dirty@<content hash>]: +dirty is the working tree at that commit, before the port was committed.
+2026-12-21 17:51:28  FAIL  tests/frontend/pages/pages-calendar-regressions.test.mjs :: the calendar load error offers Try again as one of its own buttons  on e38b40f3e+dirty@d7cbbccc  (AssertionError: Expected values to be strictly equal:)
+2026-12-21 17:51:32  FAIL  tests/frontend/pages/pages-downloads-boundaries.test.mjs :: each section that failed to load says so from the translations  on e38b40f3e+dirty@d7cbbccc  (AssertionError: .je-active-downloads-section)
+2026-12-21 17:51:46  PASS  tests/frontend/pages/pages-calendar-regressions.test.mjs :: the calendar load error offers Try again as one of its own buttons  on e38b40f3e+dirty@5bac970f
+2026-12-21 17:51:50  PASS  tests/frontend/pages/pages-downloads-boundaries.test.mjs :: each section that failed to load says so from the translations  on e38b40f3e+dirty@5bac970f

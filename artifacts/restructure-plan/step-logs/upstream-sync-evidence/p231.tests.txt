@@ -1,0 +1,8 @@
+# je12 test --only runs of 2026-12-21 (branch sync/auto-20261221-1056) for fix(seerr): show title and backdrop in the 4K movie request modal (57e81c5ac), from je12's test record; one line per test run.
+# A tree is <commit>[+dirty@<content hash>]: +dirty is the working tree at that commit, before the port was committed.
+2026-12-21 18:18:04  FAIL  tests/frontend/requests/seerr-4k-popup.test.mjs :: the 4K movie modal gets the title and item even when the card overview is gone  on 92a14372c+dirty@e27fd98a  (AssertionError: Expected values to be strictly equal:)
+2026-12-21 18:18:04  FAIL  tests/frontend/requests/seerr-4k-popup.test.mjs :: clicking outside closes the 4K popup and forgets it  on 92a14372c+dirty@e27fd98a  (AssertionError: Expected values to be strictly equal:)
+2026-12-21 18:18:04  FAIL  tests/frontend/requests/seerr-4k-popup.test.mjs :: the arrow opens the popup, closes it on a second click and reopens it after a pick  on 92a14372c+dirty@e27fd98a  (AssertionError: second click closes it)
+2026-12-21 18:19:03  PASS  tests/frontend/requests/seerr-4k-popup.test.mjs :: the 4K movie modal gets the title and item even when the card overview is gone  on 92a14372c+dirty@60ad9480
+2026-12-21 18:19:03  PASS  tests/frontend/requests/seerr-4k-popup.test.mjs :: clicking outside closes the 4K popup and forgets it  on 92a14372c+dirty@60ad9480
+2026-12-21 18:19:03  PASS  tests/frontend/requests/seerr-4k-popup.test.mjs :: the arrow opens the popup, closes it on a second click and reopens it after a pick  on 92a14372c+dirty@60ad9480

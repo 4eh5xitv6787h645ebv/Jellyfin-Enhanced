@@ -1,0 +1,4 @@
+# je12 test --only runs of 2026-12-21 (branch sync/auto-20261221-1056) for fix(tags): Media Tags admin colours follow the theme accent (7f70535cb), from je12's test record; one line per test run.
+# A tree is <commit>[+dirty@<content hash>]: +dirty is the working tree at that commit, before the port was committed.
+2026-12-21 21:25:44  FAIL  tests/frontend/features/media-tags/admin/features-admin-tags-page-colours-status.test.mjs :: the selected colours follow the theme accent at a fixed lightness, the blues staying as the fallback  on 5fc23d5b8+dirty@e01aa7fb  (AssertionError: relative colours override the fixed tokens where supported)
+2026-12-21 21:25:47  PASS  tests/frontend/features/media-tags/admin/features-admin-tags-page-colours-status.test.mjs :: the selected colours follow the theme accent at a fixed lightness, the blues staying as the fallback  on 5fc23d5b8+dirty@c1e86312

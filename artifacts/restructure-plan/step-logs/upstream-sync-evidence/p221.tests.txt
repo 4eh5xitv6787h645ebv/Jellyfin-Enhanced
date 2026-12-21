@@ -1,0 +1,15 @@
+# je12 test --only runs of 2026-12-21 (branch sync/auto-20261221-1056) for fix: write reviews.json atomically, translate the Bookmarks title, bound AniList lookups (926f63876), from je12's test record; one line per test run.
+# A tree is <commit>[+dirty@<content hash>]: +dirty is the working tree at that commit, before the port was committed.
+2026-12-21 16:52:58  FAIL  tests/frontend/bootstrap/bootstrap-loader-groups.test.mjs :: the loader registers the eight Home tabs right after core, in the single bundle's order, exactly as the pages' own modules do  on 6bc09f4f3+dirty@c1129a5c  (AssertionError: upstream 79b9f611: the Bookmarks tab takes its translated title)
+2026-12-21 17:12:43  FAIL  JE.Tests.Features.DetailsProviders.IntegrationAnilistReviewsTests.ConcurrentLookupsOfOneIdShareOneRequest  on 6bc09f4f3+dirty@c1129a5c  (Assert.Same() Failure: Values are not the same instance)
+2026-12-21 17:13:22  FAIL  JE.Tests.Features.DetailsProviders.IntegrationAnilistReviewsTests.ConcurrentLookupsOfOneIdShareOneRequest  on 6bc09f4f3+dirty@9cc9f8d7  (Assert.Same() Failure: Values are not the same instance)
+2026-12-21 17:13:22  FAIL  JE.Tests.Features.DetailsProviders.IntegrationAnilistReviewsTests.OneCallerCancellingDoesNotFailTheSharedLookup  on 6bc09f4f3+dirty@9cc9f8d7  (Assert.ThrowsAny() Failure: Exception type was not compatible)
+2026-12-21 17:13:34  FAIL  JE.Tests.Features.Seerr.IntegrationTmdbTests.ConditionalGetWithAnUnquotedTagIsNoMatch(etag: "tag")  on 6bc09f4f3+dirty@9cc9f8d7  (System.FormatException : Invalid ETag name)
+2026-12-21 17:13:34  FAIL  JE.Tests.Features.Seerr.IntegrationTmdbTests.ConditionalGetWithAnUnquotedTagIsNoMatch(etag: "")  on 6bc09f4f3+dirty@9cc9f8d7  (System.ArgumentException : An empty string is not allowed. (Parameter 'tag'))
+2026-12-21 17:13:46  FAIL  JE.Tests.Features.Platform.CdnAssetPinningTests.AssetsAnswerNotModifiedOnlyToAMatchingValidator  on 6bc09f4f3+dirty@9cc9f8d7  (Assert.Equal() Failure: Values differ)
+2026-12-21 17:15:06  PASS  JE.Tests.Features.DetailsProviders.IntegrationAnilistReviewsTests.OneCallerCancellingDoesNotFailTheSharedLookup  on 6bc09f4f3+dirty@a09a8d7e
+2026-12-21 17:15:06  PASS  JE.Tests.Features.DetailsProviders.IntegrationAnilistReviewsTests.ConcurrentLookupsOfOneIdShareOneRequest  on 6bc09f4f3+dirty@a09a8d7e
+2026-12-21 17:15:18  PASS  JE.Tests.Features.Seerr.IntegrationTmdbTests.ConditionalGetWithAnUnquotedTagIsNoMatch(etag: "")  on 6bc09f4f3+dirty@a09a8d7e
+2026-12-21 17:15:18  PASS  JE.Tests.Features.Seerr.IntegrationTmdbTests.ConditionalGetWithAnUnquotedTagIsNoMatch(etag: "tag")  on 6bc09f4f3+dirty@a09a8d7e
+2026-12-21 17:15:30  PASS  JE.Tests.Features.Platform.CdnAssetPinningTests.AssetsAnswerNotModifiedOnlyToAMatchingValidator  on 6bc09f4f3+dirty@a09a8d7e
+2026-12-21 17:15:37  PASS  tests/frontend/bootstrap/bootstrap-loader-groups.test.mjs :: the loader registers the eight Home tabs right after core, in the single bundle's order, exactly as the pages' own modules do  on 6bc09f4f3+dirty@a09a8d7e

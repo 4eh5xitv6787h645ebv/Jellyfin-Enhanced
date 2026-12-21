@@ -1,0 +1,14 @@
+# je12 test --only runs of 2026-12-21 (branch sync/auto-20261221-1056) for fix(seerr): keep late library rows hidden in Seerr-only search (6588c7f38), from je12's test record; one line per test run.
+# A tree is <commit>[+dirty@<content hash>]: +dirty is the working tree at that commit, before the port was committed.
+2026-12-21 21:07:20  FAIL  tests/frontend/requests/seerr-search-filter.test.mjs :: SRC-R1B-001: linked account reset restores native results before status resolves  on e5c3e8d76+dirty@cf81115e  (AssertionError: Seerr-only class on the page)
+2026-12-21 21:07:20  FAIL  tests/frontend/requests/seerr-search-filter.test.mjs :: SRC-R1B-001: unlinked account reset restores native results before status resolves  on e5c3e8d76+dirty@cf81115e  (AssertionError: Seerr-only class on the page)
+2026-12-21 21:07:20  FAIL  tests/frontend/requests/seerr-search-filter.test.mjs :: SRC-R1B-001: disabled server reset restores native results before status resolves  on e5c3e8d76+dirty@cf81115e  (AssertionError: Seerr-only class on the page)
+2026-12-21 21:07:20  FAIL  tests/frontend/requests/seerr-search-filter.test.mjs :: explicit toggle retains host hiding and leaves every row in place  on e5c3e8d76+dirty@cf81115e  (AssertionError: Seerr-only class on the page)
+2026-12-21 21:07:20  FAIL  tests/frontend/requests/seerr-search-modes.test.mjs :: the icon cycles mixed, Seerr-only and library-only results, including rows that arrive later  on e5c3e8d76+dirty@cf81115e  (AssertionError: Expected values to be strictly equal:)
+2026-12-21 21:07:20  FAIL  tests/frontend/requests/seerr-search-modes.test.mjs :: a row rendered in Seerr-only mode still finds Jellyfin's empty message and stands in for it  on e5c3e8d76+dirty@cf81115e  (AssertionError: the mode is still on afterwards)
+2026-12-21 21:07:59  PASS  tests/frontend/requests/seerr-search-filter.test.mjs :: SRC-R1B-001: linked account reset restores native results before status resolves  on e5c3e8d76+dirty@e8fd0e92
+2026-12-21 21:07:59  PASS  tests/frontend/requests/seerr-search-filter.test.mjs :: SRC-R1B-001: unlinked account reset restores native results before status resolves  on e5c3e8d76+dirty@e8fd0e92
+2026-12-21 21:07:59  PASS  tests/frontend/requests/seerr-search-filter.test.mjs :: SRC-R1B-001: disabled server reset restores native results before status resolves  on e5c3e8d76+dirty@e8fd0e92
+2026-12-21 21:07:59  PASS  tests/frontend/requests/seerr-search-filter.test.mjs :: explicit toggle retains host hiding and leaves every row in place  on e5c3e8d76+dirty@e8fd0e92
+2026-12-21 21:07:59  PASS  tests/frontend/requests/seerr-search-modes.test.mjs :: the icon cycles mixed, Seerr-only and library-only results, including rows that arrive later  on e5c3e8d76+dirty@e8fd0e92
+2026-12-21 21:07:59  PASS  tests/frontend/requests/seerr-search-modes.test.mjs :: a row rendered in Seerr-only mode still finds Jellyfin's empty message and stands in for it  on e5c3e8d76+dirty@e8fd0e92

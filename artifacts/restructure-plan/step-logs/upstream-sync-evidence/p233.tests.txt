@@ -1,0 +1,8 @@
+# je12 test --only runs of 2026-12-21 (branch sync/auto-20261221-1056) for fix(activity): hidden and disabled user settings only filter review entries (277a1194d), from je12's test record; one line per test run.
+# A tree is <commit>[+dirty@<content hash>]: +dirty is the working tree at that commit, before the port was committed.
+2026-12-21 18:24:50  FAIL  JE.Tests.Features.Activity.ActivityFeedTests.HiddenAndDisabledAuthorSettingsOnlyFilterReviews(category: "Favorited", hidden: False)  on bb74ddcc2+dirty@7b33aa91  (Assert.Equal() Failure: Values differ)
+2026-12-21 18:24:50  FAIL  JE.Tests.Features.Activity.ActivityFeedTests.HiddenAndDisabledAuthorSettingsOnlyFilterReviews(category: "Watched", hidden: False)  on bb74ddcc2+dirty@7b33aa91  (Assert.Equal() Failure: Values differ)
+2026-12-21 18:24:50  FAIL  JE.Tests.Features.Activity.ActivityFeedTests.FeedFiltersBeforeLimitAndDoesNotReusePermissionsOrAuthorsAcrossRequests  on bb74ddcc2+dirty@7b33aa91  (Assert.Single() Failure: The collection was empty)
+2026-12-21 18:25:18  PASS  JE.Tests.Features.Activity.ActivityFeedTests.HiddenAndDisabledAuthorSettingsOnlyFilterReviews(category: "Watched", hidden: False)  on bb74ddcc2+dirty@d57a0082
+2026-12-21 18:25:18  PASS  JE.Tests.Features.Activity.ActivityFeedTests.FeedFiltersBeforeLimitAndDoesNotReusePermissionsOrAuthorsAcrossRequests  on bb74ddcc2+dirty@d57a0082
+2026-12-21 18:25:18  PASS  JE.Tests.Features.Activity.ActivityFeedTests.HiddenAndDisabledAuthorSettingsOnlyFilterReviews(category: "Favorited", hidden: False)  on bb74ddcc2+dirty@d57a0082

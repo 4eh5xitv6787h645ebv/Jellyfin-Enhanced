@@ -1,0 +1,3 @@
+# je12 test --only runs of 2026-12-21 (branch sync/auto-20261221-1056) for fix(player): do not open the audio or subtitle menu from a hidden button (#1129) (a461c3d1a), from je12's test record; one line per test run.
+# A tree is <commit>[+dirty@<content hash>]: +dirty is the working tree at that commit, before the port was committed.
+2026-12-21 14:51:54  FAIL  tests/frontend/features/player/features-playback.test.mjs :: a track menu opened while the controls are hidden shows them until the sheet is up  on cfc2fb984+dirty@1067eb2e  (TypeError: h.JE.openTrackMenu is not a function)

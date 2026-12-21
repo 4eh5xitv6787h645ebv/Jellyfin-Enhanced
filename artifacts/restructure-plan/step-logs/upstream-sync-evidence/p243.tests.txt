@@ -1,0 +1,4 @@
+# je12 test --only runs of 2026-12-21 (branch sync/auto-20261221-1056) for fix(seerr): More Info dates in the UI language, facts rows stacked on TV (526770d6f), from je12's test record; one line per test run.
+# A tree is <commit>[+dirty@<content hash>]: +dirty is the working tree at that commit, before the port was committed.
+2026-12-21 20:15:59  FAIL  tests/frontend/pages/pages-seerr-details-moreinfo.test.mjs :: facts panel dates are written in the UI language, and in English when that language cannot format  on eb3a02cf6+dirty@17e2cf57  (AssertionError: Expected values to be strictly deep-equal:)
+2026-12-21 20:16:24  PASS  tests/frontend/pages/pages-seerr-details-moreinfo.test.mjs :: facts panel dates are written in the UI language, and in English when that language cannot format  on eb3a02cf6+dirty@ec5764ca

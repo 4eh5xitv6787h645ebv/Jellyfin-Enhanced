@@ -1,0 +1,9 @@
+# je12 browse '#/home' --script p191-parity.mjs on the main line at 2fd2dd06e (je12 deploy --base), Jellyfin 12.4 lab
+SCRIPT {"1a served configuration":"QualityTagImages: (absent)","1b cache-key route":{"status":401,"shape":""},"2a Media Tags admin, cards per tab":{"layout":["layout-look: view_quiltDefault look group","layout-groups: reorderGroup placement group","layout-shapes: crop_portraitCard shapes group","layout-display: tuneDisplay"],"colours":["colours: paletteTag colours and text"]},"2b quality tag images card":{"groups":[]},"2c admin accent follows the theme accent":{"themeAccent":"rgb(127, 211, 255)","withPinkAccent":"rgb(127, 211, 255)"},"3 quality tag image on a card":{"list":404},"4 search page Seerr toggle":[{"src":"/JellyfinEnhanced/cdn/selfhst/svg/seerr.svg","title":"Seerr is active\nDouble-click to show only Seerr results","classes":[]},{"src":"/JellyfinEnhanced/cdn/selfhst/svg/seerr.svg","title":"Seerr is active\nDouble-click to show all results","classes":[]},{"src":"/JellyfinEnhanced/cdn/selfhst/svg/seerr.svg","title":"Seerr is active\nDouble-click to show only Seerr results","classes":[]},{"src":"/JellyfinEnhanced/cdn/selfhst/svg/seerr.svg","title":"Seerr is active\nDouble-click to show all results","classes":[]}]}
+PAGEERROR TypeError: e.addScrollEventListener is not a function
+PAGEERROR TypeError: t.removeScrollEventListener is not a function
+PAGEERROR TypeError: e.addScrollEventListener is not a function
+PAGEERROR TypeError: t.removeScrollEventListener is not a function
+BLOCKED https://www.gstatic.com/cv/js/sender/v1/cast_sender.js
+CONSOLE Failed to load resource: the server responded with a status of 401 (Unauthorized) /JellyfinEnhanced/cache-key
+CONSOLE Failed to load resource: the server responded with a status of 404 (Not Found) /JellyfinEnhanced/quality-tag-images

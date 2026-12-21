@@ -1,0 +1,5 @@
+# je12 test --only runs of 2026-12-21 (branch sync/auto-20261221-1056) for fix(requests): count the orphan grace period from approval (#1144) (d1bb82791), from je12's test record; one line per test run.
+# A tree is <commit>[+dirty@<content hash>]: +dirty is the working tree at that commit, before the port was committed.
+2026-12-21 14:56:22  FAIL  JE.Tests.Features.Downloads.ApiDownloadsTests.TheOrphanGracePeriodCountsFromApproval(tvdbId: 914401, updatedMinutesAgo: -1, lookedUp: False)  on a461c3d1a+dirty@5a6034ea  (Assert.Equal() Failure: Values differ)
+2026-12-21 14:57:55  FAIL  JE.Tests.Features.Downloads.ApiDownloadsTests.TheOrphanGracePeriodCountsFromApproval(tvdbId: 914401, updatedMinutesAgo: -1, lookedUp: False)  on a461c3d1a+dirty@0bc44fca  (Assert.Equal() Failure: Values differ)
+2026-12-21 14:59:01  PASS  JE.Tests.Features.Downloads.ApiDownloadsTests.TheOrphanGracePeriodCountsFromApproval(tvdbId: 914401, updatedMinutesAgo: -1, lookedUp: False)  on a461c3d1a+dirty@d075ff9f

@@ -1,0 +1,4 @@
+# je12 test --only runs of 2026-12-21 (branch sync/auto-20261221-1056) for fix(details-providers): state DoesTheDogDie's free tier as 1,000 requests a month (f05f8473d), from je12's test record; one line per test run.
+# A tree is <commit>[+dirty@<content hash>]: +dirty is the working tree at that commit, before the port was committed.
+2026-12-21 20:17:54  FAIL  tests/frontend/admin/config/admin-config-ddd-usage.test.mjs :: the DoesTheDogDie card assumes the free tier's 1,000 requests a month until the API reports a limit  on 526770d6f+dirty@ccb9e55d  (AssertionError: Expected values to be strictly equal:)
+2026-12-21 20:18:16  PASS  tests/frontend/admin/config/admin-config-ddd-usage.test.mjs :: the DoesTheDogDie card assumes the free tier's 1,000 requests a month until the API reports a limit  on 526770d6f+dirty@08e6d589

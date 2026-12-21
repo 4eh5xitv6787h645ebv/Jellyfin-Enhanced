@@ -1,0 +1,7 @@
+# je12 test --only runs of 2026-12-21 (branch sync/auto-20261221-1056) for feat(seerr): library-only search icon uses the custom branding icon (9f460699f), from je12's test record; one line per test run.
+# A tree is <commit>[+dirty@<content hash>]: +dirty is the working tree at that commit, before the port was committed.
+2026-12-21 21:13:46  FAIL  tests/frontend/requests/seerr-search-modes.test.mjs :: library-only mode shows the custom branding icon an admin uploaded, loaded once with the auth header  on 6588c7f38+dirty@ddfc349d  (AssertionError: Expected values to be strictly equal:)
+2026-12-21 21:14:36  PASS  tests/frontend/requests/seerr-search-modes.test.mjs :: library-only mode shows the custom branding icon an admin uploaded, loaded once with the auth header  on 6588c7f38+dirty@f5ea9893
+2026-12-21 21:19:05  FAIL  tests/frontend/requests/seerr-search-modes.test.mjs :: an account change, maybe on another server, releases the branding icon and loads it again  on 6588c7f38+dirty@4dbc65c5  (AssertionError: Expected values to be strictly deep-equal:)
+2026-12-21 21:19:10  PASS  tests/frontend/requests/seerr-search-modes.test.mjs :: library-only mode shows the custom branding icon an admin uploaded, loaded once with the auth header  on 6588c7f38+dirty@6156e5bf
+2026-12-21 21:19:10  PASS  tests/frontend/requests/seerr-search-modes.test.mjs :: an account change, maybe on another server, releases the branding icon and loads it again  on 6588c7f38+dirty@6156e5bf

@@ -1,0 +1,17 @@
+# je12 test --only runs of 2026-12-21 (branch sync/auto-20261221-1056) for feat(themer): recognise ten more theme families and notice skins applied after startup (20d45e0fc), from je12's test record; one line per test run.
+# A tree is <commit>[+dirty@<content hash>]: +dirty is the working tree at that commit, before the port was committed.
+2026-12-21 18:59:06  FAIL  tests/frontend/core/core-themer.test.mjs :: themer falls back to the default theme and Jellyfin 12 palette when nothing matches  on fee504bb3+dirty@a548a3e0  (AssertionError: Expected values to be strictly equal:)
+2026-12-21 18:59:06  FAIL  tests/frontend/core/core-themer.test.mjs :: themer recognises the popular community themes by their own variables  on fee504bb3+dirty@a548a3e0  (AssertionError: Expected values to be strictly equal:)
+2026-12-21 18:59:06  FAIL  tests/frontend/core/core-themer.test.mjs :: themer notices a skin that is applied after startup  on fee504bb3+dirty@a548a3e0  (AssertionError: Expected values to be strictly equal:)
+2026-12-21 18:59:06  FAIL  tests/frontend/core/core-themer.test.mjs :: themer hands out blur as a bare length for consumers that wrap it in blur()  on fee504bb3+dirty@a548a3e0  (AssertionError: Expected values to be strictly equal:)
+2026-12-21 18:59:06  FAIL  tests/frontend/core/core-themer.test.mjs :: themer knows the extra themes without loading anything  on fee504bb3+dirty@a548a3e0  (AssertionError: Expected values to be strictly equal:)
+2026-12-21 18:59:58  PASS  tests/frontend/core/core-themer.test.mjs :: themer falls back to the default theme and Jellyfin 12 palette when nothing matches  on fee504bb3+dirty@a407389f
+2026-12-21 18:59:58  PASS  tests/frontend/core/core-themer.test.mjs :: themer recognises the popular community themes by their own variables  on fee504bb3+dirty@a407389f
+2026-12-21 18:59:58  PASS  tests/frontend/core/core-themer.test.mjs :: themer notices a skin that is applied after startup  on fee504bb3+dirty@a407389f
+2026-12-21 18:59:58  PASS  tests/frontend/core/core-themer.test.mjs :: themer hands out blur as a bare length for consumers that wrap it in blur()  on fee504bb3+dirty@a407389f
+2026-12-21 18:59:58  PASS  tests/frontend/core/core-themer.test.mjs :: themer knows the extra themes without loading anything  on fee504bb3+dirty@a407389f
+2026-12-21 19:04:28  PASS  tests/frontend/core/core-themer.test.mjs :: themer falls back to the default theme and Jellyfin 12 palette when nothing matches  on fee504bb3+dirty@f4723b3b
+2026-12-21 19:04:28  PASS  tests/frontend/core/core-themer.test.mjs :: themer recognises the popular community themes by their own variables  on fee504bb3+dirty@f4723b3b
+2026-12-21 19:04:28  PASS  tests/frontend/core/core-themer.test.mjs :: themer notices a skin that is applied after startup  on fee504bb3+dirty@f4723b3b
+2026-12-21 19:04:28  PASS  tests/frontend/core/core-themer.test.mjs :: themer hands out blur as a bare length for consumers that wrap it in blur()  on fee504bb3+dirty@f4723b3b
+2026-12-21 19:04:28  PASS  tests/frontend/core/core-themer.test.mjs :: themer knows the extra themes without loading anything  on fee504bb3+dirty@f4723b3b

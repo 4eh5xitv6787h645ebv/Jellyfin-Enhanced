@@ -1,0 +1,7 @@
+# je12 test --only runs of 2026-12-21 (branch sync/auto-20261221-1056) for feat(requests): keep a movie in cinemas on Coming Soon until its digital release (#1145) (069a0a38e), from je12's test record; one line per test run.
+# A tree is <commit>[+dirty@<content hash>]: +dirty is the working tree at that commit, before the port was committed.
+2026-12-21 15:00:25  FAIL  JE.Tests.Features.Downloads.ApiDownloadsTests.AMovieInCinemasStaysComingSoonUntilItsDigitalRelease(digitalOut: True, comingSoon: False)  on d1bb82791+dirty@e6ed1d60  (Assert.Equal() Failure: Strings differ)
+2026-12-21 15:00:25  FAIL  JE.Tests.Features.Downloads.ApiDownloadsTests.AMovieInCinemasStaysComingSoonUntilItsDigitalRelease(digitalOut: False, comingSoon: True)  on d1bb82791+dirty@e6ed1d60  (Assert.Equal() Failure: Strings differ)
+2026-12-21 15:00:28  FAIL  tests/frontend/features/downloads/features-requests.test.mjs :: an approved movie in cinemas with no digital date yet stays Coming Soon (upstream 04a56b8f, #1145)  on d1bb82791+dirty@e6ed1d60  (AssertionError: Expected values to be strictly equal:)
+2026-12-21 15:01:04  PASS  JE.Tests.Features.Downloads.ApiDownloadsTests.AMovieInCinemasStaysComingSoonUntilItsDigitalRelease(digitalOut: True, comingSoon: False)  on d1bb82791+dirty@bcefc11c
+2026-12-21 15:01:04  FAIL  JE.Tests.Features.Downloads.ApiDownloadsTests.AMovieInCinemasStaysComingSoonUntilItsDigitalRelease(digitalOut: False, comingSoon: True)  on d1bb82791+dirty@bcefc11c  (Assert.Equal() Failure: Values differ)

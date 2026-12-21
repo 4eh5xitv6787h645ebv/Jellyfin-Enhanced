@@ -1,0 +1,102 @@
+# je12 test --only runs of 2026-12-21 (branch sync/auto-20261221-1056) for fix(spoiler-guard): keep stored metadata when a protected title is saved in the editor (59307e438), from je12's test record; one line per test run.
+# A tree is <commit>[+dirty@<content hash>]: +dirty is the working tree at that commit, before the port was committed.
+2026-12-21 18:05:05  FAIL  JE.Tests.PrivacySpoilerItemUpdateTests.ARenamedCastMemberKeepsTheirRoleAndPlace  on 1e43ee335+dirty@d3c69327  (Assert.Equal() Failure: Collections differ)
+2026-12-21 18:05:05  FAIL  JE.Tests.PrivacySpoilerItemUpdateTests.UntouchedSaveOfAGuardedEpisodeKeepsEveryStoredValue  on 1e43ee335+dirty@d3c69327  (Assert.Equal() Failure: Strings differ)
+2026-12-21 18:05:05  FAIL  JE.Tests.PrivacySpoilerItemUpdateTests.DeletingOneOfTwoIdenticalLookingCreditsDropsTheLaterOne  on 1e43ee335+dirty@d3c69327  (Assert.Equal() Failure: Collections differ)
+2026-12-21 18:05:05  FAIL  JE.Tests.PrivacySpoilerItemUpdateTests.WithTitleReplacementOffARoleClearedOnAProtectedEpisodeStaysCleared  on 1e43ee335+dirty@d3c69327  (Assert.Equal() Failure: Collections differ)
+2026-12-21 18:05:05  FAIL  JE.Tests.PrivacySpoilerItemUpdateTests.TitleOutsideTheUsersSpoilerListSavesExactlyWhatWasSent  on 1e43ee335+dirty@d3c69327  (Assert.Equal() Failure: Strings differ)
+2026-12-21 18:05:05  FAIL  JE.Tests.PrivacySpoilerItemUpdateTests.AWatchedEpisodesEditorOpenedWhileProtectedStillKeepsAHiddenGuestOnRename  on 1e43ee335+dirty@d3c69327  (Assert.Equal() Failure: Collections differ)
+2026-12-21 18:05:05  FAIL  JE.Tests.PrivacySpoilerItemUpdateTests.AnAdvancedModeNextEpisodeWithNothingAlwaysHiddenKeepsItsRatingWhenWatchedMidEdit  on 1e43ee335+dirty@d3c69327  (Assert.Equal() Failure: Values differ)
+2026-12-21 18:05:05  FAIL  JE.Tests.PrivacySpoilerItemUpdateTests.AStaleEditorKeepsTheTitleWhenWatchingAnotherEpisodeRevealsIt  on 1e43ee335+dirty@d3c69327  (Assert.Equal() Failure: Collections differ)
+2026-12-21 18:05:05  FAIL  JE.Tests.PrivacySpoilerItemUpdateTests.VisibleEntriesThePosterRemovedStayRemoved  on 1e43ee335+dirty@d3c69327  (Assert.Equal() Failure: Collections differ)
+2026-12-21 18:05:05  FAIL  JE.Tests.PrivacySpoilerItemUpdateTests.UntouchedSaveWithTheWholeCastHiddenKeepsTheStoredCast  on 1e43ee335+dirty@d3c69327  (Assert.Equal() Failure: Collections differ)
+2026-12-21 18:05:05  FAIL  JE.Tests.PrivacySpoilerItemUpdateTests.AnEditorOpenedBeforeTheEpisodeWasWatchedStillKeepsEveryStoredValue  on 1e43ee335+dirty@d3c69327  (Assert.Equal() Failure: Strings differ)
+2026-12-21 18:05:05  FAIL  JE.Tests.PrivacySpoilerItemUpdateTests.AFailedCheckForAGuardingUserRefusesTheSave  on 1e43ee335+dirty@d3c69327  (Assert.Equal() Failure: Values differ)
+2026-12-21 18:05:05  FAIL  JE.Tests.PrivacySpoilerItemUpdateTests.DeletingOneOfAPersonsDifferentCreditsKeepsTheRightOne(firstKind: Actor, firstRole: "Walter", secondKind: Writer, secondRole: null, deleted: 1, expected: "X/Actor/Walter")  on 1e43ee335+dirty@d3c69327  (Assert.Equal() Failure: Collections differ)
+2026-12-21 18:05:05  FAIL  JE.Tests.PrivacySpoilerItemUpdateTests.AnAdvancedModeNextEpisodeEditorSavedAfterWatchingKeepsTheHiddenFields  on 1e43ee335+dirty@d3c69327  (Assert.Equal() Failure: Collections differ)
+2026-12-21 18:05:05  FAIL  JE.Tests.PrivacySpoilerItemUpdateTests.UntouchedSaveOfAProtectedMovieOrSeriesKeepsEveryStoredValue(kind: Series)  on 1e43ee335+dirty@d3c69327  (Assert.Equal() Failure: Strings differ)
+2026-12-21 18:05:05  FAIL  JE.Tests.PrivacySpoilerItemUpdateTests.FieldsThePosterChangedAreKeptAndHiddenListEntriesAreAddedBack  on 1e43ee335+dirty@d3c69327  (Assert.Equal() Failure: Values differ)
+2026-12-21 18:05:05  FAIL  JE.Tests.PrivacySpoilerItemUpdateTests.APersonCreditedTwiceKeepsEveryCreditInStoredOrder(mode: "GuestStars")  on 1e43ee335+dirty@d3c69327  (Assert.Equal() Failure: Collections differ)
+2026-12-21 18:05:05  FAIL  JE.Tests.PrivacySpoilerItemUpdateTests.DeletingOneOfAPersonsDifferentCreditsKeepsTheRightOne(firstKind: Director, firstRole: null, secondKind: Actor, secondRole: "Walter", deleted: 0, expected: "X/Actor/Walter")  on 1e43ee335+dirty@d3c69327  (Assert.Equal() Failure: Collections differ)
+2026-12-21 18:05:05  FAIL  JE.Tests.PrivacySpoilerItemUpdateTests.UntouchedSaveOfAProtectedMovieOrSeriesKeepsEveryStoredValue(kind: Movie)  on 1e43ee335+dirty@d3c69327  (Assert.Equal() Failure: Strings differ)
+2026-12-21 18:05:05  FAIL  JE.Tests.PrivacySpoilerItemUpdateTests.APersonCreditedTwiceKeepsEveryCreditInStoredOrder(mode: "All")  on 1e43ee335+dirty@d3c69327  (Assert.Equal() Failure: Collections differ)
+2026-12-21 18:05:31  PASS  JE.Tests.PrivacySpoilerItemUpdateTests.DeletingOneOfAPersonsDifferentCreditsKeepsTheRightOne(firstKind: Actor, firstRole: "Walter", secondKind: Writer, secondRole: null, deleted: 1, expected: "X/Actor/Walter")  on 1e43ee335+dirty@69cba677
+2026-12-21 18:05:31  PASS  JE.Tests.PrivacySpoilerItemUpdateTests.DeletingOneOfTwoIdenticalLookingCreditsDropsTheLaterOne  on 1e43ee335+dirty@69cba677
+2026-12-21 18:05:31  PASS  JE.Tests.PrivacySpoilerItemUpdateTests.VisibleEntriesThePosterRemovedStayRemoved  on 1e43ee335+dirty@69cba677
+2026-12-21 18:05:31  PASS  JE.Tests.PrivacySpoilerItemUpdateTests.UntouchedSaveOfAGuardedEpisodeKeepsEveryStoredValue  on 1e43ee335+dirty@69cba677
+2026-12-21 18:05:31  PASS  JE.Tests.PrivacySpoilerItemUpdateTests.UntouchedSaveOfAProtectedMovieOrSeriesKeepsEveryStoredValue(kind: Series)  on 1e43ee335+dirty@69cba677
+2026-12-21 18:05:31  PASS  JE.Tests.PrivacySpoilerItemUpdateTests.APersonCreditedTwiceKeepsEveryCreditInStoredOrder(mode: "GuestStars")  on 1e43ee335+dirty@69cba677
+2026-12-21 18:05:31  PASS  JE.Tests.PrivacySpoilerItemUpdateTests.AFailedCheckForAGuardingUserRefusesTheSave  on 1e43ee335+dirty@69cba677
+2026-12-21 18:05:31  PASS  JE.Tests.PrivacySpoilerItemUpdateTests.FieldsThePosterChangedAreKeptAndHiddenListEntriesAreAddedBack  on 1e43ee335+dirty@69cba677
+2026-12-21 18:05:31  PASS  JE.Tests.PrivacySpoilerItemUpdateTests.AnAdvancedModeNextEpisodeEditorSavedAfterWatchingKeepsTheHiddenFields  on 1e43ee335+dirty@69cba677
+2026-12-21 18:05:31  PASS  JE.Tests.PrivacySpoilerItemUpdateTests.AWatchedEpisodesEditorOpenedWhileProtectedStillKeepsAHiddenGuestOnRename  on 1e43ee335+dirty@69cba677
+2026-12-21 18:05:31  PASS  JE.Tests.PrivacySpoilerItemUpdateTests.AnEditorOpenedBeforeTheEpisodeWasWatchedStillKeepsEveryStoredValue  on 1e43ee335+dirty@69cba677
+2026-12-21 18:05:31  PASS  JE.Tests.PrivacySpoilerItemUpdateTests.DeletingOneOfAPersonsDifferentCreditsKeepsTheRightOne(firstKind: Director, firstRole: null, secondKind: Actor, secondRole: "Walter", deleted: 0, expected: "X/Actor/Walter")  on 1e43ee335+dirty@69cba677
+2026-12-21 18:05:31  PASS  JE.Tests.PrivacySpoilerItemUpdateTests.UntouchedSaveWithTheWholeCastHiddenKeepsTheStoredCast  on 1e43ee335+dirty@69cba677
+2026-12-21 18:05:31  PASS  JE.Tests.PrivacySpoilerItemUpdateTests.WithTitleReplacementOffARoleClearedOnAProtectedEpisodeStaysCleared  on 1e43ee335+dirty@69cba677
+2026-12-21 18:05:31  PASS  JE.Tests.PrivacySpoilerItemUpdateTests.UntouchedSaveOfAProtectedMovieOrSeriesKeepsEveryStoredValue(kind: Movie)  on 1e43ee335+dirty@69cba677
+2026-12-21 18:05:31  PASS  JE.Tests.PrivacySpoilerItemUpdateTests.ARenamedCastMemberKeepsTheirRoleAndPlace  on 1e43ee335+dirty@69cba677
+2026-12-21 18:05:31  PASS  JE.Tests.PrivacySpoilerItemUpdateTests.APersonCreditedTwiceKeepsEveryCreditInStoredOrder(mode: "All")  on 1e43ee335+dirty@69cba677
+2026-12-21 18:05:31  PASS  JE.Tests.PrivacySpoilerItemUpdateTests.TitleOutsideTheUsersSpoilerListSavesExactlyWhatWasSent  on 1e43ee335+dirty@69cba677
+2026-12-21 18:05:31  PASS  JE.Tests.PrivacySpoilerItemUpdateTests.AStaleEditorKeepsTheTitleWhenWatchingAnotherEpisodeRevealsIt  on 1e43ee335+dirty@69cba677
+2026-12-21 18:05:31  PASS  JE.Tests.PrivacySpoilerItemUpdateTests.AnAdvancedModeNextEpisodeWithNothingAlwaysHiddenKeepsItsRatingWhenWatchedMidEdit  on 1e43ee335+dirty@69cba677
+2026-12-21 18:10:11  PASS  JE.Tests.Features.SpoilerGuard.PrivacySpoilerItemUpdateTests.TitleOutsideTheUsersSpoilerListSavesExactlyWhatWasSent  on 1e43ee335+dirty@9a3d136f
+2026-12-21 18:10:11  PASS  JE.Tests.Features.SpoilerGuard.PrivacySpoilerItemUpdateTests.AnEditorOpenedBeforeTheEpisodeWasWatchedStillKeepsEveryStoredValue  on 1e43ee335+dirty@9a3d136f
+2026-12-21 18:10:11  PASS  JE.Tests.Features.SpoilerGuard.PrivacySpoilerItemUpdateTests.APersonCreditedTwiceKeepsEveryCreditInStoredOrder(mode: "GuestStars")  on 1e43ee335+dirty@9a3d136f
+2026-12-21 18:10:11  PASS  JE.Tests.Features.SpoilerGuard.PrivacySpoilerItemUpdateTests.DeletingOneOfAPersonsDifferentCreditsKeepsTheRightOne(firstKind: Actor, firstRole: "Walter", secondKind: Writer, secondRole: null, deleted: 1, expected: "X/Actor/Walter")  on 1e43ee335+dirty@9a3d136f
+2026-12-21 18:10:11  PASS  JE.Tests.Features.SpoilerGuard.PrivacySpoilerItemUpdateTests.APersonCreditedTwiceKeepsEveryCreditInStoredOrder(mode: "All")  on 1e43ee335+dirty@9a3d136f
+2026-12-21 18:10:11  PASS  JE.Tests.Features.SpoilerGuard.PrivacySpoilerItemUpdateTests.ARenamedCastMemberKeepsTheirRoleAndPlace  on 1e43ee335+dirty@9a3d136f
+2026-12-21 18:10:11  PASS  JE.Tests.Features.SpoilerGuard.PrivacySpoilerItemUpdateTests.UntouchedSaveOfAGuardedEpisodeKeepsEveryStoredValue  on 1e43ee335+dirty@9a3d136f
+2026-12-21 18:10:11  PASS  JE.Tests.Features.SpoilerGuard.PrivacySpoilerItemUpdateTests.FieldsThePosterChangedAreKeptAndHiddenListEntriesAreAddedBack  on 1e43ee335+dirty@9a3d136f
+2026-12-21 18:10:11  PASS  JE.Tests.Features.SpoilerGuard.PrivacySpoilerItemUpdateTests.UntouchedSaveWithTheWholeCastHiddenKeepsTheStoredCast  on 1e43ee335+dirty@9a3d136f
+2026-12-21 18:10:11  PASS  JE.Tests.Features.SpoilerGuard.PrivacySpoilerItemUpdateTests.VisibleEntriesThePosterRemovedStayRemoved  on 1e43ee335+dirty@9a3d136f
+2026-12-21 18:10:11  PASS  JE.Tests.Features.SpoilerGuard.PrivacySpoilerItemUpdateTests.UntouchedSaveOfAProtectedMovieOrSeriesKeepsEveryStoredValue(kind: Movie)  on 1e43ee335+dirty@9a3d136f
+2026-12-21 18:10:11  PASS  JE.Tests.Features.SpoilerGuard.PrivacySpoilerItemUpdateTests.AWatchedEpisodesEditorOpenedWhileProtectedStillKeepsAHiddenGuestOnRename  on 1e43ee335+dirty@9a3d136f
+2026-12-21 18:10:11  PASS  JE.Tests.Features.SpoilerGuard.PrivacySpoilerItemUpdateTests.DeletingOneOfAPersonsDifferentCreditsKeepsTheRightOne(firstKind: Director, firstRole: null, secondKind: Actor, secondRole: "Walter", deleted: 0, expected: "X/Actor/Walter")  on 1e43ee335+dirty@9a3d136f
+2026-12-21 18:10:11  PASS  JE.Tests.Features.SpoilerGuard.PrivacySpoilerItemUpdateTests.UntouchedSaveOfAProtectedMovieOrSeriesKeepsEveryStoredValue(kind: Series)  on 1e43ee335+dirty@9a3d136f
+2026-12-21 18:10:11  PASS  JE.Tests.Features.SpoilerGuard.PrivacySpoilerItemUpdateTests.AStaleEditorKeepsTheTitleWhenWatchingAnotherEpisodeRevealsIt  on 1e43ee335+dirty@9a3d136f
+2026-12-21 18:10:11  PASS  JE.Tests.Features.SpoilerGuard.PrivacySpoilerItemUpdateTests.DeletingOneOfTwoIdenticalLookingCreditsDropsTheLaterOne  on 1e43ee335+dirty@9a3d136f
+2026-12-21 18:10:11  PASS  JE.Tests.Features.SpoilerGuard.PrivacySpoilerItemUpdateTests.AnAdvancedModeNextEpisodeWithNothingAlwaysHiddenKeepsItsRatingWhenWatchedMidEdit  on 1e43ee335+dirty@9a3d136f
+2026-12-21 18:10:11  PASS  JE.Tests.Features.SpoilerGuard.PrivacySpoilerItemUpdateTests.AFailedCheckForAGuardingUserRefusesTheSave  on 1e43ee335+dirty@9a3d136f
+2026-12-21 18:10:11  PASS  JE.Tests.Features.SpoilerGuard.PrivacySpoilerItemUpdateTests.AnAdvancedModeNextEpisodeEditorSavedAfterWatchingKeepsTheHiddenFields  on 1e43ee335+dirty@9a3d136f
+2026-12-21 18:10:11  PASS  JE.Tests.Features.SpoilerGuard.PrivacySpoilerItemUpdateTests.WithTitleReplacementOffARoleClearedOnAProtectedEpisodeStaysCleared  on 1e43ee335+dirty@9a3d136f
+2026-12-21 18:10:42  FAIL  JE.Tests.Features.SpoilerGuard.PrivacySpoilerItemUpdateTests.AnEditorOpenedBeforeTheEpisodeWasWatchedStillKeepsEveryStoredValue  on 1e43ee335+dirty@e801d9dd  (Assert.Equal() Failure: Strings differ)
+2026-12-21 18:10:42  FAIL  JE.Tests.Features.SpoilerGuard.PrivacySpoilerItemUpdateTests.ARenamedCastMemberKeepsTheirRoleAndPlace  on 1e43ee335+dirty@e801d9dd  (Assert.Equal() Failure: Collections differ)
+2026-12-21 18:10:42  FAIL  JE.Tests.Features.SpoilerGuard.PrivacySpoilerItemUpdateTests.APersonCreditedTwiceKeepsEveryCreditInStoredOrder(mode: "All")  on 1e43ee335+dirty@e801d9dd  (Assert.Equal() Failure: Collections differ)
+2026-12-21 18:10:42  FAIL  JE.Tests.Features.SpoilerGuard.PrivacySpoilerItemUpdateTests.UntouchedSaveWithTheWholeCastHiddenKeepsTheStoredCast  on 1e43ee335+dirty@e801d9dd  (Assert.Equal() Failure: Collections differ)
+2026-12-21 18:10:42  FAIL  JE.Tests.Features.SpoilerGuard.PrivacySpoilerItemUpdateTests.FieldsThePosterChangedAreKeptAndHiddenListEntriesAreAddedBack  on 1e43ee335+dirty@e801d9dd  (Assert.Equal() Failure: Values differ)
+2026-12-21 18:10:42  FAIL  JE.Tests.Features.SpoilerGuard.PrivacySpoilerItemUpdateTests.VisibleEntriesThePosterRemovedStayRemoved  on 1e43ee335+dirty@e801d9dd  (Assert.Equal() Failure: Collections differ)
+2026-12-21 18:10:42  FAIL  JE.Tests.Features.SpoilerGuard.PrivacySpoilerItemUpdateTests.UntouchedSaveOfAGuardedEpisodeKeepsEveryStoredValue  on 1e43ee335+dirty@e801d9dd  (Assert.Equal() Failure: Strings differ)
+2026-12-21 18:10:42  FAIL  JE.Tests.Features.SpoilerGuard.PrivacySpoilerItemUpdateTests.UntouchedSaveOfAProtectedMovieOrSeriesKeepsEveryStoredValue(kind: Movie)  on 1e43ee335+dirty@e801d9dd  (Assert.Equal() Failure: Strings differ)
+2026-12-21 18:10:42  FAIL  JE.Tests.Features.SpoilerGuard.PrivacySpoilerItemUpdateTests.DeletingOneOfAPersonsDifferentCreditsKeepsTheRightOne(firstKind: Actor, firstRole: "Walter", secondKind: Writer, secondRole: null, deleted: 1, expected: "X/Actor/Walter")  on 1e43ee335+dirty@e801d9dd  (Assert.Equal() Failure: Collections differ)
+2026-12-21 18:10:42  FAIL  JE.Tests.Features.SpoilerGuard.PrivacySpoilerItemUpdateTests.DeletingOneOfAPersonsDifferentCreditsKeepsTheRightOne(firstKind: Director, firstRole: null, secondKind: Actor, secondRole: "Walter", deleted: 0, expected: "X/Actor/Walter")  on 1e43ee335+dirty@e801d9dd  (Assert.Equal() Failure: Collections differ)
+2026-12-21 18:10:42  FAIL  JE.Tests.Features.SpoilerGuard.PrivacySpoilerItemUpdateTests.UntouchedSaveOfAProtectedMovieOrSeriesKeepsEveryStoredValue(kind: Series)  on 1e43ee335+dirty@e801d9dd  (Assert.Equal() Failure: Strings differ)
+2026-12-21 18:10:42  FAIL  JE.Tests.Features.SpoilerGuard.PrivacySpoilerItemUpdateTests.APersonCreditedTwiceKeepsEveryCreditInStoredOrder(mode: "GuestStars")  on 1e43ee335+dirty@e801d9dd  (Assert.Equal() Failure: Collections differ)
+2026-12-21 18:10:42  FAIL  JE.Tests.Features.SpoilerGuard.PrivacySpoilerItemUpdateTests.DeletingOneOfTwoIdenticalLookingCreditsDropsTheLaterOne  on 1e43ee335+dirty@e801d9dd  (Assert.Equal() Failure: Collections differ)
+2026-12-21 18:10:42  FAIL  JE.Tests.Features.SpoilerGuard.PrivacySpoilerItemUpdateTests.WithTitleReplacementOffARoleClearedOnAProtectedEpisodeStaysCleared  on 1e43ee335+dirty@e801d9dd  (Assert.Equal() Failure: Collections differ)
+2026-12-21 18:10:42  FAIL  JE.Tests.Features.SpoilerGuard.PrivacySpoilerItemUpdateTests.AStaleEditorKeepsTheTitleWhenWatchingAnotherEpisodeRevealsIt  on 1e43ee335+dirty@e801d9dd  (Assert.Equal() Failure: Collections differ)
+2026-12-21 18:10:42  FAIL  JE.Tests.Features.SpoilerGuard.PrivacySpoilerItemUpdateTests.AWatchedEpisodesEditorOpenedWhileProtectedStillKeepsAHiddenGuestOnRename  on 1e43ee335+dirty@e801d9dd  (Assert.Equal() Failure: Collections differ)
+2026-12-21 18:10:42  FAIL  JE.Tests.Features.SpoilerGuard.PrivacySpoilerItemUpdateTests.AFailedCheckForAGuardingUserRefusesTheSave  on 1e43ee335+dirty@e801d9dd  (Assert.Equal() Failure: Values differ)
+2026-12-21 18:10:42  FAIL  JE.Tests.Features.SpoilerGuard.PrivacySpoilerItemUpdateTests.TitleOutsideTheUsersSpoilerListSavesExactlyWhatWasSent  on 1e43ee335+dirty@e801d9dd  (Assert.Equal() Failure: Strings differ)
+2026-12-21 18:10:42  FAIL  JE.Tests.Features.SpoilerGuard.PrivacySpoilerItemUpdateTests.AnAdvancedModeNextEpisodeEditorSavedAfterWatchingKeepsTheHiddenFields  on 1e43ee335+dirty@e801d9dd  (Assert.Equal() Failure: Collections differ)
+2026-12-21 18:10:42  FAIL  JE.Tests.Features.SpoilerGuard.PrivacySpoilerItemUpdateTests.AnAdvancedModeNextEpisodeWithNothingAlwaysHiddenKeepsItsRatingWhenWatchedMidEdit  on 1e43ee335+dirty@e801d9dd  (Assert.Equal() Failure: Values differ)
+2026-12-21 18:11:02  PASS  JE.Tests.Features.SpoilerGuard.PrivacySpoilerItemUpdateTests.WithTitleReplacementOffARoleClearedOnAProtectedEpisodeStaysCleared  on 1e43ee335+dirty@9a3d136f
+2026-12-21 18:11:02  PASS  JE.Tests.Features.SpoilerGuard.PrivacySpoilerItemUpdateTests.AFailedCheckForAGuardingUserRefusesTheSave  on 1e43ee335+dirty@9a3d136f
+2026-12-21 18:11:02  PASS  JE.Tests.Features.SpoilerGuard.PrivacySpoilerItemUpdateTests.AWatchedEpisodesEditorOpenedWhileProtectedStillKeepsAHiddenGuestOnRename  on 1e43ee335+dirty@9a3d136f
+2026-12-21 18:11:02  PASS  JE.Tests.Features.SpoilerGuard.PrivacySpoilerItemUpdateTests.APersonCreditedTwiceKeepsEveryCreditInStoredOrder(mode: "GuestStars")  on 1e43ee335+dirty@9a3d136f
+2026-12-21 18:11:02  PASS  JE.Tests.Features.SpoilerGuard.PrivacySpoilerItemUpdateTests.AnAdvancedModeNextEpisodeEditorSavedAfterWatchingKeepsTheHiddenFields  on 1e43ee335+dirty@9a3d136f
+2026-12-21 18:11:02  PASS  JE.Tests.Features.SpoilerGuard.PrivacySpoilerItemUpdateTests.UntouchedSaveOfAProtectedMovieOrSeriesKeepsEveryStoredValue(kind: Series)  on 1e43ee335+dirty@9a3d136f
+2026-12-21 18:11:02  PASS  JE.Tests.Features.SpoilerGuard.PrivacySpoilerItemUpdateTests.UntouchedSaveOfAGuardedEpisodeKeepsEveryStoredValue  on 1e43ee335+dirty@9a3d136f
+2026-12-21 18:11:02  PASS  JE.Tests.Features.SpoilerGuard.PrivacySpoilerItemUpdateTests.AnEditorOpenedBeforeTheEpisodeWasWatchedStillKeepsEveryStoredValue  on 1e43ee335+dirty@9a3d136f
+2026-12-21 18:11:02  PASS  JE.Tests.Features.SpoilerGuard.PrivacySpoilerItemUpdateTests.DeletingOneOfTwoIdenticalLookingCreditsDropsTheLaterOne  on 1e43ee335+dirty@9a3d136f
+2026-12-21 18:11:02  PASS  JE.Tests.Features.SpoilerGuard.PrivacySpoilerItemUpdateTests.UntouchedSaveWithTheWholeCastHiddenKeepsTheStoredCast  on 1e43ee335+dirty@9a3d136f
+2026-12-21 18:11:02  PASS  JE.Tests.Features.SpoilerGuard.PrivacySpoilerItemUpdateTests.TitleOutsideTheUsersSpoilerListSavesExactlyWhatWasSent  on 1e43ee335+dirty@9a3d136f
+2026-12-21 18:11:02  PASS  JE.Tests.Features.SpoilerGuard.PrivacySpoilerItemUpdateTests.DeletingOneOfAPersonsDifferentCreditsKeepsTheRightOne(firstKind: Director, firstRole: null, secondKind: Actor, secondRole: "Walter", deleted: 0, expected: "X/Actor/Walter")  on 1e43ee335+dirty@9a3d136f
+2026-12-21 18:11:02  PASS  JE.Tests.Features.SpoilerGuard.PrivacySpoilerItemUpdateTests.UntouchedSaveOfAProtectedMovieOrSeriesKeepsEveryStoredValue(kind: Movie)  on 1e43ee335+dirty@9a3d136f
+2026-12-21 18:11:02  PASS  JE.Tests.Features.SpoilerGuard.PrivacySpoilerItemUpdateTests.DeletingOneOfAPersonsDifferentCreditsKeepsTheRightOne(firstKind: Actor, firstRole: "Walter", secondKind: Writer, secondRole: null, deleted: 1, expected: "X/Actor/Walter")  on 1e43ee335+dirty@9a3d136f
+2026-12-21 18:11:02  PASS  JE.Tests.Features.SpoilerGuard.PrivacySpoilerItemUpdateTests.FieldsThePosterChangedAreKeptAndHiddenListEntriesAreAddedBack  on 1e43ee335+dirty@9a3d136f
+2026-12-21 18:11:02  PASS  JE.Tests.Features.SpoilerGuard.PrivacySpoilerItemUpdateTests.APersonCreditedTwiceKeepsEveryCreditInStoredOrder(mode: "All")  on 1e43ee335+dirty@9a3d136f
+2026-12-21 18:11:02  PASS  JE.Tests.Features.SpoilerGuard.PrivacySpoilerItemUpdateTests.AnAdvancedModeNextEpisodeWithNothingAlwaysHiddenKeepsItsRatingWhenWatchedMidEdit  on 1e43ee335+dirty@9a3d136f
+2026-12-21 18:11:02  PASS  JE.Tests.Features.SpoilerGuard.PrivacySpoilerItemUpdateTests.AStaleEditorKeepsTheTitleWhenWatchingAnotherEpisodeRevealsIt  on 1e43ee335+dirty@9a3d136f
+2026-12-21 18:11:02  PASS  JE.Tests.Features.SpoilerGuard.PrivacySpoilerItemUpdateTests.ARenamedCastMemberKeepsTheirRoleAndPlace  on 1e43ee335+dirty@9a3d136f
+2026-12-21 18:11:02  PASS  JE.Tests.Features.SpoilerGuard.PrivacySpoilerItemUpdateTests.VisibleEntriesThePosterRemovedStayRemoved  on 1e43ee335+dirty@9a3d136f
