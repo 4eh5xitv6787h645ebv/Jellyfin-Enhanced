@@ -5935,11 +5935,12 @@
         "Jellyfin.Plugin.JellyfinEnhanced/Controllers/JellyfinEnhancedController.cs",
         "tests/backend/Integrations/IntegrationCalendarTests.cs"
       ],
-      "status": "pending",
+      "status": "ported",
       "rewriteCommits": [],
       "unmappedPaths": [
         "Jellyfin.Plugin.JellyfinEnhanced/Controllers/JellyfinEnhancedController.cs"
-      ]
+      ],
+      "notes": "FetchShokoCalendar (Features/Calendar/JeCalendarController.cs) tries Shoko 6's AiringSchedule/Calendar first and falls back to Dashboard/CalendarEpisodes on HTTP 404; ArrInstanceClient.FetchAndMapAsync gains quietNotFound so the probe's 404 is not logged as an error. Upstream's tests ported to tests/backend/Features/Calendar/IntegrationCalendarTests.cs."
     },
     {
       "sha": "29a07b0a631fbd01ed6a044be2751b4486d77e09",
