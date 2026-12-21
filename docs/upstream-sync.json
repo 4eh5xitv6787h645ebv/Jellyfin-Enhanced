@@ -7516,8 +7516,9 @@
         "docs/enhanced/tags-status.md",
         "tests/backend/Integrations/IntegrationMaintainerrActionsTests.cs"
       ],
-      "status": "pending",
-      "rewriteCommits": []
+      "status": "ported",
+      "rewriteCommits": [],
+      "notes": "Applied at the moved path (Features/MediaTags/Services/MaintainerrActions.cs; the patch's namespace context line adjusted): MaintainerrCollection gains RulesOff, Mark reads GET /api/rules through GetCollectionsWithRulesAsync and MarkRulelessAsManual (a failed or slow read keeps the collections as listed and says so in the no-collection reason), a Use rules off collection wins over a Custom one on the same library, and the hint names 'Use rules' off. docs/enhanced/tags-status.md: upstream's sentence, keeping this tree's '(movie, show or season)'. Not applicable: the .notes/resources.md line (upstream's maintainer notes; no .notes/ here). Tests: upstream's four in tests/backend/Features/MediaTags/IntegrationMaintainerrActionsTests.cs (applied clean); they need MarkRulelessAsManual, so the before run had it return the collections unchanged and the Custom-collection preference switched off: 3 failed; all 23 in the class pass after."
     },
     {
       "sha": "9b4b9c2e35197f305e40c70c7b4063e790050e6a",
