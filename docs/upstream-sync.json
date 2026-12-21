@@ -5831,11 +5831,13 @@
         "tests/backend/PosterTags/PosterTokenTests.cs",
         "tests/backend/PosterTags/PosterWideImageSizeTests.cs"
       ],
-      "status": "pending",
+      "status": "deferred",
       "rewriteCommits": [],
       "unmappedPaths": [
         "Jellyfin.Plugin.JellyfinEnhanced/Controllers/JellyfinEnhancedController.cs"
-      ]
+      ],
+      "reason": "Besides sizing native tags on wide images (Shared and Features PosterTags code, CompositionVersion 7), it adds an imageType query parameter to the existing preview action PreviewNativePosterTags. That changes the action's existing line in tests/backend/Architecture/route-auth.snapshot.json (its parameters gain imageType:Query), and this sync may only add contract lines.",
+      "needs": "A maintainer's review of a side branch sync/contract-ca32aa70 built from the landed main: the port (with upstream's PosterWideImageSizeTests and the PixelVersion assertions) and a contract commit that adds imageType:Query to the preview route's parameters in route-auth.snapshot.json. 4a44e223 is ported before it here, so the side branch bumps CompositionVersion to 8, which matches upstream after both."
     },
     {
       "sha": "4c41f72419e33140ace95784360c3687c3f06e1c",
