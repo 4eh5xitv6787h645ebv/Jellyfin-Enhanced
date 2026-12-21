@@ -4891,8 +4891,9 @@
       "paths": [
         "docs/enhanced/tags-status.md"
       ],
-      "status": "pending",
-      "rewriteCommits": []
+      "status": "ported",
+      "rewriteCommits": [],
+      "notes": "Applied as is (git apply --3way, clean): docs/enhanced/tags-status.md links Maintainerr's repository at its new home, Maintainerr/Maintainerr. No other file in this tree names the old address."
     },
     {
       "sha": "d398a5aa36b7fcef1814d8506adff6b6556a90b1",
