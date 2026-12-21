@@ -5252,8 +5252,9 @@
       "paths": [
         "tests/backend/Api/ApiBrandingTests.cs"
       ],
-      "status": "pending",
-      "rewriteCommits": []
+      "status": "ported",
+      "rewriteCommits": [],
+      "notes": "Applied at tests/backend/Features/Chrome/ApiBrandingTests.cs."
     },
     {
       "sha": "0a4b7afcae5672ca3baf2d4b03476a3e55ff8dcb",
