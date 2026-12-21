@@ -312,6 +312,38 @@ public sealed class IntegrationMaintainerrActionsTests : IDisposable
         return (actions, leaving, cache);
     }
 
+    /// <summary>
+    /// Upstream b3f4c2ba: a snapshot saved by an older layout is dropped on load, and the hourly task runs only on its own
+    /// timer, so the facts are read once shortly after start; when they are current that read asks Maintainerr nothing.
+    /// </summary>
+    [Fact]
+    public async Task The_leaving_facts_are_read_once_after_start_and_not_again_while_they_are_current()
+    {
+        var item = Guid.NewGuid();
+        var added = DateTimeOffset.UtcNow.Date.ToString("yyyy-MM-dd HH:mm:ss");
+        using var server = new Server();
+        server.Answer = (_, path, _) => path == "/api/collections"
+            ? (200, "[{\"id\":1,\"title\":\"C1\",\"type\":\"movie\",\"isActive\":true,\"deleteAfterDays\":30,\"media\":[{\"mediaServerId\":\"" + item.ToString("N") + "\",\"addDate\":\"" + added + "\"}]}]")
+            : (404, "{}");
+        var (_, leaving, cache) = Services(server);
+        Assert.Empty(leaving.MaintainerrItems(_f.Plugin.Configuration));
+
+        async Task StartOnce()
+        {
+            using var refresh = new LeavingSoonStartupRefresh(cache, _f.Core.Logger) { StartDelay = TimeSpan.Zero };
+            await refresh.StartAsync(CancellationToken.None);
+            await refresh.ExecuteTask!.WaitAsync(TimeSpan.FromSeconds(10));
+            await refresh.StopAsync(CancellationToken.None);
+        }
+
+        await StartOnce();
+        Assert.Equal(item, Assert.Single(leaving.MaintainerrItems(_f.Plugin.Configuration)).ItemId);
+        Assert.Single(server.Seen, s => s.Path == "/api/collections");
+
+        await StartOnce();
+        Assert.Single(server.Seen, s => s.Path == "/api/collections");
+    }
+
     [Fact]
     public async Task A_collection_that_only_unmonitors_is_neither_read_nor_marked_into()
     {

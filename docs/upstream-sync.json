@@ -4958,11 +4958,12 @@
         "Jellyfin.Plugin.JellyfinEnhanced/PluginServiceRegistrator.cs",
         "Jellyfin.Plugin.JellyfinEnhanced/Services/LeavingSoonStartupRefresh.cs"
       ],
-      "status": "pending",
+      "status": "ported",
       "rewriteCommits": [],
       "unmappedPaths": [
         "Jellyfin.Plugin.JellyfinEnhanced/Services/LeavingSoonStartupRefresh.cs"
-      ]
+      ],
+      "notes": "Ported by hand: the new hosted service is Features/MediaTags/Services/LeavingSoonStartupRefresh.cs (folder = namespace), checking LeavingSoonSources.Configured (Shared/MediaTags, where this tree keeps it) and calling TagCacheService.RefreshLeavingAsync(force: false) 15 s after start, as upstream. It is registered in MediaTagsServiceRegistration.AddJeMediaTagsLateHostedServices right after LeavingSoonHomeSection, as upstream places it, which here is last of all, so every existing hosted service keeps its start order. One difference: the 15 s wait is an internal StartDelay property (default 15 s) so a test can start it at once. Upstream added no test; the new IntegrationMaintainerrActionsTests test (nothing read, a start reads the facts once; a second start while they are current asks Maintainerr nothing) failed against a stand-in that reads nothing at start and passes now. The registration is a contract addition: its two snapshot lines are in this branch's contract commit."
     },
     {
       "sha": "5632fc5a184844d50453a456f65b4c20d925eefb",
@@ -4980,8 +4981,10 @@
       "paths": [
         "tests/docs/production-inventory.json"
       ],
-      "status": "pending",
-      "rewriteCommits": []
+      "status": "ported",
+      "rewriteCommits": [],
+      "with": "b3f4c2ba823e1a53c9ee7e0c4f43d0b8ff4eec6e",
+      "notes": "Upstream's bot regenerating its production inventory for b3f4c2ba (files 502 to 503). This tree's tests/docs/production-inventory.json is generated (je12 regen) in that entry's commit, with the same change: the new LeavingSoonStartupRefresh.cs at its file here (Features/MediaTags/Services/), files 571 to 572."
     },
     {
       "sha": "8328c6d4baba9f1b3c8270f93539c5a289acf2b5",

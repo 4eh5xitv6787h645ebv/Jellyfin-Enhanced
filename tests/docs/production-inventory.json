@@ -466,6 +466,10 @@
       "category": "Features"
     },
     {
+      "path": "Jellyfin.Plugin.JellyfinEnhanced/Features/MediaTags/Services/LeavingSoonStartupRefresh.cs",
+      "category": "Features"
+    },
+    {
       "path": "Jellyfin.Plugin.JellyfinEnhanced/Features/MediaTags/Services/MaintainerrActions.cs",
       "category": "Features"
     },
@@ -11420,7 +11424,7 @@
   ],
   "counts": {
     "build_targets": 1,
-    "files": 571,
+    "files": 572,
     "routes": 228,
     "configuration_properties": 799,
     "storage_references": 101,
