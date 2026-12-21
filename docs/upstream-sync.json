@@ -6762,8 +6762,9 @@
         "tests/frontend/pages/pages-recommendations-filters.test.mjs",
         "tests/frontend/pages/pages-recommendations.test.mjs"
       ],
-      "status": "pending",
-      "rewriteCommits": []
+      "status": "ported",
+      "rewriteCommits": [],
+      "notes": "In features/seerr/recommendations/recommendations-render.ts: makeTileFocusable takes the tile's image and finds its card; the TV check is JE.core.ui.isTvLayout (DiscoveryCore.ui gains it). Upstream's tests applied; the tile test also loads core/ui-kit.js."
     },
     {
       "sha": "1f77b54bcdc519304abeaf03a9ba8cf047b54e16",
